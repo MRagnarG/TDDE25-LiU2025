@@ -82,28 +82,65 @@ running = True
 
 skip_update = 0
 
+moving = 0 # Lade till variabler som lagrar vilka knappar som är nedtryckta eller om ingen knapp är tryckt
+turning = 0 # Det förhindrar att tanken stannar helt plötsligt
+
 while running:
     # -- Handle the events
     for event in pygame.event.get():
         # Check if we receive a QUIT event (for instance, if the user press the
         # close button of the wiendow) or if the user press the escape key.
-        if event.type == KEYDOWN and event.key == K_UP:
-            tanks_list[0].accelerate()
-        elif event.type == KEYDOWN and event.key == K_DOWN:
-            tanks_list[0].decelerate()
-        elif event.type == KEYDOWN and event.key == K_LEFT:
-            tanks_list[0].turn_left()
-        elif event.type == KEYDOWN and event.key == K_RIGHT:
-            tanks_list[0].turn_right()
-        elif event.type == KEYUP and (event.key == K_LEFT or event.key == K_LEFT):
-            tanks_list[0].stop_turning()
-        elif event.type == KEYUP and (event.key == K_UP or event.key == K_DOWN):
-            tanks_list[0].stop_moving()
-        elif event.type == QUIT or (event.type == KEYDOWN and event.key == K_ESCAPE):
+        if event.type == QUIT or (event.type == KEYDOWN and event.key == K_ESCAPE):
             running = False
-        else:
-            tanks_list[0].stop_turning()
-            tanks_list[0].stop_moving()
+        elif event.type == KEYDOWN:
+            if event.key == K_UP:
+                moving = +1
+            elif event.key == K_DOWN:
+                moving = -1
+            elif event.key == K_LEFT:
+                turning = +1
+            elif event.key == K_RIGHT:
+                turning = -1
+        elif event.type == KEYUP:
+            if event.key in (K_UP, K_DOWN):
+                moving = 0
+            elif event.key in (K_LEFT, K_RIGHT):
+                turning = 0
+
+    tank = tanks_list[0]
+
+    if moving == +1:
+        tank.accelerate()
+    elif moving == -1:
+        tank.decelerate()
+    else:
+        tank.stop_moving()
+
+    if turning == +1:
+        tank.turn_left()
+    elif turning == -1:
+        tank.turn_right()
+    else:
+        tank.stop_turning()
+
+    #--------- Tank styrning med pygame.key.get_pressed() istället för KEYDOWN och KEYUP ------------
+    # pressed = pygame.key.get_pressed()
+    # tank = tanks_list[0]
+
+    # if pressed[K_UP]:
+    #     tank.accelerate()
+    # elif pressed[K_DOWN]:
+    #     tank.decelerate()
+    # else:
+    #     tank.stop_moving()
+        
+    # if pressed[K_LEFT]:
+    #     tank.turn_left()
+    # elif pressed[K_RIGHT]:
+    #     tank.turn_right()
+    # else:
+    #     tank.stop_turning()
+    #-------------------------------------------------------------------------------------------------
         
     # -- Update physics
     if skip_update == 0:
@@ -115,7 +152,6 @@ while running:
     else:
         skip_update -= 1
 
-    
     #   Check collisions and update the objects position
     space.step(1 / FRAMERATE)
 
