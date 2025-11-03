@@ -88,12 +88,22 @@ while running:
         # Check if we receive a QUIT event (for instance, if the user press the
         # close button of the wiendow) or if the user press the escape key.
         if event.type == KEYDOWN and event.key == K_UP:
-            print("aw")
             tanks_list[0].accelerate()
-            tanks_list[0].update()
-
+        elif event.type == KEYDOWN and event.key == K_DOWN:
+            tanks_list[0].decelerate()
+        elif event.type == KEYDOWN and event.key == K_LEFT:
+            tanks_list[0].turn_left()
+        elif event.type == KEYDOWN and event.key == K_RIGHT:
+            tanks_list[0].turn_right()
+        elif event.type == KEYUP and (event.key == K_LEFT or event.key == K_LEFT):
+            tanks_list[0].stop_turning()
+        elif event.type == KEYUP and (event.key == K_UP or event.key == K_DOWN):
+            tanks_list[0].stop_moving()
         elif event.type == QUIT or (event.type == KEYDOWN and event.key == K_ESCAPE):
             running = False
+        else:
+            tanks_list[0].stop_turning()
+            tanks_list[0].stop_moving()
         
     # -- Update physics
     if skip_update == 0:
@@ -120,6 +130,7 @@ while running:
     for obj in game_objects_list:
         obj.update_screen(screen)
     for tanks in tanks_list:
+        tanks.update()
         tanks.update_screen(screen)
     flag.update_screen(screen)
 
