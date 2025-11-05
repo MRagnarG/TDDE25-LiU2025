@@ -1,5 +1,5 @@
-""" Main file for the game.
-"""
+"""Main file for the game."""
+
 import pygame
 from pygame.locals import *
 from pygame.color import *
@@ -39,30 +39,32 @@ tanks_list = []
 # -- Resize the screen to the size of the current level
 screen = pygame.display.set_mode(current_map.rect().size)
 
-#Genereate the Background
+# Genereate the Background
 background = pygame.Surface(screen.get_size())
 
-#Copy the grass tile all over the level area
+# Copy the grass tile all over the level area
 for x in range(0, current_map.width):
     for y in range(0, current_map.height):
         # The call to the function "blit" will copy the image
         # contained in "images.grass" into the "background"
         # image at the coordinates given as the second argument
-        background.blit(images.grass,  (x*images.TILE_SIZE, y*images.TILE_SIZE))
+        background.blit(
+            images.grass, (x * images.TILE_SIZE, y * images.TILE_SIZE)
+        )
 
-#-- Create the boxes
+# -- Create the boxes
 for x in range(0, current_map.width):
     for y in range(0, current_map.height):
         # Get the type of boxes
-        box_type =  current_map.boxAt(x, y)
+        box_type = current_map.boxAt(x, y)
         # If the box type is not 0 (aka grass tile), create a box
-        if (box_type != 0):
+        if box_type != 0:
             # Create a "Box" using the box_type, aswell as the x,y coordinates,
             # and the pymunk space
             box = gameobjects.get_box_with_type(x, y, box_type, space)
             game_objects_list.append(box)
 
-#-- Create the tanks
+# -- Create the tanks
 # Loop over the starting poistion
 for i in range(0, len(current_map.start_positions)):
     # Get the starting position of the tank "i"
@@ -72,8 +74,10 @@ for i in range(0, len(current_map.start_positions)):
     # Add the tank to the list of tanks
     tanks_list.append(tank)
 
-#-- Create the flag
-flag = gameobjects.Flag(current_map.flag_position[0], current_map.flag_position[1])
+# -- Create the flag
+flag = gameobjects.Flag(
+    current_map.flag_position[0], current_map.flag_position[1]
+)
 
 # ----- Main Loop -----#
 
@@ -82,17 +86,19 @@ running = True
 
 skip_update = 0
 
-moving = 0 # Lade till variabler som lagrar vilka knappar som är nedtryckta eller om ingen knapp är tryckt
-turning = 0 # Det förhindrar att tanken stannar helt plötsligt
+moving = 0  # Lade till variabler som lagrar vilka knappar som är nedtryckta eller om ingen knapp är tryckt
+turning = 0  # Det förhindrar att tanken stannar helt plötsligt
 
 while running:
     # -- Handle the events
     for event in pygame.event.get():
         # Check if we receive a QUIT event (for instance, if the user press the
         # close button of the wiendow) or if the user press the escape key.
-        if event.type == QUIT or (event.type == KEYDOWN and event.key == K_ESCAPE):
+        if event.type == QUIT or (
+            event.type == KEYDOWN and event.key == K_ESCAPE
+        ):
             running = False
-        elif event.type == KEYDOWN:
+        elif event.type == KEYDOWN:  # när man trycker ner någon knapp
             if event.key == K_UP:
                 moving = +1
             elif event.key == K_DOWN:
@@ -101,7 +107,7 @@ while running:
                 turning = +1
             elif event.key == K_RIGHT:
                 turning = -1
-        elif event.type == KEYUP:
+        elif event.type == KEYUP:  # när man släpper någon knapp
             if event.key in (K_UP, K_DOWN):
                 moving = 0
             elif event.key in (K_LEFT, K_RIGHT):
@@ -123,7 +129,7 @@ while running:
     else:
         tank.stop_turning()
 
-    #--------- Tank styrning med pygame.key.get_pressed() istället för KEYDOWN och KEYUP ------------
+    # --------- Tank styrning med pygame.key.get_pressed() istället för KEYDOWN och KEYUP ------------
     # pressed = pygame.key.get_pressed()
     # tank = tanks_list[0]
 
@@ -133,15 +139,15 @@ while running:
     #     tank.decelerate()
     # else:
     #     tank.stop_moving()
-        
+
     # if pressed[K_LEFT]:
     #     tank.turn_left()
     # elif pressed[K_RIGHT]:
     #     tank.turn_right()
     # else:
     #     tank.stop_turning()
-    #-------------------------------------------------------------------------------------------------
-        
+    # -------------------------------------------------------------------------------------------------
+
     # -- Update physics
     if skip_update == 0:
         # Loop over all the game objects and update their speed in function of their
