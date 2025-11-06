@@ -27,7 +27,7 @@ import gameobjects
 import maps
 
 # -- Constants
-FRAMERATE = 50
+FRAMERATE = 60
 
 # -- Variables
 #   Define the current level
@@ -64,20 +64,29 @@ for x in range(0, current_map.width):
             box = gameobjects.get_box_with_type(x, y, box_type, space)
             game_objects_list.append(box)
 
-# -- Create the tanks
+# -- Create the tanks and the bases
 # Loop over the starting poistion
 for i in range(0, len(current_map.start_positions)):
     # Get the starting position of the tank "i"
     pos = current_map.start_positions[i]
+    # Uses tank position to set base postion
+    pos_b = pos
     # Create the tank, images.tanks contains the image representing the tank
     tank = gameobjects.Tank(pos[0], pos[1], pos[2], images.tanks[i], space)
+    # Create the base, images.base contains the image representing the base
+    base = gameobjects.GameVisibleObject(pos[0], pos[1], images.bases[i])
     # Add the tank to the list of tanks
     tanks_list.append(tank)
+    # Add the base to the list of objects
+    game_objects_list.append(base)
+
 
 # -- Create the flag
 flag = gameobjects.Flag(
     current_map.flag_position[0], current_map.flag_position[1]
 )
+# Adds it to the game_objects list
+game_objects_list.append(flag)
 
 # ----- Main Loop -----#
 
@@ -133,6 +142,8 @@ while running:
         tank.try_grab_flag(flag)
         if flag.is_on_tank:
             tank.post_update()
+        if tank.has_won():
+            exit()  # SKA TAS BORT SEDAN!
 
     # --------- Tank styrning med pygame.key.get_pressed() istället för KEYDOWN och KEYUP ------------
     # pressed = pygame.key.get_pressed()
@@ -179,8 +190,8 @@ while running:
     for tanks in tanks_list:
         tanks.update()
         tanks.update_screen(screen)
-    flag.update_screen(screen)
 
+    flag.update_screen(screen)
 
     #   Redisplay the entire screen (see double buffer technique)
     pygame.display.flip()

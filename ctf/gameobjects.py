@@ -128,7 +128,7 @@ class Tank(GamePhysicsObject):
     # You can add more constants here if needed later
     ACCELERATION = 0.4
     NORMAL_MAX_SPEED = 2.0
-    FLAG_MAX_SPEED = NORMAL_MAX_SPEED * 0.5
+    FLAG_MAX_SPEED = NORMAL_MAX_SPEED * 0.65
 
     def __init__(self, x, y, orientation, sprite, space):
         super().__init__(x, y, orientation, sprite, space, True)
@@ -260,8 +260,9 @@ class GameVisibleObject(GameObject):
 
 
 class Flag(GameVisibleObject):
-    """ This class extends GameVisibleObject for representing flags."""
+    """ This class extends GameVisibleObject for representing flags. """
 
     def __init__(self, x, y):
         self.is_on_tank = False
         super().__init__(x, y, images.flag)
+
