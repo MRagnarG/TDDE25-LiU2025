@@ -266,3 +266,4 @@ class Flag(GameVisibleObject):
         self.is_on_tank = False
         super().__init__(x, y, images.flag)
 
+

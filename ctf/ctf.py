@@ -61,8 +61,21 @@ for x in range(0, current_map.width):
         if box_type != 0:
             # Create a "Box" using the box_type, aswell as the x,y coordinates,
             # and the pymunk space
-            box = gameobjects.get_box_with_type(x, y, box_type, space)
+            box = gameobjects.get_box_with_type(x, y, box_type, space=space)
             game_objects_list.append(box)
+
+# -- Creathe the walls
+static_body = space.static_body
+w_w = current_map.width # Wall Width
+w_h = current_map.height # Wall Height
+static_walls = [
+    pymunk.Segment(static_body, (0.0, 0.0), (w_w, 0.0), 0),
+    pymunk.Segment(static_body, (w_w, 0.0), (w_w, w_h), 0),
+    pymunk.Segment(static_body, (w_w, w_h), (0.0, w_h), 0),
+    pymunk.Segment(static_body, (0.0, w_h), (0.0, 0.0), 0)
+]
+
+space.add(*static_walls)
 
 # -- Create the tanks and the bases
 # Loop over the starting poistion
@@ -191,7 +204,6 @@ while running:
         tanks.update()
         tanks.update_screen(screen)
 
-    flag.update_screen(screen)
 
     #   Redisplay the entire screen (see double buffer technique)
     pygame.display.flip()
