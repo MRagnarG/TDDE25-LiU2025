@@ -244,15 +244,15 @@ class Bullet(GamePhysicsObject):
     
     BULLET_SPEED = 4.0
 
-    def __init__ (self, x, y, orientation, space):
-        super().__init__(x, y, orientation, space, True, sprite=images.bullet )
+    def __init__ (self, x, y, orientation, space, tank):
+        super().__init__(x, y, orientation, space, movable=True, sprite=images.bullet )
         self.acceleration = 0
         self.rotation = 0
 
         self.start_position = pymunk.Vec2d(x, y)
         self.body.velocity = Bullet.BULLET_SPEED
 
-    def hit_object(self):
+    def hit_object(self, tank):
         self.body.velocity = 0
     
 
