@@ -131,6 +131,8 @@ while running:
 
     for tank in tanks_list:
         tank.try_grab_flag(flag)
+        if flag.is_on_tank:
+            tank.post_update()
 
     # --------- Tank styrning med pygame.key.get_pressed() istället för KEYDOWN och KEYUP ------------
     # pressed = pygame.key.get_pressed()
@@ -178,6 +180,7 @@ while running:
         tanks.update()
         tanks.update_screen(screen)
     flag.update_screen(screen)
+
 
     #   Redisplay the entire screen (see double buffer technique)
     pygame.display.flip()
