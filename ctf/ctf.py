@@ -213,3 +213,15 @@ while running:
 
     #   Control the game framerate
     clock.tick(FRAMERATE)
+
+    static_body = space.static_body
+    w = current_map.width
+    h = current_map.height
+    borders = [
+        pymunk.Segment(static_body, (0, 0), (w, 0), 0),
+        pymunk.Segment(static_body, (w, 0), (w, h), 0),
+        pymunk.Segment(static_body, (w, h), (0, h), 0),
+        pymunk.Segment(static_body, (0, h), (0, 0), 0),
+    ]
+
+    space.add(*borders)
