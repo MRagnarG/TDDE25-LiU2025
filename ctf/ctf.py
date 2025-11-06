@@ -129,6 +129,9 @@ while running:
     else:
         tank.stop_turning()
 
+    for tank in tanks_list:
+        tank.try_grab_flag(flag)
+
     # --------- Tank styrning med pygame.key.get_pressed() istället för KEYDOWN och KEYUP ------------
     # pressed = pygame.key.get_pressed()
     # tank = tanks_list[0]
