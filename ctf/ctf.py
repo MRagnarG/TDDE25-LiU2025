@@ -66,14 +66,18 @@ for x in range(0, current_map.width):
 
 # -- Creathe the walls
 static_body = space.static_body
-w_w = current_map.width # Wall Width
-w_h = current_map.height # Wall Height
+w_w = current_map.width  # Wall Width
+w_h = current_map.height  # Wall Height
 static_walls = [
     pymunk.Segment(static_body, (0.0, 0.0), (w_w, 0.0), 0),
     pymunk.Segment(static_body, (w_w, 0.0), (w_w, w_h), 0),
     pymunk.Segment(static_body, (w_w, w_h), (0.0, w_h), 0),
-    pymunk.Segment(static_body, (0.0, w_h), (0.0, 0.0), 0)
+    pymunk.Segment(static_body, (0.0, w_h), (0.0, 0.0), 0),
 ]
+
+for wall in static_walls:
+    wall.elasticity == 0.95
+    wall.friction = 0.62
 
 space.add(*static_walls)
 
@@ -203,7 +207,6 @@ while running:
     for tanks in tanks_list:
         tanks.update()
         tanks.update_screen(screen)
-
 
     #   Redisplay the entire screen (see double buffer technique)
     pygame.display.flip()

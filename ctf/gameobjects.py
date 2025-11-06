@@ -212,6 +212,7 @@ class Tank(GamePhysicsObject):
 
     def shoot(self, space):
         """ Call this function to shoot a missile (current implementation does nothing ! you need to implement it yourself) """
+        self.acceleration = -0.15
         return
 
 
@@ -238,6 +239,23 @@ def get_box_with_type(x, y, type, space):
         return Box(x, y, images.woodbox, True, space, True)
     if type == 3:  # Creates a movable non-destructable metalbox
         return Box(x, y, images.metalbox, True, space, False)
+    
+class Bullet(GamePhysicsObject):
+    
+    BULLET_SPEED = 4.0
+
+    def __init__ (self, x, y, orientation, space):
+        super().__init__(x, y, orientation, space, True, sprite=images.bullet )
+        self.acceleration = 0
+        self.rotation = 0
+
+        self.start_position = pymunk.Vec2d(x, y)
+        self.body.velocity = Bullet.BULLET_SPEED
+
+    def hit_object(self):
+        self.body.velocity = 0
+    
+
 
 
 class GameVisibleObject(GameObject):
@@ -265,5 +283,4 @@ class Flag(GameVisibleObject):
     def __init__(self, x, y):
         self.is_on_tank = False
         super().__init__(x, y, images.flag)
-
 
