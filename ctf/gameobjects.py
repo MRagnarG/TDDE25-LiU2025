@@ -252,7 +252,10 @@ class Bullet(GamePhysicsObject):
         self.start_position = pymunk.Vec2d(x, y)
         self.body.velocity = Bullet.BULLET_SPEED
 
-    def hit_object(self, tank):
+    def hitted_object(self, tank):
+        
+        tank_pos = pymunk.Vec2d(tank.x, tank.y)
+        
         self.body.velocity = 0
     
 
