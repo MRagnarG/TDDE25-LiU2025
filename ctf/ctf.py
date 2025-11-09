@@ -64,23 +64,6 @@ for x in range(0, current_map.width):
             box = gameobjects.get_box_with_type(x, y, box_type, space=space)
             game_objects_list.append(box)
 
-# -- Creathe the walls
-static_body = space.static_body
-w_w = current_map.width  # Wall Width
-w_h = current_map.height  # Wall Height
-static_walls = [
-    pymunk.Segment(static_body, (0.0, 0.0), (w_w, 0.0), 0),
-    pymunk.Segment(static_body, (w_w, 0.0), (w_w, w_h), 0),
-    pymunk.Segment(static_body, (w_w, w_h), (0.0, w_h), 0),
-    pymunk.Segment(static_body, (0.0, w_h), (0.0, 0.0), 0),
-]
-
-for wall in static_walls:
-    wall.elasticity == 0.95
-    wall.friction = 0.62
-
-space.add(*static_walls)
-
 # -- Create the tanks and the bases
 # Loop over the starting poistion
 for i in range(0, len(current_map.start_positions)):
@@ -105,6 +88,19 @@ flag = gameobjects.Flag(
 # Adds it to the game_objects list
 game_objects_list.append(flag)
 
+#   Create borders
+static_body = space.static_body
+w = current_map.width
+h = current_map.height
+borders = [
+    pymunk.Segment(static_body, (0, 0), (w, 0), 0),
+    pymunk.Segment(static_body, (w, 0), (w, h), 0),
+    pymunk.Segment(static_body, (w, h), (0, h), 0),
+    pymunk.Segment(static_body, (0, h), (0, 0), 0),
+]
+
+space.add(*borders)
+
 # ----- Main Loop -----#
 
 # -- Control whether the game run
@@ -124,62 +120,31 @@ while running:
             event.type == KEYDOWN and event.key == K_ESCAPE
         ):
             running = False
-        elif event.type == KEYDOWN:  # när man trycker ner någon knapp
-            if event.key == K_UP:
-                moving = +1
-            elif event.key == K_DOWN:
-                moving = -1
-            elif event.key == K_LEFT:
-                turning = +1
-            elif event.key == K_RIGHT:
-                turning = -1
-        elif event.type == KEYUP:  # när man släpper någon knapp
-            if event.key in (K_UP, K_DOWN):
-                moving = 0
-            elif event.key in (K_LEFT, K_RIGHT):
-                turning = 0
-
+    pressed = pygame.key.get_pressed()
     tank = tanks_list[0]
 
-    if moving == +1:
+    if pressed[K_SPACE]:
+        tanks_list[0].shoot(space, game_objects_list)
+
+    if pressed[K_w]:
         tank.accelerate()
-    elif moving == -1:
+    elif pressed[K_s]:
         tank.decelerate()
     else:
         tank.stop_moving()
 
-    if turning == +1:
+    if pressed[K_a]:
         tank.turn_left()
-    elif turning == -1:
+    elif pressed[K_d]:
         tank.turn_right()
     else:
         tank.stop_turning()
 
     for tank in tanks_list:
         tank.try_grab_flag(flag)
-        if flag.is_on_tank:
-            tank.post_update()
+        tank.post_update()
         if tank.has_won():
             exit()  # SKA TAS BORT SEDAN!
-
-    # --------- Tank styrning med pygame.key.get_pressed() istället för KEYDOWN och KEYUP ------------
-    # pressed = pygame.key.get_pressed()
-    # tank = tanks_list[0]
-
-    # if pressed[K_UP]:
-    #     tank.accelerate()
-    # elif pressed[K_DOWN]:
-    #     tank.decelerate()
-    # else:
-    #     tank.stop_moving()
-
-    # if pressed[K_LEFT]:
-    #     tank.turn_left()
-    # elif pressed[K_RIGHT]:
-    #     tank.turn_right()
-    # else:
-    #     tank.stop_turning()
-    # -------------------------------------------------------------------------------------------------
 
     # -- Update physics
     if skip_update == 0:
@@ -213,15 +178,3 @@ while running:
 
     #   Control the game framerate
     clock.tick(FRAMERATE)
-
-    static_body = space.static_body
-    w = current_map.width
-    h = current_map.height
-    borders = [
-        pymunk.Segment(static_body, (0, 0), (w, 0), 0),
-        pymunk.Segment(static_body, (w, 0), (w, h), 0),
-        pymunk.Segment(static_body, (w, h), (0, h), 0),
-        pymunk.Segment(static_body, (0, h), (0, 0), 0),
-    ]
-
-    space.add(*borders)

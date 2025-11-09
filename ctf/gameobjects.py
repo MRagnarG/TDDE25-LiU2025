@@ -139,6 +139,9 @@ class Tank(GamePhysicsObject):
         self.flag = None                      # This variable is used to access the flag object, if the current tank is carrying the flag
         self.max_speed = Tank.NORMAL_MAX_SPEED     # Impose a maximum speed to the tank
         self.start_position = pymunk.Vec2d(x, y)        # Define the start position, which is also the position where the tank has to return with the flag
+        self.ticks_since_shot = 10_000
+        self.shot_cooldown_ticks = 60
+        self.shape.collision_type = 2
 
     def accelerate(self):
         """ Call this function to make the tank move forward. """
@@ -184,6 +187,7 @@ class Tank(GamePhysicsObject):
 
     def post_update(self):
         # If the tank carries the flag, then update the positon of the flag
+        self.ticks_since_shot += 1
         if (self.flag is not None):
             self.flag.x = self.body.position[0]
             self.flag.y = self.body.position[1]
@@ -210,11 +214,17 @@ class Tank(GamePhysicsObject):
         """ Check if the current tank has won (if it is has the flag and it is close to its start position). """
         return self.flag is not None and (self.start_position - self.body.position).length < 0.2
 
-    def shoot(self, space):
+    def shoot(self, space, game_objects_list):
         """ Call this function to shoot a missile (current implementation does nothing ! you need to implement it yourself) """
-        self.acceleration = -0.15
-        return
+        if self.ticks_since_shot < self.shot_cooldown_ticks:
+            return
+        
+        angle = self.body.angle
+        start = self.body.position
 
+        bullet = Bullet(start.x, start.y, math.degrees(angle), space)
+        game_objects_list.append(bullet)
+        self.ticks_since_shot = 0
 
 class Box(GamePhysicsObject):
     """ This class extends the GamePhysicsObject to handle box objects. """
@@ -223,6 +233,7 @@ class Box(GamePhysicsObject):
         """ It takes as arguments the coordinate of the starting position of the box (x,y) and the box model (boxmodel). """
         super().__init__(x, y, 0, sprite, space, movable)
         self.destructable = destructable
+        self.shape.collision_type = 3
 
 
 def get_box_with_type(x, y, type, space):
@@ -241,24 +252,17 @@ def get_box_with_type(x, y, type, space):
         return Box(x, y, images.metalbox, True, space, False)
     
 class Bullet(GamePhysicsObject):
+    SPEED = 6.0
+
+    def __init__(self, x, y, orientation, space):
+        super().__init__(x, y, orientation, images.bullet, space, True)
+        self.shape.collision_type = 1
+        self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(self.body.angle)
     
-    BULLET_SPEED = 4.0
-
-    def __init__ (self, x, y, orientation, space, tank):
-        super().__init__(x, y, orientation, space, movable=True, sprite=images.bullet )
-        self.acceleration = 0
-        self.rotation = 0
-
-        self.start_position = pymunk.Vec2d(x, y)
-        self.body.velocity = Bullet.BULLET_SPEED
-
-    def hitted_object(self, tank):
-        
-        tank_pos = pymunk.Vec2d(tank.x, tank.y)
-        
-        self.body.velocity = 0
-    
-
+    def update(self):
+        angle = self.body.angle
+        self.body.angular_velocity = 0
+        self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(angle)
 
 
 class GameVisibleObject(GameObject):
@@ -286,4 +290,3 @@ class Flag(GameVisibleObject):
     def __init__(self, x, y):
         self.is_on_tank = False
         super().__init__(x, y, images.flag)
-
