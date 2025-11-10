@@ -101,10 +101,41 @@ borders = [
 
 space.add(*borders)
 
+def collision_bullet_tank(arb, space, data):
+    bullet_shape = arb.shapes[0]
+    tank_shape = arb.shapes[1]
+    bullet = bullet_shape.parent
+    tank = tank_shape.parent
+
+    if tank != data["tanks_list"][0]:
+        space.remove(bullet_shape, bullet_shape.body)
+        space.remove(tank_shape, tank_shape.body)
+        tank.body.position = current_map.flag_position[0], current_map.flag_position[1]
+        data["game_objects_list"].remove(bullet)
+    print("okay")
+    return False
+
+def collision_bullet_box(arb, space, data):
+    bullet_shape = arb.shapes[0]
+    box_shape = arb.shapes[1]
+    bullet = bullet_shape.parent
+    box = box_shape.parent
+    space.remove(bullet_shape, bullet_shape.body)
+    # space.remove(arb.shapes[0], arb.shapes[0].body)
+    print("alright")
+    return False
+
 #Create handler
 tank_handler = space.add_collision_handler(1,2)
 box_handler = space.add_collision_handler(1,3)
-#box_handler.pre_solve = gameobjects.Bullet.target_hit()
+box_handler.pre_solve = collision_bullet_box
+tank_handler.pre_solve = collision_bullet_tank
+tank_handler.data["tanks_list"] = tanks_list
+tank_handler.data["game_objects_list"] = game_objects_list
+
+
+
+
 
 # ----- Main Loop -----#
 

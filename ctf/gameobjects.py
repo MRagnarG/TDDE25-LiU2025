@@ -229,7 +229,7 @@ class Tank(GamePhysicsObject):
         game_objects_list.append(bullet)
         self.ticks_since_shot = 0
         bullet.target_hit(game_objects_list, self)
-    
+
 
 
 class Box(GamePhysicsObject):
@@ -271,23 +271,7 @@ class Bullet(GamePhysicsObject):
         self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(angle)
     
     def target_hit(self, game_objects_list, tank):
-
-        for obj in game_objects_list:
-            if isinstance(obj, GamePhysicsObject):
-                #print(obj.body.position.x, "------obj")
-                obj_pos = pymunk.Vec2d(obj.body.position.x, obj.body.position.y)
-                if (obj_pos - self.body.position).length < 0.5:
-                    #if obj.shape.collision_type == 2 and obj != tank :
-                    #    print("big bomba")
-                    #     orig_sprite = obj.sprite
-                    #     obj.sprite = images.explosion
-                    #     obj.body.position = obj.body.start_position
-                    #     obj.sprite = orig_sprite
-
-                    if obj.shape.collision_type == 3:
-                        print("bomba")
-                        game_objects_list.remove(obj)
-
+        return
                     # self.body.velocity = 0
                     # game_objects_list.remove(self)
 
