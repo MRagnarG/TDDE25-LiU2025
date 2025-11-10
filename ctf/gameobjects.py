@@ -130,7 +130,7 @@ class Tank(GamePhysicsObject):
     NORMAL_MAX_SPEED = 2.0
     FLAG_MAX_SPEED = NORMAL_MAX_SPEED * 0.65
 
-    def __init__(self, x, y, orientation, sprite, space):
+    def __init__(self, x, y, orientation, sprite, space, destructable = True):
         super().__init__(x, y, orientation, sprite, space, True)
         # Define variable used to apply motion to the tanks
         self.acceleration = 0  # 1 forward, 0 for stand still, -1 for backwards
@@ -225,6 +225,8 @@ class Tank(GamePhysicsObject):
         bullet = Bullet(start.x, start.y, math.degrees(angle), space)
         game_objects_list.append(bullet)
         self.ticks_since_shot = 0
+        bullet.target_hit(game_objects_list, self)
+
 
 class Box(GamePhysicsObject):
     """ This class extends the GamePhysicsObject to handle box objects. """
@@ -263,6 +265,24 @@ class Bullet(GamePhysicsObject):
         angle = self.body.angle
         self.body.angular_velocity = 0
         self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(angle)
+    
+    def target_hit(self, game_objects_list, tank):
+
+        for obj in game_objects_list:
+            obj_pos = obj.body.position 
+            if (obj_pos - self.body.position).length < 0.2:
+                if obj.shape.collision_type == 2 and obj != tank :
+                    orig_sprite = obj.sprite
+                    obj.sprite = images.explosion
+                    obj.body.position = obj.body.start_position
+                    obj.sprite = orig_sprite
+
+
+                elif obj.shape.collision_type == 3 and obj.destructable:
+                    game_objects_list.remove(obj)
+                                    
+                self.body.velocity = 0
+                game_objects_list.remove(self)
 
 
 class GameVisibleObject(GameObject):
