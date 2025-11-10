@@ -112,7 +112,6 @@ def collision_bullet_tank(arb, space, data):
         space.remove(tank_shape, tank_shape.body)
         tank.body.position = current_map.flag_position[0], current_map.flag_position[1]
         data["game_objects_list"].remove(bullet)
-    print("okay")
     return False
 
 def collision_bullet_box(arb, space, data):
@@ -121,8 +120,10 @@ def collision_bullet_box(arb, space, data):
     bullet = bullet_shape.parent
     box = box_shape.parent
     space.remove(bullet_shape, bullet_shape.body)
-    # space.remove(arb.shapes[0], arb.shapes[0].body)
-    print("alright")
+    data["game_objects_list"].remove(bullet)
+    if box.destructable and box in data["game_objects_list"]:
+        data["game_objects_list"].remove(box)
+        space.remove(box_shape, box_shape.body)
     return False
 
 #Create handler
@@ -132,6 +133,7 @@ box_handler.pre_solve = collision_bullet_box
 tank_handler.pre_solve = collision_bullet_tank
 tank_handler.data["tanks_list"] = tanks_list
 tank_handler.data["game_objects_list"] = game_objects_list
+box_handler.data["game_objects_list"] = game_objects_list
 
 
 
