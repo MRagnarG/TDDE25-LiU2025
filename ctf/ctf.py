@@ -42,6 +42,7 @@ screen = pygame.display.set_mode(current_map.rect().size)
 # Genereate the Background
 background = pygame.Surface(screen.get_size())
 
+
 # Copy the grass tile all over the level area
 for x in range(0, current_map.width):
     for y in range(0, current_map.height):
@@ -51,7 +52,6 @@ for x in range(0, current_map.width):
         background.blit(
             images.grass, (x * images.TILE_SIZE, y * images.TILE_SIZE)
         )
-
 # -- Create the boxes
 for x in range(0, current_map.width):
     for y in range(0, current_map.height):
@@ -100,6 +100,11 @@ borders = [
 ]
 
 space.add(*borders)
+
+#Create handler
+tank_handler = space.add_collision_handler(1,2)
+box_handler = space.add_collision_handler(1,3)
+#box_handler.pre_solve = gameobjects.Bullet.target_hit()
 
 # ----- Main Loop -----#
 
@@ -163,15 +168,20 @@ while running:
     for obj in game_objects_list:
         obj.post_update()
 
+
+
     # -- Update Display
 
     screen.blit(background, (0, 0))
 
     for obj in game_objects_list:
         obj.update_screen(screen)
+
     for tanks in tanks_list:
         tanks.update()
         tanks.update_screen(screen)
+        if tank.has_shoot:
+            pass
 
     #   Redisplay the entire screen (see double buffer technique)
     pygame.display.flip()

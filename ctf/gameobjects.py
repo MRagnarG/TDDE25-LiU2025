@@ -142,6 +142,8 @@ class Tank(GamePhysicsObject):
         self.ticks_since_shot = 10_000
         self.shot_cooldown_ticks = 60
         self.shape.collision_type = 2
+        self.bullet = None
+        self.has_shoot = False
 
     def accelerate(self):
         """ Call this function to make the tank move forward. """
@@ -219,6 +221,7 @@ class Tank(GamePhysicsObject):
         if self.ticks_since_shot < self.shot_cooldown_ticks:
             return
         
+        self.has_shoot = True
         angle = self.body.angle
         start = self.body.position
 
@@ -226,6 +229,7 @@ class Tank(GamePhysicsObject):
         game_objects_list.append(bullet)
         self.ticks_since_shot = 0
         bullet.target_hit(game_objects_list, self)
+    
 
 
 class Box(GamePhysicsObject):
@@ -269,20 +273,23 @@ class Bullet(GamePhysicsObject):
     def target_hit(self, game_objects_list, tank):
 
         for obj in game_objects_list:
-            obj_pos = obj.body.position 
-            if (obj_pos - self.body.position).length < 0.2:
-                if obj.shape.collision_type == 2 and obj != tank :
-                    orig_sprite = obj.sprite
-                    obj.sprite = images.explosion
-                    obj.body.position = obj.body.start_position
-                    obj.sprite = orig_sprite
+            if isinstance(obj, GamePhysicsObject):
+                #print(obj.body.position.x, "------obj")
+                obj_pos = pymunk.Vec2d(obj.body.position.x, obj.body.position.y)
+                if (obj_pos - self.body.position).length < 0.5:
+                    #if obj.shape.collision_type == 2 and obj != tank :
+                    #    print("big bomba")
+                    #     orig_sprite = obj.sprite
+                    #     obj.sprite = images.explosion
+                    #     obj.body.position = obj.body.start_position
+                    #     obj.sprite = orig_sprite
 
+                    if obj.shape.collision_type == 3:
+                        print("bomba")
+                        game_objects_list.remove(obj)
 
-                elif obj.shape.collision_type == 3 and obj.destructable:
-                    game_objects_list.remove(obj)
-                                    
-                self.body.velocity = 0
-                game_objects_list.remove(self)
+                    # self.body.velocity = 0
+                    # game_objects_list.remove(self)
 
 
 class GameVisibleObject(GameObject):
