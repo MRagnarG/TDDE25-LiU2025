@@ -59,9 +59,31 @@ init_boxes(current_map, game_objects_list, space)
 # -- Create the tanks and the bases
 init_tanks(current_map, space, tanks_list, game_objects_list)
 
+
+# Collisions
+
+
+def collision_bullet_box(arb, space, data):
+    bullet_shape = arb.shapes[0]
+    box_shape = arb.shapes[1]
+    bullet = bullet_shape.parent
+    box = box_shape.parent
+    space.remove(bullet_shape, bullet_shape.body)
+    if bullet in data["game_objects_list"]:
+        data["game_objects_list"].remove(bullet)
+    if box.destructable and box in data["game_objects_list"]:
+        data["game_objects_list"].remove(box)
+        space.remove(box_shape, box_shape.body)
+    return False
 #Create handler
 
-init_handlers(space, tanks_list, game_objects_list, current_map)
+tank_handler = space.add_collision_handler(1,2)
+box_handler = space.add_collision_handler(1,3)
+box_handler.pre_solve = collision_bullet_box
+tank_handler.pre_solve = collision_bullet_tank
+tank_handler.data["tanks_list"] = tanks_list
+tank_handler.data["game_objects_list"] = game_objects_list
+box_handler.data["game_objects_list"] = game_objects_list
 
 
 

@@ -54,36 +54,3 @@ def create_borders(current_map, space):
 
 # --------------------------- COLLISION --------------------------
 
-def collision_bullet_tank(arb, space, data, current_map):
-    bullet_shape = arb.shapes[0]
-    tank_shape = arb.shapes[1]
-    bullet = bullet_shape.parent
-    tank = tank_shape.parent
-
-    if tank != data["tanks_list"][0]:
-        space.remove(bullet_shape, bullet_shape.body)
-        space.remove(tank_shape, tank_shape.body)
-        tank.body.position = current_map.flag_position[0], current_map.flag_position[1]
-        data["game_objects_list"].remove(bullet)
-    return False
-
-def collision_bullet_box(arb, space, data):
-    bullet_shape = arb.shapes[0]
-    box_shape = arb.shapes[1]
-    bullet = bullet_shape.parent
-    box = box_shape.parent
-    space.remove(bullet_shape, bullet_shape.body)
-    data["game_objects_list"].remove(bullet)
-    if box.destructable and box in data["game_objects_list"]:
-        data["game_objects_list"].remove(box)
-        space.remove(box_shape, box_shape.body)
-    return False
-
-def init_handlers(space, tanks_list, game_objects_list, current_map):
-    tank_handler = space.add_collision_handler(1,2)
-    box_handler = space.add_collision_handler(1,3)
-    box_handler.pre_solve = collision_bullet_box
-    tank_handler.pre_solve = collision_bullet_tank
-    tank_handler.data["tanks_list"] = tanks_list
-    tank_handler.data["game_objects_list"] = game_objects_list
-    box_handler.data["game_objects_list"] = game_objects_list
