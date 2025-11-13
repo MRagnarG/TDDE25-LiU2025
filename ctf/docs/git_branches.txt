@@ -1,0 +1,129 @@
+Git-kommando för branches:
+Main
+Development
+Graphics
+Sounds
+AI
+
+Struktur:
+- main
+  └── Development
+        ├── Graphics
+        ├── Sounds
+        └── AI
+
+OBS: Git är skiftlägeskänsligt. Jag använder exakt samma namn som ovan.
+
+----------------------------------------
+1. Utgångsläge (repo och remote)
+----------------------------------------
+# Gå till projektmappen
+cd /sök/väg/till/projekt
+
+# Om main inte finns lokalt men finns på remote
+git fetch origin
+git checkout -b main origin/main
+
+----------------------------------------
+2. Skapa branches lokalt
+----------------------------------------
+# 2.1 Development från main
+git checkout main
+git checkout -b Development
+
+# 2.2 Graphics från Development
+git checkout Development
+git checkout -b Graphics
+
+# 2.3 Sounds från Development
+git checkout Development
+git checkout -b Sounds
+
+# 2.4 AI från Development
+git checkout Development
+git checkout -b AI
+
+----------------------------------------
+3. Push av branches till remote (första gången)
+----------------------------------------
+# Se till att du har åtminstone en commit på varje branch innan push.
+
+# 3.1 main (om den inte redan är pushad)
+git checkout main
+git push -u origin main
+
+# 3.2 Development
+git checkout Development
+git push -u origin Development
+
+# 3.3 Graphics
+git checkout Graphics
+git push -u origin Graphics
+
+# 3.4 Sounds
+git checkout Sounds
+git push -u origin Sounds
+
+# 3.5 AI
+git checkout AI
+git push -u origin AI
+
+Efter första push kan du bara skriva:
+git push
+på respektive branch (upstream är satt av -u / --set-upstream).
+
+----------------------------------------
+4. Pull av en specifik branch
+----------------------------------------
+# Byt till branchen du vill uppdatera
+git checkout <BRANCHNAMN>
+
+# Hämta och merg:a senaste ändringar
+git pull origin <BRANCHNAMN>
+
+Exempel:
+git checkout Development
+git pull origin Development
+
+----------------------------------------
+5. Byta mellan branches
+----------------------------------------
+# Lista lokala branches
+git branch
+
+# Byt branch
+git checkout main
+git checkout Development
+git checkout Graphics
+git checkout Sounds
+git checkout AI
+
+----------------------------------------
+6. Standardarbetsflöde per branch
+----------------------------------------
+# 1. Byt till rätt branch
+git checkout Graphics
+
+# 2. Uppdatera branchen från remote
+git pull origin Graphics
+
+# 3. Jobba, lägg till filer och committa
+git add .
+git commit -m "Beskriv vad du gjort"
+
+# 4. Push ändringar
+git push
+
+----------------------------------------
+7. Skapa ny feature-branch från t.ex. Graphics (valfritt)
+----------------------------------------
+# Från Graphics
+git checkout Graphics
+
+# Skapa ny branch
+git checkout -b feature-namn
+
+# Gör ändringar, commit, push
+git add .
+git commit -m "Feature X"
+git push -u origin feature-namn
