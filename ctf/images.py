@@ -21,7 +21,7 @@ TILE_SIZE = 40  # Define the default size of tiles
 
 explosion = load_image('explosion.png')  # Image of an explosion
 
-grass = load_image('grass.png')  # Image of a grass tile
+desert = load_image('desert.png')  # Image of a desert tile
 
 rockbox = load_image('rockbox.png')  # Image of a rock box (wall)
 
@@ -32,13 +32,23 @@ woodbox = load_image('woodbox.png')  # Image of a wood box
 flag = load_image('flag.png')  # Image of flag
 
 bullet = load_image('bullet.png')
-bullet = pygame.transform.scale(bullet, (10, 10))
+bullet = pygame.transform.scale(bullet, (25, 25))
 bullet = pygame.transform.rotate(bullet, -90)
 
 # List of image of tanks of different colors
-tanks = [load_image('tank_orange.png'), load_image('tank_blue.png'), load_image('tank_white.png'),
-         load_image('tank_yellow.png'), load_image('tank_red.png'), load_image('tank_gray.png')]
+# List of image of tanks of different colors (original size, e.g. 256x256)
+tanks_orig = [load_image('tank_usa.png'), load_image('tank_russia.png'), load_image('tank_germany.png'),
+         load_image('tank_brazil.png'), load_image('tank_yellow.png'), load_image('tank_orange.png')]
 
 # List of image of bases corresponding to the color of each tank
-bases = [load_image('base_orange.png'), load_image('base_blue.png'), load_image('base_white.png'),
-         load_image('base_yellow.png'), load_image('base_red.png'), load_image('base_gray.png')]
+bases_orig = [load_image('base_usa.png'), load_image('base_russia.png'), load_image('base_germany.png'),
+         load_image('base_brazil.png'), load_image('base_yellow.png'), load_image('base_orange.png')]
+
+# Scale tanks to 20x20 for use in game
+TANK_SIZE = (30, 30)
+tanks = [pygame.transform.smoothscale(t, TANK_SIZE) for t in tanks_orig]
+
+BASE_SIZE = (15, 15)
+bases = [pygame.transform.smoothscale(b, BASE_SIZE) for b in bases_orig]
+
+

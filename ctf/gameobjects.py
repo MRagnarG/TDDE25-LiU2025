@@ -56,7 +56,7 @@ class GamePhysicsObject(GameObject):
         interaction of the objects.
     """
 
-    def __init__(self, x, y, orientation, sprite, space, movable):
+    def __init__(self, x, y, orientation, sprite, space, movable, collider_scale=1.0):
         """ Takes as parameters the starting coordinate (x,y), the orientation, the sprite (aka the image
             representing the object), the physic engine object (space) and whether the object can be
             moved (movable).
@@ -65,8 +65,8 @@ class GamePhysicsObject(GameObject):
         super().__init__(sprite)
 
         # Half dimensions of the object converted from screen coordinates to physic coordinates
-        half_width = 0.5 * self.sprite.get_width() / images.TILE_SIZE
-        half_height = 0.5 * self.sprite.get_height() / images.TILE_SIZE
+        half_width = 0.5 * self.sprite.get_width() * collider_scale / images.TILE_SIZE
+        half_height = 0.5 * self.sprite.get_height() * collider_scale / images.TILE_SIZE
 
         # Physical objects have a rectangular shape, the points correspond to the corners of that shape.
         points = [[-half_width, -half_height],
@@ -131,7 +131,7 @@ class Tank(GamePhysicsObject):
     FLAG_MAX_SPEED = NORMAL_MAX_SPEED * 0.65
 
     def __init__(self, x, y, orientation, sprite, space, destructable = True):
-        super().__init__(x, y, orientation, sprite, space, True)
+        super().__init__(x, y, orientation, sprite, space, True, collider_scale=0.6)
         # Define variable used to apply motion to the tanks
         self.acceleration = 0  # 1 forward, 0 for stand still, -1 for backwards
         self.rotation = 0  # 1 clockwise, 0 for no rotation, -1 counter clockwise
@@ -143,6 +143,7 @@ class Tank(GamePhysicsObject):
         self.shot_cooldown_ticks = 60
         self.shape.collision_type = 2
         self.has_shoot = False
+        self.desttructable = destructable
 
     def accelerate(self):
         """ Call this function to make the tank move forward. """

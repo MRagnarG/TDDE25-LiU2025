@@ -26,7 +26,7 @@ import images
 import gameobjects
 import maps
 from tools import *
-
+    
 # -- Constants
 FRAMERATE = 60
 
@@ -52,8 +52,8 @@ game_objects_list.append(flag)
 
 # -- Create borders
 create_borders(current_map, space)
-# -- Create grass
-init_grass(current_map, background)
+# -- Create desert
+init_desert(current_map, background)
 # -- Create the boxes
 init_boxes(current_map, game_objects_list, space)
 # -- Create the tanks and the bases
