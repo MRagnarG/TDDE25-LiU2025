@@ -1,6 +1,9 @@
 import gameobjects
 import images
 import pymunk
+import pygame
+from pygame.locals import *
+from pygame.color import *
 
 # ---------------- INIT ---------------------------------------------
 def init_tanks(current_map, space, tanks_list, game_objects_list):
@@ -50,6 +53,9 @@ def create_borders(current_map, space):
         pymunk.Segment(static_body, (0, h), (0, 0), 0),
     ]
     
+    for border in borders:
+        border.collision_type = 4
+
     space.add(*borders)
 
 # --------------------------- COLLISION --------------------------

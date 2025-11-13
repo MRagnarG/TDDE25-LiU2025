@@ -4,6 +4,7 @@ import math
 import pygame
 import pymunk
 import images
+from Sound import shoot_sound
 
 DEBUG = False  # Change this to set it in debug mode
 
@@ -224,7 +225,7 @@ class Tank(GamePhysicsObject):
         self.has_shoot = True
         angle = self.body.angle
         start = self.body.position
-
+        shoot_sound()
         bullet = Bullet(start.x, start.y, math.degrees(angle), space)
         game_objects_list.append(bullet)
         self.ticks_since_shot = 0
@@ -255,6 +256,7 @@ def get_box_with_type(x, y, type, space):
     if type == 3:  # Creates a movable non-destructable metalbox
         return Box(x, y, images.metalbox, True, space, False)
     
+    
 class Bullet(GamePhysicsObject):
     SPEED = 6.0
 
@@ -268,7 +270,6 @@ class Bullet(GamePhysicsObject):
         self.body.angular_velocity = 0
         self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(angle)
     
-
 
 class GameVisibleObject(GameObject):
     """ This class extends GameObject for object that are visible on screen but have no physical representation (bases and flag) """

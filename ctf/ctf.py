@@ -26,7 +26,8 @@ import images
 import gameobjects
 import maps
 from tools import *
-    
+from Sound import play_loop_music
+
 # -- Constants
 FRAMERATE = 60
 
@@ -71,15 +72,19 @@ def collision_bullet_tank(arb, space, data):
 
     if tank != data["tanks_list"][0]:
         space.remove(bullet_shape, bullet_shape.body)
-        space.remove(tank_shape, tank_shape.body)
-        tank.body.position = (
-            current_map.flag_position[0],
-            current_map.flag_position[1],
-        )
         if bullet in data["game_objects_list"]:
             data["game_objects_list"].remove(bullet)
-    return False
 
+        if getattr(tank, "flag", None) is not None:
+            flag = tank.flag
+            flag.is_on_tank = False
+            flag.x = tank.body.position.x
+            flag.y = tank.body.position.y
+            tank.flag = None
+
+        tank.body.position = tank.start_position
+        tank.body.velocity = pymunk.Vec2d(0, 0)
+    return False
 
 def collision_bullet_box(arb, space, data):
     bullet_shape = arb.shapes[0]
@@ -94,18 +99,31 @@ def collision_bullet_box(arb, space, data):
         space.remove(box_shape, box_shape.body)
     return False
 
+def collision_bullet_border(arb, space, data):
+    bullet_shape = arb.shapes[0] if arb.shapes[0].collision_type == 1 else arb.shapes[1]
+    bullet = bullet_shape.parent
+
+    space.remove(bullet_shape, bullet_shape.body)
+
+    if bullet in data["game_objects_list"]:
+        data["game_objects_list"].remove(bullet)
+
+    return False
 
 # Create handler
 
 tank_handler = space.add_collision_handler(1, 2)
 box_handler = space.add_collision_handler(1, 3)
+border_handler = space.add_collision_handler(1, 4)
 box_handler.pre_solve = collision_bullet_box
 tank_handler.pre_solve = collision_bullet_tank
+border_handler.pre_solve = collision_bullet_border
 tank_handler.data["tanks_list"] = tanks_list
 tank_handler.data["game_objects_list"] = game_objects_list
 box_handler.data["game_objects_list"] = game_objects_list
+border_handler.data["game_objects_list"] = game_objects_list
 
-
+play_loop_music()
 # ----- Main Loop -----#
 
 # -- Control whether the game run
