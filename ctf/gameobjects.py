@@ -254,6 +254,7 @@ def get_box_with_type(x, y, type, space):
     if type == 3:  # Creates a movable non-destructable metalbox
         return Box(x, y, images.metalbox, True, space, False)
     
+    
 class Bullet(GamePhysicsObject):
     SPEED = 6.0
 
@@ -267,7 +268,6 @@ class Bullet(GamePhysicsObject):
         self.body.angular_velocity = 0
         self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(angle)
     
-
 
 class GameVisibleObject(GameObject):
     """ This class extends GameObject for object that are visible on screen but have no physical representation (bases and flag) """
