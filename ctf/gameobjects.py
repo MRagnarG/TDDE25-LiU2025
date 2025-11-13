@@ -4,6 +4,7 @@ import math
 import pygame
 import pymunk
 import images
+from Sound import shoot_sound
 
 DEBUG = False  # Change this to set it in debug mode
 
@@ -223,7 +224,7 @@ class Tank(GamePhysicsObject):
         self.has_shoot = True
         angle = self.body.angle
         start = self.body.position
-
+        shoot_sound()
         bullet = Bullet(start.x, start.y, math.degrees(angle), space)
         game_objects_list.append(bullet)
         self.ticks_since_shot = 0

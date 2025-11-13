@@ -26,6 +26,7 @@ import images
 import gameobjects
 import maps
 from tools import *
+from Sound import play_loop_music
 
 # -- Constants
 FRAMERATE = 60
@@ -122,7 +123,7 @@ tank_handler.data["game_objects_list"] = game_objects_list
 box_handler.data["game_objects_list"] = game_objects_list
 border_handler.data["game_objects_list"] = game_objects_list
 
-
+play_loop_music()
 # ----- Main Loop -----#
 
 # -- Control whether the game run
