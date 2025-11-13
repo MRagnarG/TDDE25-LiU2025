@@ -142,7 +142,6 @@ class Tank(GamePhysicsObject):
         self.ticks_since_shot = 10_000
         self.shot_cooldown_ticks = 60
         self.shape.collision_type = 2
-        self.bullet = None
         self.has_shoot = False
 
     def accelerate(self):
@@ -228,8 +227,6 @@ class Tank(GamePhysicsObject):
         bullet = Bullet(start.x, start.y, math.degrees(angle), space)
         game_objects_list.append(bullet)
         self.ticks_since_shot = 0
-        bullet.target_hit(game_objects_list, self)
-
 
 
 class Box(GamePhysicsObject):
@@ -270,10 +267,6 @@ class Bullet(GamePhysicsObject):
         self.body.angular_velocity = 0
         self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(angle)
     
-    def target_hit(self, game_objects_list, tank):
-        return
-                    # self.body.velocity = 0
-                    # game_objects_list.remove(self)
 
 
 class GameVisibleObject(GameObject):

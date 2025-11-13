@@ -72,10 +72,14 @@ def collision_bullet_tank(arb, space, data):
     if tank != data["tanks_list"][0]:
         space.remove(bullet_shape, bullet_shape.body)
         space.remove(tank_shape, tank_shape.body)
-        tank.body.position = current_map.flag_position[0], current_map.flag_position[1]
+        tank.body.position = (
+            current_map.flag_position[0],
+            current_map.flag_position[1],
+        )
         if bullet in data["game_objects_list"]:
             data["game_objects_list"].remove(bullet)
     return False
+
 
 def collision_bullet_box(arb, space, data):
     bullet_shape = arb.shapes[0]
@@ -89,16 +93,17 @@ def collision_bullet_box(arb, space, data):
         data["game_objects_list"].remove(box)
         space.remove(box_shape, box_shape.body)
     return False
-#Create handler
 
-tank_handler = space.add_collision_handler(1,2)
-box_handler = space.add_collision_handler(1,3)
+
+# Create handler
+
+tank_handler = space.add_collision_handler(1, 2)
+box_handler = space.add_collision_handler(1, 3)
 box_handler.pre_solve = collision_bullet_box
 tank_handler.pre_solve = collision_bullet_tank
 tank_handler.data["tanks_list"] = tanks_list
 tank_handler.data["game_objects_list"] = game_objects_list
 box_handler.data["game_objects_list"] = game_objects_list
-
 
 
 # ----- Main Loop -----#
@@ -107,9 +112,6 @@ box_handler.data["game_objects_list"] = game_objects_list
 running = True
 
 skip_update = 0
-
-moving = 0  # Lade till variabler som lagrar vilka knappar som är nedtryckta eller om ingen knapp är tryckt
-turning = 0  # Det förhindrar att tanken stannar helt plötsligt
 
 while running:
     # -- Handle the events
@@ -162,8 +164,6 @@ while running:
     #   Update object that depends on an other object position (for instance a flag)
     for obj in game_objects_list:
         obj.post_update()
-
-
 
     # -- Update Display
 
