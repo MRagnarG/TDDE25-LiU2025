@@ -48,7 +48,8 @@ class Ai:
         self.update_grid_pos()
 
     def update_grid_pos(self):
-        """ This should only be called in the beginning, or at the end of a move_cycle. """
+        """ This should only be called in the beginning, or at the end of a move_cycle.
+        """
         self.grid_pos = self.get_tile_of_position(self.tank.body.position)
 
     def decide(self):

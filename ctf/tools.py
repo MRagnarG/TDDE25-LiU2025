@@ -6,6 +6,8 @@ from pygame.locals import *
 from pygame.color import *
 
 # ---------------- INIT ---------------------------------------------
+
+
 def init_tanks(current_map, space, tanks_list, game_objects_list):
     for i in range(0, len(current_map.start_positions)):
         # Get the starting position of the tank "i"
@@ -20,6 +22,8 @@ def init_tanks(current_map, space, tanks_list, game_objects_list):
         game_objects_list.append(base)
 
 # Copy the grass tile all over the level area
+
+
 def init_grass(current_map, background):
     for x in range(0, current_map.width):
         for y in range(0, current_map.height):
@@ -30,6 +34,8 @@ def init_grass(current_map, background):
                 images.grass, (x * images.TILE_SIZE, y * images.TILE_SIZE)
             )
 # -- Create the boxes
+
+
 def init_boxes(current_map, game_objects_list, space):
     for x in range(0, current_map.width):
         for y in range(0, current_map.height):
@@ -42,6 +48,7 @@ def init_boxes(current_map, game_objects_list, space):
                 box = gameobjects.get_box_with_type(x, y, box_type, space=space)
                 game_objects_list.append(box)
 
+
 def create_borders(current_map, space):
     static_body = space.static_body
     w = current_map.width
@@ -52,11 +59,10 @@ def create_borders(current_map, space):
         pymunk.Segment(static_body, (w, h), (0, h), 0),
         pymunk.Segment(static_body, (0, h), (0, 0), 0),
     ]
-    
+
     for border in borders:
         border.collision_type = 4
 
     space.add(*borders)
 
 # --------------------------- COLLISION --------------------------
-

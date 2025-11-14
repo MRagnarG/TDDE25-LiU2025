@@ -62,8 +62,6 @@ init_tanks(current_map, space, tanks_list, game_objects_list)
 
 
 # Collisions
-
-
 def collision_bullet_tank(arb, space, data):
     bullet_shape = arb.shapes[0]
     tank_shape = arb.shapes[1]
@@ -86,6 +84,7 @@ def collision_bullet_tank(arb, space, data):
         tank.body.velocity = pymunk.Vec2d(0, 0)
     return False
 
+
 def collision_bullet_box(arb, space, data):
     bullet_shape = arb.shapes[0]
     box_shape = arb.shapes[1]
@@ -99,6 +98,7 @@ def collision_bullet_box(arb, space, data):
         space.remove(box_shape, box_shape.body)
     return False
 
+
 def collision_bullet_border(arb, space, data):
     bullet_shape = arb.shapes[0] if arb.shapes[0].collision_type == 1 else arb.shapes[1]
     bullet = bullet_shape.parent
@@ -111,6 +111,7 @@ def collision_bullet_border(arb, space, data):
     return False
 
 # Create handler
+
 
 tank_handler = space.add_collision_handler(1, 2)
 box_handler = space.add_collision_handler(1, 3)
@@ -176,10 +177,10 @@ while running:
     else:
         skip_update -= 1
 
-    #   Check collisions and update the objects position
+    # Check collisions and update the objects position
     space.step(1 / FRAMERATE)
 
-    #   Update object that depends on an other object position (for instance a flag)
+    # Update object that depends on an other object position (for instance a flag)
     for obj in game_objects_list:
         obj.post_update()
 
@@ -196,8 +197,8 @@ while running:
         if tank.has_shoot:
             pass
 
-    #   Redisplay the entire screen (see double buffer technique)
+    # Redisplay the entire screen (see double buffer technique)
     pygame.display.flip()
 
-    #   Control the game framerate
+    # Control the game framerate
     clock.tick(FRAMERATE)
