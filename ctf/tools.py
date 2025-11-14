@@ -58,5 +58,5 @@ def create_borders(current_map, space):
 
     space.add(*borders)
 
-# --------------------------- COLLISION --------------------------
+# --------------------------- IMAGE TOOLS --------------------------
 

@@ -261,7 +261,7 @@ class Bullet(GamePhysicsObject):
     SPEED = 6.0
 
     def __init__(self, x, y, orientation, space):
-        super().__init__(x, y, orientation, images.bullet, space, True)
+        super().__init__(x, y, orientation, images.bullet, space, True, collider_scale=0.8)
         self.shape.collision_type = 1
         self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(self.body.angle)
     
