@@ -21,17 +21,15 @@ def init_tanks(current_map, space, tanks_list, game_objects_list):
         # Add the base to the list of objects
         game_objects_list.append(base)
 
-# Copy the grass tile all over the level area
-
-
-def init_grass(current_map, background):
+# Copy the desert tile all over the level area
+def init_desert(current_map, background):
     for x in range(0, current_map.width):
         for y in range(0, current_map.height):
             # The call to the function "blit" will copy the image
-            # contained in "images.grass" into the "background"
+            # contained in "images.desert" into the "background"
             # image at the coordinates given as the second argument
             background.blit(
-                images.grass, (x * images.TILE_SIZE, y * images.TILE_SIZE)
+                images.desert, (x * images.TILE_SIZE, y * images.TILE_SIZE)
             )
 # -- Create the boxes
 
@@ -41,7 +39,7 @@ def init_boxes(current_map, game_objects_list, space):
         for y in range(0, current_map.height):
             # Get the type of boxes
             box_type = current_map.boxAt(x, y)
-            # If the box type is not 0 (aka grass tile), create a box
+            # If the box type is not 0 (aka desert tile), create a box
             if box_type != 0:
                 # Create a "Box" using the box_type, aswell as the x,y coordinates,
                 # and the pymunk space
@@ -65,4 +63,5 @@ def create_borders(current_map, space):
 
     space.add(*borders)
 
-# --------------------------- COLLISION --------------------------
+# --------------------------- IMAGE TOOLS --------------------------
+
