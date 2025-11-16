@@ -25,9 +25,10 @@ def image_rescale(img, obj):
     scales = {
         "normal": (TILE_SIZE, TILE_SIZE),
         "flag": (40, 40),
-        "bullet": (25, 25),
-        "tanks": (40, 40),
-        "bases": (20, 20),
+        "bullet": (5, 5),
+        "tanks": (42, 42),
+        "bases": (25, 25),
+        "trail": (15, 15),
     }
     return pygame.transform.scale(img, scales[obj])
 
@@ -39,7 +40,8 @@ rockbox = load_image("rockbox.png")  # Image of a rock box (wall)
 metalbox = load_image("metalbox.png")  # Image of a metal box
 woodbox = load_image("woodbox.png")  # Image of a wood box
 flag = load_image("flag.png")  # Image of flag
-bullet = load_image("bullet.png")
+bullet = load_image("bullet2.png")
+trail_bullet = load_image("bullet_trail.png")
 
 # List of image of tanks of different colors (original size, e.g. 256x256)
 tanks_orig = [
@@ -70,7 +72,10 @@ woodbox = image_rescale(woodbox, "normal")
 flag = image_rescale(flag, "flag")
 
 bullet = image_rescale(bullet, "bullet")
-bullet = pygame.transform.rotate(bullet, -90)
+bullet = pygame.transform.rotate(bullet, 135)
+
+trail_bullet = image_rescale(trail_bullet, "trail")
+trail_bullet = pygame.transform.rotate(trail_bullet, -90)
 
 # Scale tanks to 30x30 for use in game
 tanks = [image_rescale(t, "tanks") for t in tanks_orig]
