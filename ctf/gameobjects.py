@@ -4,6 +4,7 @@ import math
 import pygame
 import pymunk
 import images
+from Sound import shoot_sound
 
 DEBUG = False  # Change this to set it in debug mode
 
@@ -130,7 +131,7 @@ class Tank(GamePhysicsObject):
     NORMAL_MAX_SPEED = 2.0
     FLAG_MAX_SPEED = NORMAL_MAX_SPEED * 0.65
 
-    def __init__(self, x, y, orientation, sprite, space, destructable = True):
+    def __init__(self, x, y, orientation, sprite, space, destructable=True):
         super().__init__(x, y, orientation, sprite, space, True)
         # Define variable used to apply motion to the tanks
         self.acceleration = 0  # 1 forward, 0 for stand still, -1 for backwards
@@ -219,11 +220,11 @@ class Tank(GamePhysicsObject):
         """ Call this function to shoot a missile (current implementation does nothing ! you need to implement it yourself) """
         if self.ticks_since_shot < self.shot_cooldown_ticks:
             return
-        
+
         self.has_shoot = True
         angle = self.body.angle
         start = self.body.position
-
+        shoot_sound()
         bullet = Bullet(start.x, start.y, math.degrees(angle), space)
         game_objects_list.append(bullet)
         self.ticks_since_shot = 0
@@ -253,7 +254,8 @@ def get_box_with_type(x, y, type, space):
         return Box(x, y, images.woodbox, True, space, True)
     if type == 3:  # Creates a movable non-destructable metalbox
         return Box(x, y, images.metalbox, True, space, False)
-    
+
+
 class Bullet(GamePhysicsObject):
     SPEED = 6.0
 
@@ -261,12 +263,11 @@ class Bullet(GamePhysicsObject):
         super().__init__(x, y, orientation, images.bullet, space, True)
         self.shape.collision_type = 1
         self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(self.body.angle)
-    
+
     def update(self):
         angle = self.body.angle
         self.body.angular_velocity = 0
         self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(angle)
-    
 
 
 class GameVisibleObject(GameObject):
