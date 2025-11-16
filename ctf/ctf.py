@@ -26,6 +26,7 @@ import images
 import gameobjects
 import maps
 from tools import *
+from Sound import play_loop_music
 
 # -- Constants
 FRAMERATE = 60
@@ -61,8 +62,6 @@ init_tanks(current_map, space, tanks_list, game_objects_list)
 
 
 # Collisions
-
-
 def collision_bullet_tank(arb, space, data):
     bullet_shape = arb.shapes[0]
     tank_shape = arb.shapes[1]
@@ -71,13 +70,18 @@ def collision_bullet_tank(arb, space, data):
 
     if tank != data["tanks_list"][0]:
         space.remove(bullet_shape, bullet_shape.body)
-        space.remove(tank_shape, tank_shape.body)
-        tank.body.position = (
-            current_map.flag_position[0],
-            current_map.flag_position[1],
-        )
         if bullet in data["game_objects_list"]:
             data["game_objects_list"].remove(bullet)
+
+        if getattr(tank, "flag", None) is not None:
+            flag = tank.flag
+            flag.is_on_tank = False
+            flag.x = tank.body.position.x
+            flag.y = tank.body.position.y
+            tank.flag = None
+
+        tank.body.position = tank.start_position
+        tank.body.velocity = pymunk.Vec2d(0, 0)
     return False
 
 
@@ -95,17 +99,32 @@ def collision_bullet_box(arb, space, data):
     return False
 
 
+def collision_bullet_border(arb, space, data):
+    bullet_shape = arb.shapes[0] if arb.shapes[0].collision_type == 1 else arb.shapes[1]
+    bullet = bullet_shape.parent
+
+    space.remove(bullet_shape, bullet_shape.body)
+
+    if bullet in data["game_objects_list"]:
+        data["game_objects_list"].remove(bullet)
+
+    return False
+
 # Create handler
+
 
 tank_handler = space.add_collision_handler(1, 2)
 box_handler = space.add_collision_handler(1, 3)
+border_handler = space.add_collision_handler(1, 4)
 box_handler.pre_solve = collision_bullet_box
 tank_handler.pre_solve = collision_bullet_tank
+border_handler.pre_solve = collision_bullet_border
 tank_handler.data["tanks_list"] = tanks_list
 tank_handler.data["game_objects_list"] = game_objects_list
 box_handler.data["game_objects_list"] = game_objects_list
+border_handler.data["game_objects_list"] = game_objects_list
 
-
+play_loop_music()
 # ----- Main Loop -----#
 
 # -- Control whether the game run
@@ -114,16 +133,12 @@ running = True
 skip_update = 0
 
 while running:
-    # -- Handle the events
-    for event in pygame.event.get():
-        # Check if we receive a QUIT event (for instance, if the user press the
-        # close button of the wiendow) or if the user press the escape key.
-        if event.type == QUIT or (
-            event.type == KEYDOWN and event.key == K_ESCAPE
-        ):
-            running = False
+    pygame.event.get()
     pressed = pygame.key.get_pressed()
     tank = tanks_list[0]
+
+    if pressed[K_ESCAPE]:
+        running = False
 
     if pressed[K_SPACE]:
         tanks_list[0].shoot(space, game_objects_list)
@@ -148,6 +163,10 @@ while running:
         if tank.has_won():
             exit()  # SKA TAS BORT SEDAN!
 
+    ai_bots = []
+    for t in tanks_list[1:]:
+        ai_bots.append(ai.Ai(t, game_objects_list, tanks_list, space, current_map))
+
     # -- Update physics
     if skip_update == 0:
         # Loop over all the game objects and update their speed in function of their
@@ -158,10 +177,10 @@ while running:
     else:
         skip_update -= 1
 
-    #   Check collisions and update the objects position
+    # Check collisions and update the objects position
     space.step(1 / FRAMERATE)
 
-    #   Update object that depends on an other object position (for instance a flag)
+    # Update object that depends on an other object position (for instance a flag)
     for obj in game_objects_list:
         obj.post_update()
 
@@ -178,8 +197,8 @@ while running:
         if tank.has_shoot:
             pass
 
-    #   Redisplay the entire screen (see double buffer technique)
+    # Redisplay the entire screen (see double buffer technique)
     pygame.display.flip()
 
-    #   Control the game framerate
+    # Control the game framerate
     clock.tick(FRAMERATE)
