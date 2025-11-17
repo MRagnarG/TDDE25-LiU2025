@@ -8,7 +8,7 @@ from pygame.color import *
 # ---------------- INIT ---------------------------------------------
 
 
-def init_tanks(current_map, space, tanks_list, game_objects_list):
+def init_tanks(current_map, space, tanks_list, bases_list):
     for i in range(0, len(current_map.start_positions)):
         # Get the starting position of the tank "i"
         pos = current_map.start_positions[i]
@@ -19,7 +19,7 @@ def init_tanks(current_map, space, tanks_list, game_objects_list):
         # Add the tank to the list of tanks
         tanks_list.append(tank)
         # Add the base to the list of objects
-        game_objects_list.append(base)
+        bases_list.append(base)
 
 # Copy the desert tile all over the level area
 def init_desert(current_map, background):

@@ -373,16 +373,18 @@ class BulletTrail(GameVisibleObject):
             self.orientation = -math.degrees(self.bullet.body.angle)
 
 class Explosion(GameVisibleObject):
-    def __init__(self, bullet: Bullet, game_objects_list):
-        self.obj_hit = bullet
-        x = bullet.x
-        y = bullet.y
-        self.ticks_since_hit = 20_0000
+    def __init__(self, x, y, game_objects_list):
+        self.x = x
+        self.y = y
+        self.ticks_since_hit = 10_0000
         if self.ticks_since_hit == 0:
             game_objects_list.remove(self)
+        self.game_objects_list = game_objects_list
+
         super().__init__(x, y, sprite= images.explosion)
     
     def update(self):
         self.ticks_since_hit -= 10_000
-
+        if self.ticks_since_hit <= 0 and self in self.game_objects_list:
+            self.game_objects_list.remove(self)
             

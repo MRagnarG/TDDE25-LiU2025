@@ -37,6 +37,7 @@ current_map = maps.map0
 #   List of all game objects
 game_objects_list = []
 tanks_list = []
+bases_list = []
 
 # -- Resize the screen to the size of the current level
 screen = pygame.display.set_mode(current_map.rect().size)
@@ -58,7 +59,7 @@ init_desert(current_map, background)
 # -- Create the boxes
 init_boxes(current_map, game_objects_list, space)
 # -- Create the tanks and the bases
-init_tanks(current_map, space, tanks_list, game_objects_list)
+init_tanks(current_map, space, tanks_list, bases_list)
 
 
 # Collisions
@@ -70,7 +71,9 @@ def collision_bullet_tank(arb, space, data):
     tank.life -= bullet.damage
 
     if tank != data["tanks_list"][0]:
-        explosion = gameobjects.Explosion(bullet, data["game_objects_list"])
+        exp_x = tank.body.position.x
+        exp_y = tank.body.position.y
+        explosion = gameobjects.Explosion(exp_x, exp_y, data["game_objects_list"])
         data["game_objects_list"].append(explosion)
         space.remove(bullet_shape, bullet_shape.body)
         if bullet in data["game_objects_list"]:
@@ -106,7 +109,9 @@ def collision_bullet_box(arb, space, data):
 
     if box.destructable:
         box.life -= bullet.damage
-        explosion = gameobjects.Explosion(bullet, data["game_objects_list"])
+        exp_x = box.body.position.x
+        exp_y = box.body.position.y
+        explosion = gameobjects.Explosion(exp_x, exp_y, data["game_objects_list"])
         data["game_objects_list"].append(explosion)
 
     space.remove(bullet_shape, bullet_shape.body)
@@ -216,14 +221,18 @@ while running:
 
     screen.blit(background, (0, 0))
 
-    for obj in game_objects_list:
-        obj.update_screen(screen)
+    for base in bases_list:
+        base.update_screen(screen)
+        base.update()
 
     for tanks in tanks_list:
         tanks.update()
         tanks.update_screen(screen)
         if tank.has_shoot:
             pass
+
+    for obj in game_objects_list:
+        obj.update_screen(screen)
 
     # Redisplay the entire screen (see double buffer technique)
     pygame.display.flip()
