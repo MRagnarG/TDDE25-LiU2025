@@ -29,7 +29,7 @@ def image_rescale(img, obj):
         "tanks": (42, 42),
         "bases": (25, 25),
         "trail": (20, 15),
-        "explosion" : (20, 20)
+        "explosion" : (35, 35)
     }
     return pygame.transform.scale(img, scales[obj])
 

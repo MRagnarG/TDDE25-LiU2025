@@ -8,7 +8,7 @@ from pygame.color import *
 # ---------------- INIT ---------------------------------------------
 
 
-def init_tanks(current_map, space, tanks_list, game_objects_list):
+def init_tanks(current_map, space, tanks_list, bases_list):
     for i in range(0, len(current_map.start_positions)):
         # Get the starting position of the tank "i"
         pos = current_map.start_positions[i]
@@ -19,7 +19,7 @@ def init_tanks(current_map, space, tanks_list, game_objects_list):
         # Add the tank to the list of tanks
         tanks_list.append(tank)
         # Add the base to the list of objects
-        game_objects_list.append(base)
+        bases_list.append(base)
 
 # Copy the desert tile all over the level area
 def init_desert(current_map, background):
@@ -73,9 +73,21 @@ def collision_bullet_box(arb, space, data):
     space.remove(bullet_shape, bullet_shape.body)
     if bullet in data["game_objects_list"]:
         data["game_objects_list"].remove(bullet)
+
     if box.destructable and box in data["game_objects_list"]:
-        data["game_objects_list"].remove(box)
-        space.remove(box_shape, box_shape.body)
+        box.life -= bullet.damage
+        exp_x = box.body.position.x
+        exp_y = box.body.position.y
+        explosion = gameobjects.Explosion(exp_x, exp_y, data["game_objects_list"])
+        data["game_objects_list"].append(explosion)
+        if box.life == 0:
+            data["game_objects_list"].remove(box)
+            space.remove(box_shape, box_shape.body)
+    
+    trail = bullet.trail
+    if trail in data["game_objects_list"]:
+        data["game_objects_list"].remove(trail)
+
     return False
 
 def collision_bullet_border(arb, space, data):
@@ -96,10 +108,24 @@ def collision_bullet_tank(arb, space, data):
     tank = tank_shape.parent
 
     if tank != bullet.parent: 
+        exp_x = tank.body.position.x
+        exp_y = tank.body.position.y
+        explosion = gameobjects.Explosion(
+            exp_x, exp_y, data["game_objects_list"]
+        )
+        data["game_objects_list"].append(explosion)
         space.remove(bullet_shape, bullet_shape.body)
         if bullet in data["game_objects_list"]:
             data["game_objects_list"].remove(bullet)
 
-        tank.body.position = tank.start_position
-        tank.body.velocity = pymunk.Vec2d(0, 0)
+        trail = bullet.trail
+        if trail in data["game_objects_list"]:
+            trail = bullet.trail
+            data["game_objects_list"].remove(trail)
+
+        if tank.life == 0:
+            tank.body.position = tank.start_position
+            tank.body.velocity = pymunk.Vec2d(0, 0)
+            tank.life = 30
+
     return False

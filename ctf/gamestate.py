@@ -20,6 +20,7 @@ class Gamestate:
 
         self.game_objects_list = []
         self.tanks_list = []
+        self.bases_list = []
 
         # -- Resize the screen to the size of the current level
         self.screen = pygame.display.set_mode(self.current_map.rect().size)
@@ -35,7 +36,7 @@ class Gamestate:
         create_borders(self.current_map, self.space)
         init_desert(self.current_map, self.background)
         init_boxes(self.current_map, self.game_objects_list, self.space)
-        init_tanks(self.current_map, self.space, self.tanks_list, self.game_objects_list)
+        init_tanks(self.current_map, self.space, self.tanks_list, self.bases_list)
 
         # Kollisionshanterare
         self.create_handlers()
@@ -56,20 +57,30 @@ class Gamestate:
         border_handler.data["game_objects_list"] = self.game_objects_list
 
     def update(self):
+        for base in self.bases_list:
+            base.update()
+
+        for tanks in self.tanks_list:
+            tanks.update()
+
         for obj in self.game_objects_list:
             obj.update()
-        self.space.step(1 / self.FRAMERATE)
-        for obj in self.game_objects_list:
             obj.post_update()
+
+        self.space.step(1 / self.FRAMERATE)
 
     def draw(self):
         self.screen.blit(self.background, (0, 0))
+        
+        for base in self.bases_list:
+            base.update_screen(self.screen)
+
+        for tanks in self.tanks_list:
+            tanks.update_screen(self.screen)
 
         for obj in self.game_objects_list:
             obj.update_screen(self.screen)
-        for tanks in self.tanks_list:
-            tanks.update()
-            tanks.update_screen(self.screen)
+
         pygame.display.flip()
 
     def handle_events(self):
