@@ -29,11 +29,4 @@ while running:
         print(score_list)
         game_state = Gamestate()
 
-    ai_bots = []
-    for t in tanks_list[1:]:
-        ai_bots.append(ai.Ai(t, game_objects_list, tanks_list, space, current_map))
-
-    for bot in ai_bots:
-        bot.decide()
-
     game_state.clock.tick(game_state.FRAMERATE)
