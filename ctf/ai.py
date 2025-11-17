@@ -58,7 +58,7 @@ class Ai:
         if not self.path:
             self.path = self.find_shortest_path()
             return
-        
+
         next_tile = self.path[0]
 
         pass  # To be implemented
