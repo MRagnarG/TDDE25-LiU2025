@@ -33,7 +33,7 @@ class Gamestate:
         )
         self.game_objects_list.append(self.flag)
         create_borders(self.current_map, self.space)
-        init_grass(self.current_map, self.background)
+        init_desert(self.current_map, self.background)
         init_boxes(self.current_map, self.game_objects_list, self.space)
         init_tanks(self.current_map, self.space, self.tanks_list, self.game_objects_list)
 

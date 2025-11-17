@@ -256,7 +256,6 @@ class Tank(GamePhysicsObject):
         start = self.body.position
         shoot_sound()
         bullet = Bullet(start.x, start.y, math.degrees(angle), space, parent = self)
-        bullet = Bullet(start.x, start.y, math.degrees(angle), space)
         trail = BulletTrail(bullet)
         bullet.trail = trail
         game_objects_list.append(bullet)
@@ -306,7 +305,6 @@ class Bullet(GamePhysicsObject):
         self.shape.collision_type = 1
         self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(self.body.angle)
         self.parent = parent
-    
         self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(
             self.body.angle
         )
