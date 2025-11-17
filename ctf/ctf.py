@@ -70,9 +70,10 @@ def collision_bullet_tank(arb, space, data):
     tank.life -= bullet.damage
 
     if tank != data["tanks_list"][0]:
+        explosion = gameobjects.Explosion(bullet, data["game_objects_list"])
+        data["game_objects_list"].append(explosion)
         space.remove(bullet_shape, bullet_shape.body)
         if bullet in data["game_objects_list"]:
-            bullet.sprite = images.explosion
             data["game_objects_list"].remove(bullet)
        
         trail = bullet.trail
@@ -105,7 +106,8 @@ def collision_bullet_box(arb, space, data):
 
     if box.destructable:
         box.life -= bullet.damage
-        bullet.sprite = images.explosion
+        explosion = gameobjects.Explosion(bullet, data["game_objects_list"])
+        data["game_objects_list"].append(explosion)
 
     space.remove(bullet_shape, bullet_shape.body)
     trail = bullet.trail
@@ -171,7 +173,7 @@ while running:
         running = False
 
     if pressed[K_SPACE]:
-        tanks_list[0].shoot(space, game_objects_list)
+        tank.shoot(space, game_objects_list)
 
     if pressed[K_w]:
         tank.accelerate()
