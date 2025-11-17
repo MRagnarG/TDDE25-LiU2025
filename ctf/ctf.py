@@ -68,10 +68,16 @@ def collision_bullet_tank(arb, space, data):
     bullet = bullet_shape.parent
     tank = tank_shape.parent
 
+
     if tank != data["tanks_list"][0]:
         space.remove(bullet_shape, bullet_shape.body)
         if bullet in data["game_objects_list"]:
             data["game_objects_list"].remove(bullet)
+       
+        trail = bullet.trail
+        if trail in data["game_objects_list"]:
+            trail = bullet.trail
+            data["game_objects_list"].remove(trail)
 
         if getattr(tank, "flag", None) is not None:
             flag = tank.flag
@@ -94,7 +100,9 @@ def collision_bullet_box(arb, space, data):
 
     space.remove(bullet_shape, bullet_shape.body)
     trail = bullet.trail
-    game_objects_list.remove(trail)
+    if trail in data["game_objects_list"]:
+        trail = bullet.trail
+        data["game_objects_list"].remove(trail)
 
     if bullet in data["game_objects_list"]:
         data["game_objects_list"].remove(bullet)
