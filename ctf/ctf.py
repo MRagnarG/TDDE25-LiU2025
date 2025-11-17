@@ -167,6 +167,9 @@ while running:
     for t in tanks_list[1:]:
         ai_bots.append(ai.Ai(t, game_objects_list, tanks_list, space, current_map))
 
+    for bot in ai_bots:
+        bot.decide()
+
     # -- Update physics
     if skip_update == 0:
         # Loop over all the game objects and update their speed in function of their

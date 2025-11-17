@@ -55,6 +55,12 @@ class Ai:
     def decide(self):
         """ Main decision function that gets called on every tick of the game.
         """
+        if not self.path:
+            self.path = self.find_shortest_path()
+            return
+        
+        next_tile = self.path[0]
+
         pass  # To be implemented
 
     def maybe_shoot(self):
@@ -74,8 +80,37 @@ class Ai:
         """ A simple Breadth First Search using integer coordinates as our nodes.
             Edges are calculated as we go, using an external function.
         """
-        # To be implemented
-        shortest_path = []
+        start = self.grid_pos
+        target = self.get_target_tile()
+
+        if start == target:
+            return deque()
+
+        queue = deque()
+        queue.append((start, [start]))
+
+        visited = set()
+        visited.add(start)
+
+        shortest_path = None
+
+        while queue:
+            node, path = queue.popleft()
+
+            if node == target:
+                shortest_path = path
+                break
+
+            for neighbor in self.get_tile_neighbors(node):
+                if neighbor not in visited:
+                    queue.append(neighbor)
+                    new_path = path + [neighbor]
+                    visited.add((neighbor, new_path))
+
+        if shortest_path is None:
+            return deque()
+
+        shortest_path = shortest_path[1:]
         return deque(shortest_path)
 
     def get_target_tile(self):
@@ -111,10 +146,23 @@ class Ai:
             A bordering square is only considered accessible if it is grass
             or a wooden box.
         """
-        neighbors = []  # Find the coordinates of the tiles' four neighbors
-        return filter(self.filter_tile_neighbors, neighbors)
+        x, y = int(coord_vec.x,), int(coord_vec.y)
+        neigh = [pymunk.Vec2d(x + 1, y),
+                 pymunk.Vec2d(x - 1, y),
+                 pymunk.Vec2d(x, y + 1),
+                 pymunk.Vec2d(x, y - 1)
+                 ]
+
+        return [n for n in neigh if self.filter_tile_neighbors(n)]
 
     def filter_tile_neighbors(self, coord):
         """ Used to filter the tile to check if it is a neighbor of the tank.
         """
-        return True
+        x, y = int(coord.x), int(coord.y)
+
+        if x < 0 or x > self.max_x or y < 0 or y > self.max_y:
+            return False
+
+        tile = self.currentmap.boxAt
+
+        return tile in (0, 2)
