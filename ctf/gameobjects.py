@@ -173,6 +173,7 @@ class Tank(GamePhysicsObject):
         self.shape.collision_type = 2
         self.has_shoot = False
         self.desttructable = destructable
+        self.life = 30
 
     def accelerate(self):
         """Call this function to make the tank move forward."""
@@ -279,7 +280,8 @@ class Box(GamePhysicsObject):
         super().__init__(x, y, 0, sprite, space, movable)
         self.destructable = destructable
         self.shape.collision_type = 3
-
+        if destructable:
+            self.life = 20
 
 def get_box_with_type(x, y, type, space):
     """Create a box with the correct type at coordinate x, y.
@@ -314,11 +316,13 @@ class Bullet(GamePhysicsObject):
         self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(
             self.body.angle
         )
+        self.damage = 10
+        self.sprite = images.bullet
 
     def update(self):
         angle = self.body.angle
         self.body.angular_velocity = 0
-        self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(angle)
+        self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(angle)   
 
 
 class GameVisibleObject(GameObject):
@@ -361,10 +365,15 @@ class BulletTrail(GameVisibleObject):
 
         super().__init__(x, y, sprite=images.trail_bullet)
 
-    def update(self):
+    def post_update(self):
         """Följ kulan varje frame."""
         # om kulan finns kvar: följ dess position
         if self.bullet is not None:
-            self.x = self.bullet.body.position.x
-            self.y = self.bullet.body.position.y
+            self.x = (self.bullet.body.position.x) 
+            self.y = (self.bullet.body.position.y) 
             self.orientation = -math.degrees(self.bullet.body.angle)
+
+    class Explosion(GameVisibleObject):
+
+        def __init(self, object_hit):
+            self.obj_hit = object_hit

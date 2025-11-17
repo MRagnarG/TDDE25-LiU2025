@@ -67,11 +67,12 @@ def collision_bullet_tank(arb, space, data):
     tank_shape = arb.shapes[1]
     bullet = bullet_shape.parent
     tank = tank_shape.parent
-
+    tank.life -= bullet.damage
 
     if tank != data["tanks_list"][0]:
         space.remove(bullet_shape, bullet_shape.body)
         if bullet in data["game_objects_list"]:
+            bullet.sprite = images.explosion
             data["game_objects_list"].remove(bullet)
        
         trail = bullet.trail
@@ -85,9 +86,13 @@ def collision_bullet_tank(arb, space, data):
             flag.x = tank.body.position.x
             flag.y = tank.body.position.y
             tank.flag = None
+            tank.life == 30
 
-        tank.body.position = tank.start_position
-        tank.body.velocity = pymunk.Vec2d(0, 0)
+        if tank.life == 0:
+            tank.body.position = tank.start_position
+            tank.body.velocity = pymunk.Vec2d(0, 0)
+            tank.life = 30
+
     return False
 
 
@@ -98,6 +103,10 @@ def collision_bullet_box(arb, space, data):
     bullet = bullet_shape.parent
     box = box_shape.parent
 
+    if box.destructable:
+        box.life -= bullet.damage
+        bullet.sprite = images.explosion
+
     space.remove(bullet_shape, bullet_shape.body)
     trail = bullet.trail
     if trail in data["game_objects_list"]:
@@ -107,7 +116,7 @@ def collision_bullet_box(arb, space, data):
     if bullet in data["game_objects_list"]:
         data["game_objects_list"].remove(bullet)
 
-    if box.destructable and box in data["game_objects_list"]:
+    if box.destructable and box in data["game_objects_list"] and box.life == 0:
         data["game_objects_list"].remove(box)
         space.remove(box_shape, box_shape.body)
 

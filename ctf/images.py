@@ -28,7 +28,8 @@ def image_rescale(img, obj):
         "bullet": (5, 5),
         "tanks": (42, 42),
         "bases": (25, 25),
-        "trail": (15, 30),
+        "trail": (20, 15),
+        "explosion" : (20, 20)
     }
     return pygame.transform.scale(img, scales[obj])
 
@@ -70,6 +71,7 @@ rockbox = image_rescale(rockbox, "normal")
 metalbox = image_rescale(metalbox, "normal")
 woodbox = image_rescale(woodbox, "normal")
 flag = image_rescale(flag, "flag")
+explosion = image_rescale(explosion, "explosion")
 
 bullet = image_rescale(bullet, "bullet")
 bullet = pygame.transform.rotate(bullet, 135)
