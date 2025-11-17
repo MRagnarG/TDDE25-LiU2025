@@ -144,6 +144,7 @@ class Tank(GamePhysicsObject):
         self.shot_cooldown_ticks = 60
         self.shape.collision_type = 2
         self.has_shoot = False
+        self.score = 0
 
     def accelerate(self):
         """ Call this function to make the tank move forward. """
@@ -225,10 +226,9 @@ class Tank(GamePhysicsObject):
         angle = self.body.angle
         start = self.body.position
         shoot_sound()
-        bullet = Bullet(start.x, start.y, math.degrees(angle), space)
+        bullet = Bullet(start.x, start.y, math.degrees(angle), space, parent = self)
         game_objects_list.append(bullet)
         self.ticks_since_shot = 0
-
 
 class Box(GamePhysicsObject):
     """ This class extends the GamePhysicsObject to handle box objects. """
@@ -259,10 +259,11 @@ def get_box_with_type(x, y, type, space):
 class Bullet(GamePhysicsObject):
     SPEED = 6.0
 
-    def __init__(self, x, y, orientation, space):
+    def __init__(self, x, y, orientation, space, parent):
         super().__init__(x, y, orientation, images.bullet, space, True)
         self.shape.collision_type = 1
         self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(self.body.angle)
+        self.parent = parent
     
     def update(self):
         angle = self.body.angle

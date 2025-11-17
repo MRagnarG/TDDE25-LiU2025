@@ -60,3 +60,41 @@ def create_borders(current_map, space):
 
 # --------------------------- COLLISION --------------------------
 
+def collision_bullet_box(arb, space, data):
+    bullet_shape = arb.shapes[0]
+    box_shape = arb.shapes[1]
+    bullet = bullet_shape.parent
+    box = box_shape.parent
+    space.remove(bullet_shape, bullet_shape.body)
+    if bullet in data["game_objects_list"]:
+        data["game_objects_list"].remove(bullet)
+    if box.destructable and box in data["game_objects_list"]:
+        data["game_objects_list"].remove(box)
+        space.remove(box_shape, box_shape.body)
+    return False
+
+def collision_bullet_border(arb, space, data):
+    bullet_shape = arb.shapes[0] if arb.shapes[0].collision_type == 1 else arb.shapes[1]
+    bullet = bullet_shape.parent
+
+    space.remove(bullet_shape, bullet_shape.body)
+
+    if bullet in data["game_objects_list"]:
+        data["game_objects_list"].remove(bullet)
+
+    return False
+
+def collision_bullet_tank(arb, space, data):
+    bullet_shape = arb.shapes[0]
+    tank_shape = arb.shapes[1]
+    bullet = bullet_shape.parent
+    tank = tank_shape.parent
+
+    if tank != bullet.parent: 
+        space.remove(bullet_shape, bullet_shape.body)
+        if bullet in data["game_objects_list"]:
+            data["game_objects_list"].remove(bullet)
+
+        tank.body.position = tank.start_position
+        tank.body.velocity = pymunk.Vec2d(0, 0)
+    return False

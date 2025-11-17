@@ -1,0 +1,126 @@
+import pygame
+from pygame.locals import *
+import pymunk
+import maps
+import gameobjects
+from tools import *
+from Sound import play_loop_music
+
+
+class Gamestate:
+    FRAMERATE = 60
+
+    def __init__(self):
+        # -- Initialise the physics engine
+        self.space = pymunk.Space()
+        self.space.gravity = (0.0, 0.0)
+        self.space.damping = 0.1  # Adds friction to the ground for all objects
+
+        self.current_map = maps.map0
+
+        self.game_objects_list = []
+        self.tanks_list = []
+
+        # -- Resize the screen to the size of the current level
+        self.screen = pygame.display.set_mode(self.current_map.rect().size)
+
+        # Genereate the Background
+        self.background = pygame.Surface(self.screen.get_size())
+
+        # -- Create the flag
+        self.flag = gameobjects.Flag(
+            self.current_map.flag_position[0], self.current_map.flag_position[1]
+        )
+        self.game_objects_list.append(self.flag)
+        create_borders(self.current_map, self.space)
+        init_grass(self.current_map, self.background)
+        init_boxes(self.current_map, self.game_objects_list, self.space)
+        init_tanks(self.current_map, self.space, self.tanks_list, self.game_objects_list)
+
+        # Kollisionshanterare
+        self.create_handlers()
+
+        # Klocka
+        self.clock = pygame.time.Clock()
+    def create_handlers(self):
+        tank_handler = self.space.add_collision_handler(1, 2)
+        box_handler = self.space.add_collision_handler(1, 3)
+        border_handler = self.space.add_collision_handler(1, 4)
+        box_handler.pre_solve = collision_bullet_box
+        tank_handler.pre_solve = collision_bullet_tank
+        border_handler.pre_solve = collision_bullet_border
+        tank_handler.data["tanks_list"] = self.tanks_list
+        tank_handler.data["game_objects_list"] = self.game_objects_list
+        box_handler.data["game_objects_list"] = self.game_objects_list
+        border_handler.data["game_objects_list"] = self.game_objects_list
+
+    def update(self):
+        for obj in self.game_objects_list:
+            obj.update()
+        self.space.step(1 / self.FRAMERATE)
+        for obj in self.game_objects_list:
+            obj.post_update()
+
+    def draw(self):
+        self.screen.blit(self.background, (0, 0))
+
+        for obj in self.game_objects_list:
+            obj.update_screen(self.screen)
+        for tanks in self.tanks_list:
+            tanks.update()
+            tanks.update_screen(self.screen)
+        pygame.display.flip()
+
+    def handle_events(self):
+        pressed = pygame.key.get_pressed()
+        tank = self.tanks_list[1]
+
+        if pressed[K_SPACE]:
+            tank.shoot(self.space, self.game_objects_list)
+
+        if pressed[K_w]:
+            tank.accelerate()
+        elif pressed[K_s]:
+            tank.decelerate()
+        else:
+            tank.stop_moving()
+
+        if pressed[K_a]:
+            tank.turn_left()
+        elif pressed[K_d]:
+            tank.turn_right()
+        else:
+            tank.stop_turning()
+
+        for event in pygame.event.get():
+        # Check if we receive a QUIT event (for instance, if the user press the
+        # close button of the wiendow) or if the user press the escape key.
+            if event.type == QUIT or (
+                event.type == KEYDOWN and event.key == K_ESCAPE
+            ):
+                return False
+        return True
+
+    def check_win(self):
+        for tank in self.tanks_list:
+            tank.try_grab_flag(self.flag)
+            tank.post_update()
+            if tank.has_won():
+                tank.score += 1
+                return True
+
+
+    def add_score(self, score_list):
+        new_list = []
+        for tank in self.tanks_list:
+            new_list.append(tank.score)
+        print([a + b for a, b in zip(new_list, score_list)])
+        return [a + b for a, b in zip(new_list, score_list)]
+
+
+
+    
+
+
+
+        
