@@ -377,8 +377,6 @@ class Explosion(GameVisibleObject):
         self.x = x
         self.y = y
         self.ticks_since_hit = 10_0000
-        if self.ticks_since_hit == 0:
-            game_objects_list.remove(self)
         self.game_objects_list = game_objects_list
 
         super().__init__(x, y, sprite= images.explosion)
