@@ -42,6 +42,7 @@ class Gamestate:
 
         # Klocka
         self.clock = pygame.time.Clock()
+
     def create_handlers(self):
         tank_handler = self.space.add_collision_handler(1, 2)
         box_handler = self.space.add_collision_handler(1, 3)
@@ -93,8 +94,8 @@ class Gamestate:
             tank.stop_turning()
 
         for event in pygame.event.get():
-        # Check if we receive a QUIT event (for instance, if the user press the
-        # close button of the wiendow) or if the user press the escape key.
+            # Check if we receive a QUIT event (for instance, if the user press the
+            # close button of the wiendow) or if the user press the escape key.
             if event.type == QUIT or (
                 event.type == KEYDOWN and event.key == K_ESCAPE
             ):
@@ -109,18 +110,9 @@ class Gamestate:
                 tank.score += 1
                 return True
 
-
     def add_score(self, score_list):
         new_list = []
         for tank in self.tanks_list:
             new_list.append(tank.score)
         print([a + b for a, b in zip(new_list, score_list)])
         return [a + b for a, b in zip(new_list, score_list)]
-
-
-
-    
-
-
-
-        
