@@ -21,17 +21,15 @@ def init_tanks(current_map, space, tanks_list, game_objects_list):
         # Add the base to the list of objects
         game_objects_list.append(base)
 
-# Copy the grass tile all over the level area
-
-
-def init_grass(current_map, background):
+# Copy the desert tile all over the level area
+def init_desert(current_map, background):
     for x in range(0, current_map.width):
         for y in range(0, current_map.height):
             # The call to the function "blit" will copy the image
-            # contained in "images.grass" into the "background"
+            # contained in "images.desert" into the "background"
             # image at the coordinates given as the second argument
             background.blit(
-                images.grass, (x * images.TILE_SIZE, y * images.TILE_SIZE)
+                images.desert, (x * images.TILE_SIZE, y * images.TILE_SIZE)
             )
 # -- Create the boxes
 
@@ -41,7 +39,7 @@ def init_boxes(current_map, game_objects_list, space):
         for y in range(0, current_map.height):
             # Get the type of boxes
             box_type = current_map.boxAt(x, y)
-            # If the box type is not 0 (aka grass tile), create a box
+            # If the box type is not 0 (aka desert tile), create a box
             if box_type != 0:
                 # Create a "Box" using the box_type, aswell as the x,y coordinates,
                 # and the pymunk space
@@ -64,5 +62,44 @@ def create_borders(current_map, space):
         border.collision_type = 4
 
     space.add(*borders)
+    
+# --------------------------- IMAGE TOOLS --------------------------
 
-# --------------------------- COLLISION --------------------------
+def collision_bullet_box(arb, space, data):
+    bullet_shape = arb.shapes[0]
+    box_shape = arb.shapes[1]
+    bullet = bullet_shape.parent
+    box = box_shape.parent
+    space.remove(bullet_shape, bullet_shape.body)
+    if bullet in data["game_objects_list"]:
+        data["game_objects_list"].remove(bullet)
+    if box.destructable and box in data["game_objects_list"]:
+        data["game_objects_list"].remove(box)
+        space.remove(box_shape, box_shape.body)
+    return False
+
+def collision_bullet_border(arb, space, data):
+    bullet_shape = arb.shapes[0] if arb.shapes[0].collision_type == 1 else arb.shapes[1]
+    bullet = bullet_shape.parent
+
+    space.remove(bullet_shape, bullet_shape.body)
+
+    if bullet in data["game_objects_list"]:
+        data["game_objects_list"].remove(bullet)
+
+    return False
+
+def collision_bullet_tank(arb, space, data):
+    bullet_shape = arb.shapes[0]
+    tank_shape = arb.shapes[1]
+    bullet = bullet_shape.parent
+    tank = tank_shape.parent
+
+    if tank != bullet.parent: 
+        space.remove(bullet_shape, bullet_shape.body)
+        if bullet in data["game_objects_list"]:
+            data["game_objects_list"].remove(bullet)
+
+        tank.body.position = tank.start_position
+        tank.body.velocity = pymunk.Vec2d(0, 0)
+    return False
