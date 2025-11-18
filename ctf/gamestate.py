@@ -10,7 +10,7 @@ from Sound import play_loop_music
 class Gamestate:
     FRAMERATE = 60
 
-    def __init__(self):
+    def __init__(self, screen):
         # -- Initialise the physics engine
         self.space = pymunk.Space()
         self.space.gravity = (0.0, 0.0)
@@ -22,7 +22,7 @@ class Gamestate:
         self.tanks_list = []
 
         # -- Resize the screen to the size of the current level
-        self.screen = pygame.display.set_mode(self.current_map.rect().size)
+        self.screen = screen
 
         # Genereate the Background
         self.background = pygame.Surface(self.screen.get_size())
@@ -73,24 +73,38 @@ class Gamestate:
 
     def handle_events(self):
         pressed = pygame.key.get_pressed()
-        tank = self.tanks_list[1]
+        tank1 = self.tanks_list[0]
+        tank2 = self.tanks_list[1]
 
         if pressed[K_SPACE]:
-            tank.shoot(self.space, self.game_objects_list)
-
+            tank1.shoot(self.space, self.game_objects_list)
         if pressed[K_w]:
-            tank.accelerate()
+            tank1.accelerate()
         elif pressed[K_s]:
-            tank.decelerate()
+            tank1.decelerate()
         else:
-            tank.stop_moving()
-
+            tank1.stop_moving()
         if pressed[K_a]:
-            tank.turn_left()
+            tank1.turn_left()
         elif pressed[K_d]:
-            tank.turn_right()
+            tank1.turn_right()
         else:
-            tank.stop_turning()
+            tank1.stop_turning()
+
+        if pressed[K_RETURN]:
+            tank2.shoot(self.space, self.game_objects_list)
+        if pressed[K_UP]:
+            tank2.accelerate()
+        elif pressed[K_DOWN]:
+            tank2.decelerate()
+        else:
+            tank2.stop_moving()
+        if pressed[K_LEFT]:
+            tank2.turn_left()
+        elif pressed[K_RIGHT]:
+            tank2.turn_right()
+        else:
+            tank2.stop_turning()
 
         for event in pygame.event.get():
         # Check if we receive a QUIT event (for instance, if the user press the
