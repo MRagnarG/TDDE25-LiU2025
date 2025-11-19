@@ -38,12 +38,8 @@ class GameObject:
         by a subclass."""
         sprite = self.sprite
 
-        p = (
-            self.screen_position()
-        )  # Get the position of the object (pygame coordinates)
-        sprite = pygame.transform.rotate(
-            sprite, self.screen_orientation()
-        )  # Rotate the sprite using the rotation of the object
+        p = (self.screen_position())  # Get the position of the object (pygame coordinates)
+        sprite = pygame.transform.rotate(sprite, self.screen_orientation())  # Rotate the sprite using the rotation of the object
 
         # The position of the screen correspond to the center of the object,
         # but the function screen.blit expect to receive the top left corner
@@ -157,23 +153,18 @@ class Tank(GamePhysicsObject):
         )
         # Define variable used to apply motion to the tanks
         self.acceleration = 0  # 1 forward, 0 for stand still, -1 for backwards
-        self.rotation = (
-            0  # 1 clockwise, 0 for no rotation, -1 counter clockwise
-        )
+        self.rotation = 0  # 1 clockwise, 0 for no rotation, -1 counter clockwise
 
         self.flag = None  # This variable is used to access the flag object, if the current tank is carrying the flag
-        self.max_speed = (
-            Tank.NORMAL_MAX_SPEED
-        )  # Impose a maximum speed to the tank
-        self.start_position = pymunk.Vec2d(
-            x, y
-        )  # Define the start position, which is also the position where the tank has to return with the flag
+        self.max_speed = Tank.NORMAL_MAX_SPEED  # Impose a maximum speed to the tank
+        self.start_position = pymunk.Vec2d(x, y)  # Define the start position, which is also the position where the tank has to return with the flag
         self.ticks_since_shot = 10_000
         self.shot_cooldown_ticks = 60
         self.shape.collision_type = 2
         self.has_shoot = False
+        self.score = 0
         self.desttructable = destructable
-        self.life = 30
+        self.life = 20
 
     def accelerate(self):
         """Call this function to make the tank move forward."""
@@ -264,13 +255,12 @@ class Tank(GamePhysicsObject):
         angle = self.body.angle
         start = self.body.position
         shoot_sound()
-        bullet = Bullet(start.x, start.y, math.degrees(angle), space)
+        bullet = Bullet(start.x, start.y, math.degrees(angle), space, parent = self)
         trail = BulletTrail(bullet)
         bullet.trail = trail
         game_objects_list.append(bullet)
         game_objects_list.append(trail)
         self.ticks_since_shot = 0
-
 
 class Box(GamePhysicsObject):
     """This class extends the GamePhysicsObject to handle box objects."""
@@ -281,7 +271,7 @@ class Box(GamePhysicsObject):
         self.destructable = destructable
         self.shape.collision_type = 3
         if destructable:
-            self.life = 20
+            self.life = 10
 
 def get_box_with_type(x, y, type, space):
     """Create a box with the correct type at coordinate x, y.
@@ -305,7 +295,7 @@ def get_box_with_type(x, y, type, space):
 class Bullet(GamePhysicsObject):
     SPEED = 6.0
 
-    def __init__(self, x, y, orientation, space):
+    def __init__(self, x, y, orientation, space, parent):
         super().__init__(
             x, y, orientation, images.bullet, space, True, collider_scale=0.8
         )
@@ -313,6 +303,8 @@ class Bullet(GamePhysicsObject):
         self.y = y
         self.orientation = orientation
         self.shape.collision_type = 1
+        self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(self.body.angle)
+        self.parent = parent
         self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(
             self.body.angle
         )
@@ -372,13 +364,13 @@ class BulletTrail(GameVisibleObject):
             self.y = (self.bullet.body.position.y) 
             self.orientation = -math.degrees(self.bullet.body.angle)
 
-class Explosion(GameVisibleObject):
-    def __init__(self, x, y, game_objects_list):
+class HitEffect(GameVisibleObject):
+    def __init__(self, x, y, game_objects_list, sprite):
         self.x = x
         self.y = y
         self.ticks_since_hit = 20_0000
         self.game_objects_list = game_objects_list
-        super().__init__(x, y, sprite= images.explosion)
+        super().__init__(x, y, sprite= sprite)
     
     def update(self):
         self.ticks_since_hit -= 10_000

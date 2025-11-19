@@ -78,11 +78,17 @@ def collision_bullet_box(arb, space, data):
         box.life -= bullet.damage
         exp_x = box.body.position.x
         exp_y = box.body.position.y
-        explosion = gameobjects.Explosion(exp_x, exp_y, data["game_objects_list"])
-        data["game_objects_list"].append(explosion)
-        if box.life == 0:
+
+        if box.life >= 0:
+            hit_effect = gameobjects.HitEffect(exp_x, exp_y, data["game_objects_list"], images.broken_box)
+
+        elif box.life <= 0:
+            hit_effect = gameobjects.HitEffect(exp_x, exp_y, data["game_objects_list"], images.exploded_box)
             data["game_objects_list"].remove(box)
             space.remove(box_shape, box_shape.body)
+
+        if hit_effect:
+            data["game_objects_list"].append(hit_effect)
     
     trail = bullet.trail
     if trail in data["game_objects_list"]:
@@ -111,10 +117,9 @@ def collision_bullet_tank(arb, space, data):
         tank.life -= bullet.damage
         exp_x = tank.body.position.x
         exp_y = tank.body.position.y
-        explosion = gameobjects.Explosion(
-            exp_x, exp_y, data["game_objects_list"]
+        tank_hit = gameobjects.HitEffect(
+            exp_x, exp_y, data["game_objects_list"], images.tank_hit
         )
-        data["game_objects_list"].append(explosion)
         space.remove(bullet_shape, bullet_shape.body)
         if bullet in data["game_objects_list"]:
             data["game_objects_list"].remove(bullet)
@@ -123,10 +128,21 @@ def collision_bullet_tank(arb, space, data):
         if trail in data["game_objects_list"]:
             trail = bullet.trail
             data["game_objects_list"].remove(trail)
+    
+        if tank.life >= 0:
+            tank_hit = gameobjects.HitEffect(
+                exp_x, exp_y, data["game_objects_list"], images.tank_hit
+            )
 
-    if tank.life == 0:
-        tank.body.position = tank.start_position
-        tank.body.velocity = pymunk.Vec2d(0, 0)
-        tank.life = 30
+        elif tank.life <= 0:
+            tank_hit = gameobjects.HitEffect(
+                exp_x, exp_y, data["game_objects_list"], images.explosion
+            )
+            tank.body.position = tank.start_position
+            tank.body.velocity = pymunk.Vec2d(0, 0)
+            tank.life = 30
+
+        if tank_hit:
+            data["game_objects_list"].append(tank_hit)
 
     return False

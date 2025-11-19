@@ -29,13 +29,15 @@ def image_rescale(img, obj):
         "tanks": (42, 42),
         "bases": (25, 25),
         "trail": (20, 15),
-        "explosion" : (45, 45)
+        "explosion" : (65, 45),
+        "small_hit" : (35, 35),
+        "broken_box" : (55, 55)
     }
     return pygame.transform.scale(img, scales[obj])
 
 
 # ------------------------------- LOAD IMAGES --------------------------------
-explosion = load_image("explosion.png")  # Image of an explosion
+explosion = load_image("explosion2.png")  # Image of an explosion
 desert = load_image("desert.png")  # Image of a desert tile
 rockbox = load_image("rockbox.png")  # Image of a rock box (wall)
 metalbox = load_image("metalbox.png")  # Image of a metal box
@@ -43,6 +45,9 @@ woodbox = load_image("woodbox.png")  # Image of a wood box
 flag = load_image("flag.png")  # Image of flag
 bullet = load_image("bullet2.png")
 trail_bullet = load_image("bullet_trail.png")
+broken_box = load_image("broken_box.png")
+exploded_box = load_image("exploded_box.png")
+tank_hit = load_image("tank_hit.png")
 
 # List of image of tanks of different colors (original size, e.g. 256x256)
 tanks_orig = [
@@ -72,6 +77,9 @@ metalbox = image_rescale(metalbox, "normal")
 woodbox = image_rescale(woodbox, "normal")
 flag = image_rescale(flag, "flag")
 explosion = image_rescale(explosion, "explosion")
+broken_box = image_rescale(broken_box, "broken_box")
+exploded_box = image_rescale(exploded_box, "normal")
+tank_hit = image_rescale(tank_hit, "small_hit")
 
 bullet = image_rescale(bullet, "bullet")
 bullet = pygame.transform.rotate(bullet, 135)
