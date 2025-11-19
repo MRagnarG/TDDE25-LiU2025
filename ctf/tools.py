@@ -140,7 +140,7 @@ def collision_bullet_tank(arb, space, data):
             )
             tank.body.position = tank.start_position
             tank.body.velocity = pymunk.Vec2d(0, 0)
-            tank.life = 30
+            tank.life = 20
 
         if tank_hit:
             data["game_objects_list"].append(tank_hit)
