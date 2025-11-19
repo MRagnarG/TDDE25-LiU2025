@@ -376,13 +376,13 @@ class Explosion(GameVisibleObject):
     def __init__(self, x, y, game_objects_list):
         self.x = x
         self.y = y
-        self.ticks_since_hit = 10_0000
+        self.ticks_since_hit = 20_0000
         self.game_objects_list = game_objects_list
-
         super().__init__(x, y, sprite= images.explosion)
     
     def update(self):
         self.ticks_since_hit -= 10_000
         if self.ticks_since_hit <= 0 and self in self.game_objects_list:
             self.game_objects_list.remove(self)
+
             

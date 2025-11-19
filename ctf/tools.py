@@ -65,3 +65,68 @@ def create_borders(current_map, space):
     
 # --------------------------- IMAGE TOOLS --------------------------
 
+def collision_bullet_box(arb, space, data):
+    bullet_shape = arb.shapes[0]
+    box_shape = arb.shapes[1]
+    bullet = bullet_shape.parent
+    box = box_shape.parent
+    space.remove(bullet_shape, bullet_shape.body)
+    if bullet in data["game_objects_list"]:
+        data["game_objects_list"].remove(bullet)
+
+    if box.destructable and box in data["game_objects_list"]:
+        box.life -= bullet.damage
+        exp_x = box.body.position.x
+        exp_y = box.body.position.y
+        explosion = gameobjects.Explosion(exp_x, exp_y, data["game_objects_list"])
+        data["game_objects_list"].append(explosion)
+        if box.life == 0:
+            data["game_objects_list"].remove(box)
+            space.remove(box_shape, box_shape.body)
+    
+    trail = bullet.trail
+    if trail in data["game_objects_list"]:
+        data["game_objects_list"].remove(trail)
+
+    return False
+
+def collision_bullet_border(arb, space, data):
+    bullet_shape = arb.shapes[0] if arb.shapes[0].collision_type == 1 else arb.shapes[1]
+    bullet = bullet_shape.parent
+
+    space.remove(bullet_shape, bullet_shape.body)
+
+    if bullet in data["game_objects_list"]:
+        data["game_objects_list"].remove(bullet)
+
+    return False
+
+def collision_bullet_tank(arb, space, data):
+    bullet_shape = arb.shapes[0]
+    tank_shape = arb.shapes[1]
+    bullet = bullet_shape.parent
+    tank = tank_shape.parent
+
+    if tank != bullet.parent: 
+        tank.life -= bullet.damage
+        exp_x = tank.body.position.x
+        exp_y = tank.body.position.y
+        explosion = gameobjects.Explosion(
+            exp_x, exp_y, data["game_objects_list"]
+        )
+        data["game_objects_list"].append(explosion)
+        space.remove(bullet_shape, bullet_shape.body)
+        if bullet in data["game_objects_list"]:
+            data["game_objects_list"].remove(bullet)
+
+        trail = bullet.trail
+        if trail in data["game_objects_list"]:
+            trail = bullet.trail
+            data["game_objects_list"].remove(trail)
+
+    if tank.life == 0:
+        tank.body.position = tank.start_position
+        tank.body.velocity = pymunk.Vec2d(0, 0)
+        tank.life = 30
+
+    return False
