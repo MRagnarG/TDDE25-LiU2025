@@ -108,6 +108,7 @@ def collision_bullet_tank(arb, space, data):
     tank = tank_shape.parent
 
     if tank != bullet.parent: 
+        tank.life -= bullet.damage
         exp_x = tank.body.position.x
         exp_y = tank.body.position.y
         explosion = gameobjects.Explosion(
@@ -123,9 +124,9 @@ def collision_bullet_tank(arb, space, data):
             trail = bullet.trail
             data["game_objects_list"].remove(trail)
 
-        if tank.life == 0:
-            tank.body.position = tank.start_position
-            tank.body.velocity = pymunk.Vec2d(0, 0)
-            tank.life = 30
+    if tank.life == 0:
+        tank.body.position = tank.start_position
+        tank.body.velocity = pymunk.Vec2d(0, 0)
+        tank.life = 30
 
     return False
