@@ -21,6 +21,7 @@ def init_tanks(current_map, space, tanks_list, bases_list):
         # Add the base to the list of objects
         bases_list.append(base)
 
+
 # Copy the desert tile all over the level area
 def init_desert(current_map, background):
     for x in range(0, current_map.width):
@@ -31,6 +32,8 @@ def init_desert(current_map, background):
             background.blit(
                 images.desert, (x * images.TILE_SIZE, y * images.TILE_SIZE)
             )
+
+
 # -- Create the boxes
 
 
@@ -43,7 +46,9 @@ def init_boxes(current_map, game_objects_list, space):
             if box_type != 0:
                 # Create a "Box" using the box_type, aswell as the x,y coordinates,
                 # and the pymunk space
-                box = gameobjects.get_box_with_type(x, y, box_type, space=space)
+                box = gameobjects.get_box_with_type(
+                    x, y, box_type, space=space
+                )
                 game_objects_list.append(box)
 
 
@@ -62,8 +67,10 @@ def create_borders(current_map, space):
         border.collision_type = 4
 
     space.add(*borders)
-    
+
+
 # --------------------------- IMAGE TOOLS --------------------------
+
 
 def collision_bullet_box(arb, space, data):
     bullet_shape = arb.shapes[0]
@@ -80,24 +87,39 @@ def collision_bullet_box(arb, space, data):
         exp_y = box.body.position.y
 
         if box.life >= 0:
-            hit_effect = gameobjects.HitEffect(exp_x, exp_y, data["game_objects_list"], images.broken_box)
+            hit_effect = gameobjects.HitEffect(
+                exp_x,
+                exp_y,
+                data["game_objects_list"],
+                images.broken_box,
+                bullet,
+            )
 
         elif box.life <= 0:
-            hit_effect = gameobjects.HitEffect(exp_x, exp_y, data["game_objects_list"], images.exploded_box)
+            hit_effect = gameobjects.HitEffect(
+                exp_x,
+                exp_y,
+                data["game_objects_list"],
+                images.exploded_box,
+                bullet,
+            )
             data["game_objects_list"].remove(box)
             space.remove(box_shape, box_shape.body)
 
         if hit_effect:
             data["game_objects_list"].append(hit_effect)
-    
+
     trail = bullet.trail
     if trail in data["game_objects_list"]:
         data["game_objects_list"].remove(trail)
 
     return False
 
+
 def collision_bullet_border(arb, space, data):
-    bullet_shape = arb.shapes[0] if arb.shapes[0].collision_type == 1 else arb.shapes[1]
+    bullet_shape = (
+        arb.shapes[0] if arb.shapes[0].collision_type == 1 else arb.shapes[1]
+    )
     bullet = bullet_shape.parent
 
     space.remove(bullet_shape, bullet_shape.body)
@@ -105,7 +127,12 @@ def collision_bullet_border(arb, space, data):
     if bullet in data["game_objects_list"]:
         data["game_objects_list"].remove(bullet)
 
+    trail = bullet.trail
+    if trail in data["game_objects_list"]:
+        data["game_objects_list"].remove(trail)
+
     return False
+
 
 def collision_bullet_tank(arb, space, data):
     bullet_shape = arb.shapes[0]
@@ -113,14 +140,13 @@ def collision_bullet_tank(arb, space, data):
     bullet = bullet_shape.parent
     tank = tank_shape.parent
 
-    if tank != bullet.parent: 
+    if tank != bullet.parent:
+        if (tank.body.position - bullet.body.position).length <= 0.5:
+            hit_x = bullet.body.position.x
+            hit_y = bullet.body.position.y
+
         tank.life -= bullet.damage
-        exp_x = tank.body.position.x
-        exp_y = tank.body.position.y
-        tank_hit = gameobjects.HitEffect(
-            exp_x, exp_y, data["game_objects_list"], images.tank_hit
-        )
-        space.remove(bullet_shape, bullet_shape.body)
+
         if bullet in data["game_objects_list"]:
             data["game_objects_list"].remove(bullet)
 
@@ -128,19 +154,29 @@ def collision_bullet_tank(arb, space, data):
         if trail in data["game_objects_list"]:
             trail = bullet.trail
             data["game_objects_list"].remove(trail)
-    
+
         if tank.life >= 0:
             tank_hit = gameobjects.HitEffect(
-                exp_x, exp_y, data["game_objects_list"], images.tank_hit
+                hit_x,
+                hit_y,
+                data["game_objects_list"],
+                images.tank_hit,
+                bullet,
             )
 
         elif tank.life <= 0:
             tank_hit = gameobjects.HitEffect(
-                exp_x, exp_y, data["game_objects_list"], images.explosion
+                tank.body.position.x,
+                tank.body.position.y,
+                data["game_objects_list"],
+                images.explosion,
+                bullet,
             )
             tank.body.position = tank.start_position
             tank.body.velocity = pymunk.Vec2d(0, 0)
-            tank.life = 30
+            tank.life = 20
+
+        space.remove(bullet_shape, bullet_shape.body)
 
         if tank_hit:
             data["game_objects_list"].append(tank_hit)

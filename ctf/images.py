@@ -28,16 +28,16 @@ def image_rescale(img, obj):
         "bullet": (5, 5),
         "tanks": (42, 42),
         "bases": (25, 25),
-        "trail": (20, 15),
-        "explosion" : (65, 45),
-        "small_hit" : (35, 35),
-        "broken_box" : (55, 55)
+        "trail": (25, 15),
+        "explosion": (50, 50),
+        "small_hit": (20, 25),
+        "broken_box": (55, 55),
     }
     return pygame.transform.scale(img, scales[obj])
 
 
 # ------------------------------- LOAD IMAGES --------------------------------
-explosion = load_image("explosion2.png")  # Image of an explosion
+explosion = load_image("explosion.png")  # Image of an explosion
 desert = load_image("desert.png")  # Image of a desert tile
 rockbox = load_image("rockbox.png")  # Image of a rock box (wall)
 metalbox = load_image("metalbox.png")  # Image of a metal box
@@ -79,6 +79,7 @@ flag = image_rescale(flag, "flag")
 explosion = image_rescale(explosion, "explosion")
 broken_box = image_rescale(broken_box, "broken_box")
 exploded_box = image_rescale(exploded_box, "normal")
+
 tank_hit = image_rescale(tank_hit, "small_hit")
 
 bullet = image_rescale(bullet, "bullet")

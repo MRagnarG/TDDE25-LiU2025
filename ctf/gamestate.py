@@ -30,13 +30,16 @@ class Gamestate:
 
         # -- Create the flag
         self.flag = gameobjects.Flag(
-            self.current_map.flag_position[0], self.current_map.flag_position[1]
+            self.current_map.flag_position[0],
+            self.current_map.flag_position[1],
         )
         self.game_objects_list.append(self.flag)
         create_borders(self.current_map, self.space)
         init_desert(self.current_map, self.background)
         init_boxes(self.current_map, self.game_objects_list, self.space)
-        init_tanks(self.current_map, self.space, self.tanks_list, self.bases_list)
+        init_tanks(
+            self.current_map, self.space, self.tanks_list, self.bases_list
+        )
 
         # Kollisionshanterare
         self.create_handlers()
@@ -71,7 +74,7 @@ class Gamestate:
 
     def draw(self):
         self.screen.blit(self.background, (0, 0))
-        
+
         for base in self.bases_list:
             base.update_screen(self.screen)
 
@@ -94,15 +97,11 @@ class Gamestate:
             tank.accelerate()
         elif pressed[K_s]:
             tank.decelerate()
-        else:
-            tank.stop_moving()
 
         if pressed[K_a]:
             tank.turn_left()
         elif pressed[K_d]:
             tank.turn_right()
-        else:
-            tank.stop_turning()
 
         for event in pygame.event.get():
             # Check if we receive a QUIT event (for instance, if the user press the
@@ -111,6 +110,11 @@ class Gamestate:
                 event.type == KEYDOWN and event.key == K_ESCAPE
             ):
                 return False
+
+            elif event.type == KEYUP and event.key in (K_w, K_s):
+                tank.stop_moving()
+            elif event.type == KEYUP and event.key in (K_a, K_d):
+                tank.stop_turning()
         return True
 
     def check_win(self):

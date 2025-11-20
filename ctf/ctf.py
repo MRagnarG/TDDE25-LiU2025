@@ -1,7 +1,7 @@
 import pygame
 
 pygame.init()
-pygame.display.set_mode((1,1))
+pygame.display.set_mode((1, 1))
 
 from gamestate import Gamestate
 from Sound import play_loop_music
