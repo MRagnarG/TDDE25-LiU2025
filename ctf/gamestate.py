@@ -5,6 +5,7 @@ import maps
 import gameobjects
 from tools import *
 from Sound import play_loop_music
+import ai
 
 
 class Gamestate:
@@ -20,6 +21,7 @@ class Gamestate:
 
         self.game_objects_list = []
         self.tanks_list = []
+        self.ai_list = []
 
         # -- Resize the screen to the size of the current level
         self.screen = pygame.display.set_mode(self.current_map.rect().size)
@@ -36,6 +38,10 @@ class Gamestate:
         init_desert(self.current_map, self.background)
         init_boxes(self.current_map, self.game_objects_list, self.space)
         init_tanks(self.current_map, self.space, self.tanks_list, self.game_objects_list)
+
+        for t in self.tanks_list[1:]:
+            bot = ai.Ai(t, self.game_objects_list, self.tanks_list, self.space, self.current_map)
+            self.ai_list.append(bot)
 
         # Kollisionshanterare
         self.create_handlers()
@@ -56,6 +62,8 @@ class Gamestate:
         border_handler.data["game_objects_list"] = self.game_objects_list
 
     def update(self):
+        for bot in self.ai_list:
+            bot.decide()
         for obj in self.game_objects_list:
             obj.update()
         self.space.step(1 / self.FRAMERATE)
@@ -74,7 +82,7 @@ class Gamestate:
 
     def handle_events(self):
         pressed = pygame.key.get_pressed()
-        tank = self.tanks_list[1]
+        tank = self.tanks_list[0]
 
         if pressed[K_SPACE]:
             tank.shoot(self.space, self.game_objects_list)
@@ -94,8 +102,6 @@ class Gamestate:
             tank.stop_turning()
 
         for event in pygame.event.get():
-            # Check if we receive a QUIT event (for instance, if the user press the
-            # close button of the wiendow) or if the user press the escape key.
             if event.type == QUIT or (
                 event.type == KEYDOWN and event.key == K_ESCAPE
             ):

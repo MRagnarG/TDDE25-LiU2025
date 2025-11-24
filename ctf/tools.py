@@ -22,6 +22,8 @@ def init_tanks(current_map, space, tanks_list, game_objects_list):
         game_objects_list.append(base)
 
 # Copy the desert tile all over the level area
+
+
 def init_desert(current_map, background):
     for x in range(0, current_map.width):
         for y in range(0, current_map.height):
@@ -62,8 +64,9 @@ def create_borders(current_map, space):
         border.collision_type = 4
 
     space.add(*borders)
-    
+
 # --------------------------- IMAGE TOOLS --------------------------
+
 
 def collision_bullet_box(arb, space, data):
     bullet_shape = arb.shapes[0]
@@ -78,6 +81,7 @@ def collision_bullet_box(arb, space, data):
         space.remove(box_shape, box_shape.body)
     return False
 
+
 def collision_bullet_border(arb, space, data):
     bullet_shape = arb.shapes[0] if arb.shapes[0].collision_type == 1 else arb.shapes[1]
     bullet = bullet_shape.parent
@@ -88,6 +92,7 @@ def collision_bullet_border(arb, space, data):
         data["game_objects_list"].remove(bullet)
 
     return False
+
 
 def collision_bullet_tank(arb, space, data):
     bullet_shape = arb.shapes[0]

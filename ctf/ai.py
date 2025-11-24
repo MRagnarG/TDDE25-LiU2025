@@ -13,19 +13,20 @@ import gameobjects
 MIN_ANGLE_DIF = math.radians(3)   # 3 degrees, a bit more than we can turn each tick
 
 
-def angle_between_vectors(vec1, vec2):
+def angle_between_vectors(target_pos, from_pos):
     """ Since Vec2d operates in a cartesian coordinate space we have to
         convert the resulting vector to get the correct angle for our space.
     """
-    vec = vec1 - vec2
-    vec = vec.perpendicular()
-    return vec.angle
+    direction = target_pos - from_pos
+    return direction.angle + math.pi / 2
 
 
 def periodic_difference_of_angles(angle1, angle2):
     """ Compute the difference between two angles.
     """
-    return (angle1 % (2 * math.pi)) - (angle2 % (2 * math.pi))
+    diff = angle1 - angle2
+    diff = (diff + math.pi) % (2 * math.pi) - math.pi
+    return diff
 
 
 class Ai:
@@ -40,8 +41,8 @@ class Ai:
         self.space = space
         self.currentmap = currentmap
         self.flag = None
-        self.max_x = currentmap.width - 1
-        self.max_y = currentmap.height - 1
+        self.max_x = self.currentmap.width - 1
+        self.max_y = self.currentmap.height - 1
 
         self.path = deque()
         self.move_cycle = self.move_cycle_gen()
@@ -55,13 +56,14 @@ class Ai:
     def decide(self):
         """ Main decision function that gets called on every tick of the game.
         """
+        # print("oogabooga decide körs")  # Debug
         if not self.path:
             self.path = self.find_shortest_path()
+            self.move_cycle = self.move_cycle_gen()
             return
 
-        next_tile = self.path[0]
-
-        pass  # To be implemented
+        self.maybe_shoot()
+        next(self.move_cycle)
 
     def maybe_shoot(self):
         """ Makes a raycast query in front of the tank. If another tank
@@ -74,7 +76,57 @@ class Ai:
             to move to our goal.
         """
         while True:
-            yield
+            self.path = self.find_shortest_path()
+            if not self.path:
+                self.tank.stop_moving()
+                self.tank.stop_turning()
+                yield
+                continue
+
+            next_tile = self.path.popleft()
+            goal_position = pymunk.Vec2d(next_tile.x + 0.5, next_tile.y + 0.5)
+            print("grid_pos:", self.grid_pos,
+      "next_tile:", next_tile,
+      "tank_pos:", self.tank.body.position,
+      "goal_pos:", goal_position)
+
+            while True:
+                to_goal = goal_position - self.tank.body.position
+                if to_goal.length < 0.1:
+                    break
+                target_angle = to_goal.angle + math.pi/2
+                angle_dif = periodic_difference_of_angles(target_angle, self.tank.body.angle)
+
+                print("grid_pos:", self.grid_pos,  # Debug
+                        "goal_tile:", next_tile,
+                        "angle_dif:", angle_dif)
+
+                if angle_dif <= MIN_ANGLE_DIF:
+                    self.tank.stop_turning()
+                    break
+                else:
+                    if angle_dif > 0:
+                        self.tank.turn_left()
+                    else:
+                        self.tank.turn_right()
+                self.tank.stop_moving()
+                print("dog")  # Debug
+                yield
+
+            print("wolwolo")  # Debug
+            self.tank.stop_turning()
+            print("DODODDO")  # Debug
+            self.tank.accelerate()
+            print("LLLL")  # Debug
+
+            while True:
+                to_goal = goal_position - self.tank.body.position
+                if to_goal.length < 0.1:
+                    self.tank.stop_moving()
+                    self.update_grid_pos()
+                    break
+
+                yield
 
     def find_shortest_path(self):
         """ A simple Breadth First Search using integer coordinates as our nodes.
@@ -103,14 +155,18 @@ class Ai:
 
             for neighbor in self.get_tile_neighbors(node):
                 if neighbor not in visited:
-                    queue.append(neighbor)
+                    visited.add(neighbor)
                     new_path = path + [neighbor]
-                    visited.add((neighbor, new_path))
+                    queue.append((neighbor, new_path))
 
         if shortest_path is None:
             return deque()
 
         shortest_path = shortest_path[1:]
+        if shortest_path is None:  # Debug
+            print("Ingen path:", start, "→", target)
+            return deque()
+        print("Path hittad:", shortest_path)
         return deque(shortest_path)
 
     def get_target_tile(self):
@@ -137,7 +193,8 @@ class Ai:
         return self.flag
 
     def get_tile_of_position(self, position_vector):
-        """ Converts and returns the float position of our tank to an integer position. """
+        """ Converts and returns the float position of our tank to an integer position.
+        """
         x, y = position_vector
         return Vec2d(int(x), int(y))
 
@@ -163,6 +220,6 @@ class Ai:
         if x < 0 or x > self.max_x or y < 0 or y > self.max_y:
             return False
 
-        tile = self.currentmap.boxAt
+        tile = self.currentmap.boxAt(x, y)
 
         return tile in (0, 2)
