@@ -28,6 +28,5 @@ class ScoreMenu:
                     if 260 <= mouse[0] <= 460 and 150 <= mouse[1] <= 200:
                         self.running = False
                         print("försöker sitt bästa")
-                        #pygame.quit()
-                        return False
+                        return True
             pygame.display.update()

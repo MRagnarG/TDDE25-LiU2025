@@ -127,7 +127,6 @@ class MainMenu:
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if 260 <= mouse[0] <= 460 and 150 <= mouse[1] <= 200:
                         self.running = False
-                        #pygame.quit()
                         return True
                     if 260 <= mouse[0] <= 460 and 250 <= mouse[1] <= 300:
                         pygame.quit()
