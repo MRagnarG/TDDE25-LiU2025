@@ -13,19 +13,20 @@ import gameobjects
 MIN_ANGLE_DIF = math.radians(3)   # 3 degrees, a bit more than we can turn each tick
 
 
-def angle_between_vectors(target_pos, from_pos):
+def angle_between_vectors(vec1, vec2):
     """ Since Vec2d operates in a cartesian coordinate space we have to
         convert the resulting vector to get the correct angle for our space.
     """
-    direction = target_pos - from_pos
-    return direction.angle + math.pi / 2
+    vec = vec1 - vec2
+    vec = vec.perpendicular()
+    return vec.angle
 
 
 def periodic_difference_of_angles(angle1, angle2):
     """ Compute the difference between two angles.
     """
     diff = angle1 - angle2
-    diff = (diff + math.pi) % (2 * math.pi) - math.pi
+    diff = (diff + math.pi) % (2 * math.pi)
     return diff
 
 
@@ -94,20 +95,20 @@ class Ai:
                 to_goal = goal_position - self.tank.body.position
                 if to_goal.length < 0.1:
                     break
-                target_angle = to_goal.angle + math.pi/2
+                target_angle = angle_between_vectors(goal_position, self.tank.body.position)
                 angle_dif = periodic_difference_of_angles(target_angle, self.tank.body.angle)
 
                 print("grid_pos:", self.grid_pos,  # Debug
                         "goal_tile:", next_tile,
                         "angle_dif:", angle_dif)
 
-                if angle_dif <= MIN_ANGLE_DIF:
+                if abs(angle_dif) <= MIN_ANGLE_DIF:
                     self.tank.stop_turning()
                     break
                 else:
                     if angle_dif > 0:
                         self.tank.turn_left()
-                    else:
+                    elif angle_dif < 0:
                         self.tank.turn_right()
                 self.tank.stop_moving()
                 print("dog")  # Debug
@@ -222,4 +223,4 @@ class Ai:
 
         tile = self.currentmap.boxAt(x, y)
 
-        return tile in (0, 2)
+        return tile == 0
