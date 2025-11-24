@@ -1,6 +1,8 @@
 import pygame
 import sys
 import maps
+from pygame.locals import *
+
 # Initialize Pygame
 class MainMenu:
 
@@ -12,6 +14,7 @@ class MainMenu:
         self.screen = pygame.display.set_mode((1400, 1400))
         self.start_game = False
         self.running = True
+        self.players = 1
 
 
         self.selector1_x = 500
@@ -114,7 +117,11 @@ class MainMenu:
             self.screen.blit(self.duo_text, (575, 460))
             # Event handling
             for event in pygame.event.get():
-                if event.type == pygame.QUIT:
+        # Check if we receive a QUIT event (for instance, if the user press the
+        # close button of the wiendow) or if the user press the escape key.
+                if event.type == QUIT or (
+                event.type == KEYDOWN and event.key == K_ESCAPE
+            ):
                     pygame.quit()
                     sys.exit()
                 if event.type == pygame.MOUSEBUTTONDOWN:
