@@ -5,7 +5,7 @@ import os
 
 main_dir = os.path.split(os.path.abspath(__file__))[0]
 
-TILE_SIZE = 40  # Define the default size of tiles
+TILE_SIZE = 55  # Define the default size of tiles
 
 
 # ----------------------------- HELP FUNCTIONS ------------------------------
@@ -23,19 +23,19 @@ def load_image(file):
 
 def image_rescale(img, obj):
     scales = {
-        "normal": (TILE_SIZE, TILE_SIZE),
-        "flag": (40, 40),
-        "bullet": (5, 5),
-        "tanks": (42, 42),
-        "bases": (25, 25),
-        "trail": (25, 15),
-        "explosion": (50, 50),
-        "small_hit": (20, 25),
-        "broken_box": (55, 55),
+        "normal": (1, 1),
+        "flag": (1, 1),
+        "bullet": (1/8 , 1/8),
+        "tanks": (1.05, 1.05),
+        "bases": (0.52, 0.52),
+        "trail": (0.52, 0.4),
+        "explosion": (1.25, 1.25),
+        "small_hit": (0.5, 0.52),
+        "broken_box": (1.4, 1.4),
     }
-    return pygame.transform.scale(img, scales[obj])
-
-
+    return pygame.transform.scale(
+        img, tuple(TILE_SIZE * v for v in scales[obj])
+    )
 # ------------------------------- LOAD IMAGES --------------------------------
 explosion = load_image("explosion.png")  # Image of an explosion
 desert = load_image("desert.png")  # Image of a desert tile
