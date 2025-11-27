@@ -105,6 +105,14 @@ def collision_bullet_tank(arb, space, data):
         if bullet in data["game_objects_list"]:
             data["game_objects_list"].remove(bullet)
 
+        if getattr(tank, "flag", None) is not None:
+            flag = tank.flag
+            flag.is_on_tank = False
+            flag.x = tank.body.position.x
+            flag.y = tank.body.position.y
+            tank.flag = None
+
+
         tank.body.position = tank.start_position
         tank.body.velocity = pymunk.Vec2d(0, 0)
     return False
