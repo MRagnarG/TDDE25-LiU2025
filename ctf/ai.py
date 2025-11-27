@@ -7,6 +7,7 @@ import pymunk
 from pymunk import Vec2d
 import gameobjects
 import pygame
+from gameobjects import Box
 
 # NOTE: use only 'map0' during development!
 
@@ -39,7 +40,7 @@ class Ai:
     a breadth first search. Also capable of shooting other tanks and or wooden
     boxes. """
 
-    def __init__(self, tank: gameobjects.Tank, game_objects_list, tanks_list, space, currentmap):
+    def __init__(self, tank, game_objects_list, tanks_list, space, currentmap):
         self.tank = tank
         self.game_objects_list = game_objects_list
         self.tanks_list = tanks_list
@@ -115,7 +116,7 @@ class Ai:
         to move to our goal.
         """
         while self.path:
-            goal_tile = self.path[0]
+            goal_tile = self.path.popleft()
             goal_world_pos = tile_to_world(goal_tile)
 
             while True:
@@ -158,18 +159,15 @@ class Ai:
         self.tank.stop_moving()
         self.tank.stop_turning()
 
-    def find_shortest_path(self):
-        """ A simple Breadth First Search using integer coordinates as our nodes.
-        Edges are calculated as we go, using an external function.
-        """
+    def _bfs(self, allow_metal: bool):
         current_tile = self.grid_pos
         target_tile = self.get_target_tile()
 
         if current_tile == target_tile:
-            return
+            return []
 
         queue = deque([(current_tile, [current_tile])])
-        visited = set([current_tile.int_tuple])
+        visited = {current_tile.int_tuple}
 
         while queue:
             node, path = queue.popleft()
@@ -177,11 +175,21 @@ class Ai:
             if node == target_tile:
                 return path
 
-            for neighbour in self.get_tile_neighbors(node):
+            for neighbour in self.get_tile_neighbors(node, allow_metal):
                 if neighbour.int_tuple not in visited:
                     visited.add(neighbour.int_tuple)
                     queue.append((neighbour, path + [neighbour]))
-        return
+
+        return []
+
+    def find_shortest_path(self):
+        """ A simple Breadth First Search using integer coordinates as our nodes.
+        Edges are calculated as we go, using an external function.
+        """
+        path = self._bfs(allow_metal=False)
+        if path:
+            return path
+        return self._bfs(allow_metal=True)
 
     def update_path(self):
         """ Recomputes a new path to the current target tile.
@@ -227,20 +235,31 @@ class Ai:
         x, y = position_vector
         return Vec2d(int(x), int(y))
 
-    def get_tile_neighbors(self, coord_vec: Vec2d):
+    def get_tile_neighbors(self, coord_vec, allow_metal):
         """ Returns all bordering grid squares of the input coordinate.
         A bordering square is only considered accessible if it is grass
         or a wooden box.
         """
+        x, y = int(coord_vec.x), int(coord_vec.y)
         neighbors = [
-            coord_vec + Vec2d(0, 1),  # up
-            coord_vec + Vec2d(0, -1),  # down
-            coord_vec + Vec2d(1, 0),  # right
-            coord_vec + Vec2d(-1, 0),  # left
+            Vec2d(x + 1, y),  # up
+            Vec2d(x - 1, y),  # down
+            Vec2d(x, y + 1),  # right
+            Vec2d(x, y - 1),  # left
         ]
-        return filter(self.filter_tile_neighbors, neighbors)
+        return [n for n in neighbors if self.filter_tile_neighbors(n, allow_metal)]
 
-    def filter_tile_neighbors(self, coord):
+    def get_box_at(self, x, y):
+        """Return the Box object currently occupying tile (x, y), or None."""
+        for obj in self.game_objects_list:
+            if isinstance(obj, Box):
+                bx = int(obj.body.position.x)
+                by = int(obj.body.position.y)
+                if bx == x and by == y:
+                    return obj
+        return None
+
+    def filter_tile_neighbors(self, coord, allow_metal):
         """ Used to filter the tile to check if it is a neighbor the tank can move into.
         """
         x, y = int(coord.x), int(coord.y)
@@ -249,6 +268,13 @@ class Ai:
             return False
 
         tile = self.currentmap.boxAt(x, y)
-
-        # Walkable: 0 = grass, 2 = wooden box
-        return tile in (0, 2)
+        if tile == 0:
+            return True
+        if tile == 2:
+            return True
+        if tile == 3:
+            box = self.get_box_at(x, y)
+            if box is None:
+                return True
+            return allow_metal
+        return False

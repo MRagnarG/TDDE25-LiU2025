@@ -100,7 +100,7 @@ def collision_bullet_tank(arb, space, data):
     bullet = bullet_shape.parent
     tank = tank_shape.parent
 
-    if tank != bullet.parent: 
+    if tank != bullet.parent:
         space.remove(bullet_shape, bullet_shape.body)
         if bullet in data["game_objects_list"]:
             data["game_objects_list"].remove(bullet)
@@ -112,7 +112,7 @@ def collision_bullet_tank(arb, space, data):
             flag.y = tank.body.position.y
             tank.flag = None
 
-
         tank.body.position = tank.start_position
+        tank.body.angle = tank.start_angle
         tank.body.velocity = pymunk.Vec2d(0, 0)
     return False
