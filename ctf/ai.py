@@ -159,7 +159,7 @@ class Ai:
         self.tank.stop_moving()
         self.tank.stop_turning()
 
-    def _bfs(self, allow_metal: bool):
+    def _bfs(self, allow_metal):
         current_tile = self.grid_pos
         target_tile = self.get_target_tile()
 
@@ -167,7 +167,8 @@ class Ai:
             return []
 
         queue = deque([(current_tile, [current_tile])])
-        visited = {current_tile.int_tuple}
+        visited = set()
+        visited.add(current_tile.int_tuple)
 
         while queue:
             node, path = queue.popleft()

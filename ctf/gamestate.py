@@ -17,7 +17,7 @@ class Gamestate:
         self.space.gravity = (0.0, 0.0)
         self.space.damping = 0.1  # Adds friction to the ground for all objects
 
-        self.current_map = maps.map1
+        self.current_map = maps.map0
 
         self.game_objects_list = []
         self.tanks_list = []
