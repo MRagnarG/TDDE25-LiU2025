@@ -2,6 +2,7 @@ import pygame
 import sys
 import maps
 from pygame.locals import *
+from button import Button
 
 # Initialize Pygame
 class MainMenu:
@@ -11,10 +12,12 @@ class MainMenu:
         pygame.display.set_caption("Game Menu")
 
         self.current_map = maps.map0
-        self.screen = pygame.display.set_mode((1400, 1400))
+        self.screen = pygame.display.set_mode((1000, 600))
         self.start_game = False
         self.running = True
         self.players = 1
+
+        self.buttons = []
 
 
         self.selector1_x = 500
@@ -50,75 +53,51 @@ class MainMenu:
 
     def get_players(self):
         return self.players
+    
+    def draw_text(self):
+        self.screen.blit(self.play_text, (320, 160))
+        self.screen.blit(self.map_text, (520, 160))
+        self.screen.blit(self.quit_text, (320, 260))
+        self.screen.blit(self.title_text, (320, 100))
+        self.screen.blit(self.gamemode_text, (520, 360))
+        self.screen.blit(self.map1_text, (500, 260))
+        self.screen.blit(self.map2_text, (575, 260))
+        self.screen.blit(self.map3_text, (650, 260))
+        self.screen.blit(self.solo_text, (500, 460))
+        self.screen.blit(self.duo_text, (575, 460))
 
     def run_screen(self):
         while self.running:
             self.screen.fill((60, 25, 60))
             mouse = pygame.mouse.get_pos()
-            # Draw buttons
+            
+            for i in range(2):
+                button = Button(260, 150 + (i * 100), 200, 50)
+                self.buttons.append(button)
+                
+            for i in range(3):
+                button = Button(500 + (i * 75), 250 , 50, 50)
+                self.buttons.append(button)
+            
+            for i in range(2):
+                button = Button(500 + (i * 75), 450, 50, 50)
+                self.buttons.append(button)
 
-            if 260 <= mouse[0] <= 460 and 150 <= mouse[1] <= 200:
-                pygame.draw.rect(self.screen, self.LIGHT_GRAY, [260, 150, 200, 50])
-            else:
-                pygame.draw.rect(self.screen, self.DARK_GRAY, [260, 150, 200, 50])
-
-            if 260 <= mouse[0] <= 460 and 250 <= mouse[1] <= 300:
-                pygame.draw.rect(self.screen, self.LIGHT_GRAY, [260, 250, 200, 50])
-            else:
-                pygame.draw.rect(self.screen, self.DARK_GRAY, [260, 250, 200, 50])
-
-            if 500 <= mouse[0] <= 550 and 250 <= mouse[1] <= 300:
-                 pygame.draw.rect(self.screen, self.LIGHT_GRAY, [500, 250, 50, 50])
-            else:
-                 pygame.draw.rect(self.screen, self.DARK_GRAY, [500, 250, 50, 50])
-
-            if 575 <= mouse[0] <= 625 and 250 <= mouse[1] <= 300:
-                 pygame.draw.rect(self.screen, self.LIGHT_GRAY, [575, 250, 50, 50])
-            else:
-                 pygame.draw.rect(self.screen, self.DARK_GRAY, [575, 250, 50, 50])
-
-            if 650 <= mouse[0] <= 700 and 250 <= mouse[1] <= 300:
-                 pygame.draw.rect(self.screen, self.LIGHT_GRAY, [650, 250, 50, 50])
-            else:
-                 pygame.draw.rect(self.screen, self.DARK_GRAY, [650, 250, 50, 50])
-
-            if 500 <= mouse[0] <= 550 and 450 <= mouse[1] <= 500:
-                 pygame.draw.rect(self.screen, self.LIGHT_GRAY, [500, 450, 50, 50])
-            else:
-                 pygame.draw.rect(self.screen, self.DARK_GRAY, [500, 450, 50, 50])
-
-            if 575 <= mouse[0] <= 625 and 450 <= mouse[1] <= 500:
-                 pygame.draw.rect(self.screen, self.LIGHT_GRAY, [575, 450, 50, 50])
-            else:
-                 pygame.draw.rect(self.screen, self.DARK_GRAY, [575, 450, 50, 50])
+            for button in self.buttons:
+                if button.mouse_within(mouse):
+                    pygame.draw.rect(self.screen, self.LIGHT_GRAY, [button.x, button.y, button.width, button.height])
+                elif not button.mouse_within(mouse):
+                    pygame.draw.rect(self.screen, self.DARK_GRAY, [button.x, button.y, button.width, button.height])
 
             pygame.draw.rect(self.screen, self.NEON_GREEN, [self.selector1_x, self.selector1_y, 50, 5])
             pygame.draw.rect(self.screen, self.NEON_GREEN, [self.selector2_x, self.selector2_y, 50, 5])
-                 
-            # def draw_buttons(x_pos, y_pos, x_size, y_size, color):
-            #     pygame.draw.rect(self.screen, color, [x_pos, y_pos, x_size, y_size])
 
 
-            # if 360 <= mouse[0] <= 560 and 350 <= mouse[1] <= 500:
-            #     pygame.draw.rect(self.screen, self.LIGHT_GRAY, [360, 250, 100, 50])
-            # else:
-            #     pygame.draw.rect(self.screen, self.DARK_GRAY, [360, 250, 100, 50])
+            self.draw_text()
+            
 
-            # Add text
-            self.screen.blit(self.play_text, (320, 160))
-            self.screen.blit(self.map_text, (520, 160))
-            self.screen.blit(self.quit_text, (320, 260))
-            self.screen.blit(self.title_text, (320, 100))
-            self.screen.blit(self.gamemode_text, (520, 360))
-            self.screen.blit(self.map1_text, (500, 260))
-            self.screen.blit(self.map2_text, (575, 260))
-            self.screen.blit(self.map3_text, (650, 260))
-            self.screen.blit(self.solo_text, (500, 460))
-            self.screen.blit(self.duo_text, (575, 460))
             # Event handling
             for event in pygame.event.get():
-        # Check if we receive a QUIT event (for instance, if the user press the
-        # close button of the wiendow) or if the user press the escape key.
                 if event.type == QUIT or (
                 event.type == KEYDOWN and event.key == K_ESCAPE
             ):
@@ -126,7 +105,7 @@ class MainMenu:
                     sys.exit()
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if 260 <= mouse[0] <= 460 and 150 <= mouse[1] <= 200:
-                        self.running = False
+                        #self.running = False
                         return True
                     if 260 <= mouse[0] <= 460 and 250 <= mouse[1] <= 300:
                         pygame.quit()

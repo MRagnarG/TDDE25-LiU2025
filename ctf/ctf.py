@@ -1,3 +1,7 @@
+import os
+#os.environ['SDL_VIDEO_WINDOW_POS'] = ",50"
+os.environ['SDL_VIDEO_CENTERED'] = '1'
+
 import pygame
 
 pygame.init()
@@ -45,35 +49,14 @@ while running:
 
         if game_state.check_win():
             score_list = game_state.add_score(score_list)
-            score_menu = ScoreMenu(score_list)
+            score_menu = ScoreMenu()
             current_scene = SCENE_SCORE
         game_state.clock.tick(game_state.FRAMERATE)
     
     elif current_scene == SCENE_SCORE:
-        result = score_menu.run_screen()
+        result = score_menu.run_screen(score_list)
 
         if result:
-            game_state = Gamestate(main_menu.get_map(), main_menu.get_players())
-            current_scene = SCENE_GAME
+            current_scene = SCENE_MENU
             print("sätter scene till: ", current_scene)
 
-    
-    # if main_menu.run_screen():
-
-    #     game_state = Gamestate(main_menu.get_map(), main_menu.get_players())
-
-    #     playing = True
-    #     while playing:
-            
-    #         playing = game_state.handle_events()
-    #         game_state.update()
-    #         game_state.draw()
-    #         if game_state.check_win():
-    #             score_list = game_state.add_score(score_list)
-    #             show_score = True
-    #             score_menu = ScoreMenu(score_list)
-    #             while score_menu.run_screen():
-    #                 print("bruh")
-    #         game_state.clock.tick(game_state.FRAMERATE)
-    # else:
-    #     running = False
