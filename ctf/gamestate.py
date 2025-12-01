@@ -131,7 +131,6 @@ class Gamestate:
             if event.type == QUIT or (
                 event.type == KEYDOWN and event.key == K_ESCAPE
             ):
-                print("asså typ försöka exita")
                 return False
 
             elif event.type == KEYUP and event.key in (K_w, K_s):

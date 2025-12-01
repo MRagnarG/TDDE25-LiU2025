@@ -5,7 +5,7 @@ import os
 
 main_dir = os.path.split(os.path.abspath(__file__))[0]
 
-TILE_SIZE = 55  # Define the default size of tiles
+TILE_SIZE = 70  # Define the default size of tiles
 
 
 # ----------------------------- HELP FUNCTIONS ------------------------------
@@ -31,7 +31,7 @@ def image_rescale(img, obj):
         "trail": (0.52, 0.4),
         "explosion": (1.25, 1.25),
         "small_hit": (0.5, 0.52),
-        "broken_box": (1.4, 1.4),
+        "broken_box": (1, 1),
     }
     return pygame.transform.scale(
         img, tuple(TILE_SIZE * v for v in scales[obj])

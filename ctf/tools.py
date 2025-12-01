@@ -87,13 +87,7 @@ def collision_bullet_box(arb, space, data):
         exp_y = box.body.position.y
 
         if box.life >= 0:
-            hit_effect = gameobjects.HitEffect(
-                exp_x,
-                exp_y,
-                data["game_objects_list"],
-                images.broken_box,
-                bullet,
-            )
+            box.sprite=images.broken_box
 
         elif box.life <= 0:
             hit_effect = gameobjects.HitEffect(
@@ -105,8 +99,6 @@ def collision_bullet_box(arb, space, data):
             )
             data["game_objects_list"].remove(box)
             space.remove(box_shape, box_shape.body)
-
-        if hit_effect:
             data["game_objects_list"].append(hit_effect)
 
     trail = bullet.trail
