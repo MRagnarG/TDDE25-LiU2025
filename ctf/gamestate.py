@@ -1,7 +1,7 @@
 import pygame
 from pygame.locals import *
 import pymunk
-import maps
+#import maps
 import gameobjects
 from tools import *
 from Sound import play_loop_music
@@ -10,13 +10,15 @@ from Sound import play_loop_music
 class Gamestate:
     FRAMERATE = 60
 
-    def __init__(self):
+    def __init__(self, map0, players):
         # -- Initialise the physics engine
         self.space = pymunk.Space()
         self.space.gravity = (0.0, 0.0)
         self.space.damping = 0.1  # Adds friction to the ground for all objects
 
-        self.current_map = maps.map0
+        self.current_map = map0
+
+        self.players = players
 
         self.game_objects_list = []
         self.tanks_list = []
@@ -72,6 +74,7 @@ class Gamestate:
 
         self.space.step(1 / self.FRAMERATE)
 
+    
     def draw(self):
         self.screen.blit(self.background, (0, 0))
 
@@ -88,20 +91,39 @@ class Gamestate:
 
     def handle_events(self):
         pressed = pygame.key.get_pressed()
-        tank = self.tanks_list[1]
+        tank1 = self.tanks_list[0]
+        tank2 = self.tanks_list[1]
 
         if pressed[K_SPACE]:
-            tank.shoot(self.space, self.game_objects_list)
-
+            tank1.shoot(self.space, self.game_objects_list)
         if pressed[K_w]:
-            tank.accelerate()
+            tank1.accelerate()
         elif pressed[K_s]:
-            tank.decelerate()
-
+            tank1.decelerate()
+        else:
+            tank1.stop_moving()
         if pressed[K_a]:
-            tank.turn_left()
+            tank1.turn_left()
         elif pressed[K_d]:
-            tank.turn_right()
+            tank1.turn_right()
+        else:
+            tank1.stop_turning()
+
+        if self.players == 2:
+            if pressed[K_RETURN]:
+                tank2.shoot(self.space, self.game_objects_list)
+            if pressed[K_UP]:
+                tank2.accelerate()
+            elif pressed[K_DOWN]:
+                tank2.decelerate()
+            else:
+                tank2.stop_moving()
+            if pressed[K_LEFT]:
+                tank2.turn_left()
+            elif pressed[K_RIGHT]:
+                tank2.turn_right()
+            else:
+                tank2.stop_turning()
 
         for event in pygame.event.get():
             # Check if we receive a QUIT event (for instance, if the user press the
@@ -109,6 +131,7 @@ class Gamestate:
             if event.type == QUIT or (
                 event.type == KEYDOWN and event.key == K_ESCAPE
             ):
+                print("asså typ försöka exita")
                 return False
 
             elif event.type == KEYUP and event.key in (K_w, K_s):

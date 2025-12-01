@@ -126,6 +126,7 @@ def collision_bullet_border(arb, space, data):
 
     if bullet in data["game_objects_list"]:
         data["game_objects_list"].remove(bullet)
+    
 
     trail = bullet.trail
     if trail in data["game_objects_list"]:
@@ -149,6 +150,13 @@ def collision_bullet_tank(arb, space, data):
 
         if bullet in data["game_objects_list"]:
             data["game_objects_list"].remove(bullet)
+        
+        if getattr(tank, "flag", None) is not None:
+            flag = tank.flag
+            flag.is_on_tank = False
+            flag.x = tank.body.position.x
+            flag.y = tank.body.position.y
+            tank.flag = None
 
         trail = bullet.trail
         if trail in data["game_objects_list"]:
