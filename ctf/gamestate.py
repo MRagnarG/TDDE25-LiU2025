@@ -100,14 +100,14 @@ class Gamestate:
             tank1.accelerate()
         elif pressed[K_s]:
             tank1.decelerate()
-        else:
-            tank1.stop_moving()
+        # else:
+        #     tank1.stop_moving()
         if pressed[K_a]:
             tank1.turn_left()
         elif pressed[K_d]:
             tank1.turn_right()
-        else:
-            tank1.stop_turning()
+        # else:
+        #     tank1.stop_turning()
 
         if self.players == 2:
             if pressed[K_RETURN]:
@@ -116,14 +116,14 @@ class Gamestate:
                 tank2.accelerate()
             elif pressed[K_DOWN]:
                 tank2.decelerate()
-            else:
-                tank2.stop_moving()
+            # else:
+            #     tank2.stop_moving()
             if pressed[K_LEFT]:
                 tank2.turn_left()
             elif pressed[K_RIGHT]:
                 tank2.turn_right()
-            else:
-                tank2.stop_turning()
+            # else:
+            #     tank2.stop_turning()
 
         for event in pygame.event.get():
             # Check if we receive a QUIT event (for instance, if the user press the
@@ -135,9 +135,14 @@ class Gamestate:
                 return False
 
             elif event.type == KEYUP and event.key in (K_w, K_s):
-                tank.stop_moving()
+                tank1.stop_moving()
             elif event.type == KEYUP and event.key in (K_a, K_d):
-                tank.stop_turning()
+                tank1.stop_turning()
+            elif event.type == KEYUP and event.key in (K_UP, K_DOWN):
+                tank2.stop_moving()
+            elif event.type == KEYUP and event.key in (K_LEFT, K_RIGHT):
+                tank2.stop_turning()
+            
         return True
 
     def check_win(self):

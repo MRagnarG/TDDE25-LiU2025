@@ -15,7 +15,7 @@ class ScoreMenu:
 
         self.buttons = []
 
-        self.tanks_list = ['USA_score', 'Russia_score', 'Germany_score', 'Brazil_score']
+        self.tanks_list = ['USA_score', 'Russia_score', 'Germany_score', 'Brazil_score', 'Random_tank_1_score', 'Random_tank_2_score']
 
 
         self.font = pygame.font.SysFont('Corbel', 35)

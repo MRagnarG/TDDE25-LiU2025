@@ -14,8 +14,8 @@ from Sound import play_loop_music
 from pygame.locals import *
 from pygame.color import *
 
-USA_score, Russia_score, Germany_score, Brazil_score = 0, 0, 0, 0
-score_list = [USA_score, Russia_score, Germany_score, Brazil_score]
+USA_score, Russia_score, Germany_score, Brazil_score, Random_tank_1_score, Random_tank_2_score = 0, 0, 0, 0, 0, 0
+score_list = [USA_score, Russia_score, Germany_score, Brazil_score, Random_tank_1_score, Random_tank_2_score]
 
 play_loop_music()
 
@@ -57,6 +57,7 @@ while running:
         result = score_menu.run_screen(score_list)
 
         if result:
-            current_scene = SCENE_MENU
+            game_state = Gamestate(main_menu.get_map(), main_menu.get_players())
+            current_scene = SCENE_GAME
             print("sätter scene till: ", current_scene)
 
