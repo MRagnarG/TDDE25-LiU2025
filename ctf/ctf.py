@@ -1,11 +1,11 @@
 import os
-#os.environ['SDL_VIDEO_WINDOW_POS'] = ",50"
+# os.environ['SDL_VIDEO_WINDOW_POS'] = ",50"
 os.environ['SDL_VIDEO_CENTERED'] = '1'
 
 import pygame
 
 pygame.init()
-screen = pygame.display.set_mode((400,400))
+screen = pygame.display.set_mode((400, 400))
 
 from MainMenu import MainMenu
 from gamestate import Gamestate
@@ -32,7 +32,7 @@ main_menu = MainMenu()
 while running:
     if current_scene == SCENE_MENU:
         result = main_menu.run_screen()
-        
+
         if result:
             game_state = Gamestate(main_menu.get_map(), main_menu.get_players())
             current_scene = SCENE_GAME
@@ -52,11 +52,10 @@ while running:
             score_menu = ScoreMenu()
             current_scene = SCENE_SCORE
         game_state.clock.tick(game_state.FRAMERATE)
-    
+
     elif current_scene == SCENE_SCORE:
         result = score_menu.run_screen(score_list)
 
         if result:
             current_scene = SCENE_MENU
             print("sätter scene till: ", current_scene)
-

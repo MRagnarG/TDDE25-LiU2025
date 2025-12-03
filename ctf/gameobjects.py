@@ -4,6 +4,7 @@ import math
 import pygame
 import pymunk
 import images
+import gamestate
 from Sound import shoot_sound
 
 DEBUG = False  # Change this to set it in debug mode
@@ -279,6 +280,7 @@ class Box(GamePhysicsObject):
         if destructable:
             self.life = 10
 
+
 def get_box_with_type(x, y, type, space):
     """Create a box with the correct type at coordinate x, y.
     - type == 1 create a rock box
@@ -373,17 +375,18 @@ class BulletTrail(GameVisibleObject):
             self.orientation = -math.degrees(self.bullet.body.angle)
 
 
-
 class HitEffect(GameVisibleObject):
     def __init__(self, x, y, game_objects_list, sprite, bullet: Bullet):
+        super().__init__
+        self.game_objects_list = game_objects_list
         self.bullet = bullet
         self.x = x
         self.y = y
         self.ticks_since_hit = 20_0000
         if self.ticks_since_hit == 0:
             game_objects_list.remove(self)
-        super().__init__(x, y, sprite= images.explosion)
-    
+        super().__init__(x, y, sprite=images.explosion)
+
     def update(self):
         self.ticks_since_hit -= 10_000
         if self.ticks_since_hit <= 0 and self in self.game_objects_list:

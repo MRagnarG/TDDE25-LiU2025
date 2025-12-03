@@ -1,7 +1,7 @@
 import pygame
 from pygame.locals import *
 import pymunk
-#import maps
+# import maps
 import gameobjects
 from tools import *
 from Sound import play_loop_music
@@ -43,6 +43,10 @@ class Gamestate:
         init_boxes(self.current_map, self.game_objects_list, self.space)
         init_tanks(self.current_map, self.space, self.tanks_list, self.bases_list)
 
+        for t in self.tanks_list[self.players:]:
+            bot = ai.Ai(t, self.game_objects_list, self.tanks_list, self.space, self.current_map)
+            self.ai_list.append(bot)
+
         # Kollisionshanterare
         self.create_handlers()
 
@@ -62,21 +66,18 @@ class Gamestate:
         border_handler.data["game_objects_list"] = self.game_objects_list
 
     def update(self):
-        for base in self.bases_list:
-            base.update()
-
-        for tanks in self.tanks_list:
-            tanks.update()
-
         for bot in self.ai_list:
             bot.decide()
+        for base in self.bases_list:
+            base.update()
+        for tanks in self.tanks_list:
+            tanks.update()
         for obj in self.game_objects_list:
             obj.update()
             obj.post_update()
 
         self.space.step(1 / self.FRAMERATE)
 
-    
     def draw(self):
         self.screen.blit(self.background, (0, 0))
 
@@ -141,7 +142,7 @@ class Gamestate:
                 tank2.stop_moving()
             elif event.type == KEYUP and event.key in (K_LEFT, K_RIGHT):
                 tank2.stop_turning()
-            
+
         return True
 
     def check_win(self):
@@ -158,4 +159,3 @@ class Gamestate:
             new_list.append(tank.score)
         print([a + b for a, b in zip(new_list, score_list)])
         return [a + b for a, b in zip(new_list, score_list)]
-

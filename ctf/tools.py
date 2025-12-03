@@ -88,7 +88,7 @@ def collision_bullet_box(arb, space, data):
         exp_y = box.body.position.y
 
         if box.life >= 0:
-            box.sprite=images.broken_box
+            box.sprite = images.broken_box
 
         elif box.life <= 0:
             hit_effect = gameobjects.HitEffect(
@@ -119,7 +119,6 @@ def collision_bullet_border(arb, space, data):
 
     if bullet in data["game_objects_list"]:
         data["game_objects_list"].remove(bullet)
-    
 
     trail = bullet.trail
     if trail in data["game_objects_list"]:
@@ -134,6 +133,9 @@ def collision_bullet_tank(arb, space, data):
     bullet = bullet_shape.parent
     tank = tank_shape.parent
 
+    hit_x = tank.body.position.x
+    hit_y = tank.body.position.y
+
     if tank != bullet.parent:
         if (tank.body.position - bullet.body.position).length <= 0.5:
             hit_x = bullet.body.position.x
@@ -143,7 +145,7 @@ def collision_bullet_tank(arb, space, data):
 
         if bullet in data["game_objects_list"]:
             data["game_objects_list"].remove(bullet)
-        
+
         if getattr(tank, "flag", None) is not None:
             flag = tank.flag
             flag.is_on_tank = False
