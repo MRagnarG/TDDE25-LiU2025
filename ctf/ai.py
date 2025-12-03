@@ -159,7 +159,7 @@ class Ai:
         self.tank.stop_moving()
         self.tank.stop_turning()
 
-    def _bfs(self, allow_metal):
+    def bfs(self, allow_metal):
         current_tile = self.grid_pos
         target_tile = self.get_target_tile()
 
@@ -187,10 +187,10 @@ class Ai:
         """ A simple Breadth First Search using integer coordinates as our nodes.
         Edges are calculated as we go, using an external function.
         """
-        path = self._bfs(allow_metal=False)
+        path = self.bfs(allow_metal=False)
         if path:
             return path
-        return self._bfs(allow_metal=True)
+        return self.bfs(allow_metal=True)
 
     def update_path(self):
         """ Recomputes a new path to the current target tile.
@@ -243,10 +243,10 @@ class Ai:
         """
         x, y = int(coord_vec.x), int(coord_vec.y)
         neighbors = [
-            Vec2d(x + 1, y),  # up
-            Vec2d(x - 1, y),  # down
-            Vec2d(x, y + 1),  # right
-            Vec2d(x, y - 1),  # left
+            Vec2d(x + 1, y),
+            Vec2d(x - 1, y),
+            Vec2d(x, y + 1),
+            Vec2d(x, y - 1),
         ]
         return [n for n in neighbors if self.filter_tile_neighbors(n, allow_metal)]
 
