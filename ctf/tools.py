@@ -23,6 +23,8 @@ def init_tanks(current_map, space, tanks_list, bases_list):
 
 
 # Copy the desert tile all over the level area
+
+
 def init_desert(current_map, background):
     for x in range(0, current_map.width):
         for y in range(0, current_map.height):
@@ -67,8 +69,7 @@ def create_borders(current_map, space):
         border.collision_type = 4
 
     space.add(*borders)
-
-
+    
 # --------------------------- IMAGE TOOLS --------------------------
 
 

@@ -5,6 +5,7 @@ import pymunk
 import gameobjects
 from tools import *
 from Sound import play_loop_music
+import ai
 
 
 class Gamestate:
@@ -23,6 +24,7 @@ class Gamestate:
         self.game_objects_list = []
         self.tanks_list = []
         self.bases_list = []
+        self.ai_list = []
 
         # -- Resize the screen to the size of the current level
         self.screen = pygame.display.set_mode(self.current_map.rect().size)
@@ -39,9 +41,7 @@ class Gamestate:
         create_borders(self.current_map, self.space)
         init_desert(self.current_map, self.background)
         init_boxes(self.current_map, self.game_objects_list, self.space)
-        init_tanks(
-            self.current_map, self.space, self.tanks_list, self.bases_list
-        )
+        init_tanks(self.current_map, self.space, self.tanks_list, self.bases_list)
 
         # Kollisionshanterare
         self.create_handlers()
@@ -68,6 +68,8 @@ class Gamestate:
         for tanks in self.tanks_list:
             tanks.update()
 
+        for bot in self.ai_list:
+            bot.decide()
         for obj in self.game_objects_list:
             obj.update()
             obj.post_update()
@@ -126,8 +128,6 @@ class Gamestate:
             #     tank2.stop_turning()
 
         for event in pygame.event.get():
-            # Check if we receive a QUIT event (for instance, if the user press the
-            # close button of the wiendow) or if the user press the escape key.
             if event.type == QUIT or (
                 event.type == KEYDOWN and event.key == K_ESCAPE
             ):
@@ -158,3 +158,4 @@ class Gamestate:
             new_list.append(tank.score)
         print([a + b for a, b in zip(new_list, score_list)])
         return [a + b for a, b in zip(new_list, score_list)]
+

@@ -61,9 +61,7 @@ class GamePhysicsObject(GameObject):
     interaction of the objects.
     """
 
-    def __init__(
-        self, x, y, orientation, sprite, space, movable, collider_scale=1.0
-    ):
+    def __init__(self, x, y, orientation, sprite, space, movable, collider_scale=1.0):
         """Takes as parameters the starting coordinate (x,y), the orientation, the sprite (aka the image
         representing the object), the physic engine object (space) and whether the object can be
         moved (movable).
@@ -71,13 +69,11 @@ class GamePhysicsObject(GameObject):
 
         super().__init__(sprite)
 
+        self.movable = movable
+
         # Half dimensions of the object converted from screen coordinates to physic coordinates
-        half_width = (
-            0.5 * self.sprite.get_width() * collider_scale / images.TILE_SIZE
-        )
-        half_height = (
-            0.5 * self.sprite.get_height() * collider_scale / images.TILE_SIZE
-        )
+        half_width = (0.5 * self.sprite.get_width() * collider_scale / images.TILE_SIZE)
+        half_height = (0.5 * self.sprite.get_height() * collider_scale / images.TILE_SIZE)
 
         # Physical objects have a rectangular shape, the points correspond to the corners of that shape.
         points = [
@@ -96,17 +92,12 @@ class GamePhysicsObject(GameObject):
             moment = pymunk.moment_for_poly(mass, points)
             self.body = pymunk.Body(mass, moment)
         else:
-            self.body = pymunk.Body(
-                body_type=pymunk.Body.STATIC
-            )  # Create a non movable (static) object
+            self.body = pymunk.Body(body_type=pymunk.Body.STATIC)  # Create a non movable (static) object
 
         self.body.position = x, y
-        self.body.angle = math.radians(
-            orientation
-        )  # orientation is provided in degress, but pymunk expects radians.
-        self.shape = pymunk.Poly(
-            self.body, points
-        )  # Create a polygon shape using the corner of the rectangle
+        self.body.angle = math.radians(orientation)  # orientation is provided in degress, but pymunk expects radians.
+        self.start_angle = self.body.angle
+        self.shape = pymunk.Poly(self.body, points)  # Create a polygon shape using the corner of the rectangle
         self.shape.parent = self
 
         # Set some value for friction and elasticity, which defines interraction in case of a colision
@@ -288,7 +279,6 @@ class Box(GamePhysicsObject):
         if destructable:
             self.life = 10
 
-
 def get_box_with_type(x, y, type, space):
     """Create a box with the correct type at coordinate x, y.
     - type == 1 create a rock box
@@ -383,15 +373,17 @@ class BulletTrail(GameVisibleObject):
             self.orientation = -math.degrees(self.bullet.body.angle)
 
 
+
 class HitEffect(GameVisibleObject):
     def __init__(self, x, y, game_objects_list, sprite, bullet: Bullet):
         self.bullet = bullet
         self.x = x
         self.y = y
         self.ticks_since_hit = 20_0000
-        self.game_objects_list = game_objects_list
-        super().__init__(x, y, sprite=sprite)
-
+        if self.ticks_since_hit == 0:
+            game_objects_list.remove(self)
+        super().__init__(x, y, sprite= images.explosion)
+    
     def update(self):
         self.ticks_since_hit -= 10_000
         if self.ticks_since_hit <= 0 and self in self.game_objects_list:
