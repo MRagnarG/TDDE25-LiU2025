@@ -22,6 +22,9 @@ class MainMenu:
         self.players = 1
 
         self.buttons = []
+        self.tanks_list = [] 
+        self.background = pygame.Surface(self.screen.get_size()) 
+        self.mini_map = pygame.Surface(self.screen.get_size())
 
         self.selector1_x = 500
         self.selector1_y = 450
@@ -70,6 +73,57 @@ class MainMenu:
         self.screen.blit(self.map3_text, (650, 260))
         self.screen.blit(self.solo_text, (500, 460))
         self.screen.blit(self.duo_text, (575, 460))
+
+    def draw_mini_maps(self):
+        self.tanks_list = []
+        self.bases_list = []
+
+        mini_surface = pygame.Surface(
+            (self.current_map.width * 70, self.current_map.height * 70),
+            pygame.SRCALPHA
+        )
+
+        tile_size = 70
+
+        for x in range(self.current_map.width):
+            for y in range(self.current_map.height):
+
+                # Get the type of box
+                box_type = self.current_map.boxAt(x, y)
+                pos = (x * tile_size, y * tile_size)
+
+                if box_type == 1:      # Rock box (solid)
+                    mini_surface.blit(images.rockbox, pos)
+
+                elif box_type == 2:    # Wood box (destructible)
+                    mini_surface.blit(images.woodbox, pos)
+
+                elif box_type == 3:    # Metal box (solid)
+                    mini_surface.blit(images.metalbox, pos)
+        
+        for i in range(0, len(self.current_map.start_positions)):
+            # Get the starting position of the tank "i"
+            pos = self.current_map.start_positions[i]
+
+            tank_x, tank_y = images.tanks[i].get_size()
+            tank_x = pos[0] * tile_size - tile_size/2
+            tank_y = pos[1] * tile_size - tile_size/2
+            # Create the tank, images.tanks contains the image representing the tank
+            mini_surface.blit(images.tanks[i], (tank_x, tank_y))
+
+
+        # Draw flag centered in its tile
+        flag_w, flag_h = images.flag.get_size()
+
+        flag_x = self.current_map.flag_position[0] * tile_size - tile_size/2
+        flag_y = self.current_map.flag_position[1] * tile_size - tile_size/2
+
+        mini_surface.blit(images.flag, (flag_x, flag_y))
+        print(flag_x, flag_y)
+
+        return mini_surface
+
+
 
     def run_screen(self):
         while self.running:
@@ -123,6 +177,14 @@ class MainMenu:
             )
 
             self.draw_text()
+
+            mini_map = self.draw_mini_maps()
+
+            scale = 0.25
+            w = int(mini_map.get_width() * scale) 
+            h = int(mini_map.get_height() * scale) 
+            mini_map_scaled = pygame.transform.smoothscale(mini_map, (w, h))
+            self.screen.blit(mini_map_scaled, (720, 200))
 
             # Event handling
             for event in pygame.event.get():
