@@ -119,7 +119,6 @@ class MainMenu:
         flag_y = self.current_map.flag_position[1] * tile_size - tile_size/2
 
         mini_surface.blit(images.flag, (flag_x, flag_y))
-        print(flag_x, flag_y)
 
         return mini_surface
 

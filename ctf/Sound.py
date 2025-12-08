@@ -7,10 +7,8 @@ MAIN_LOOP_MUSIC = pygame.mixer.music.load("soundfiles/CTF game_loop_ 0.5.mp3")
 
 
 def shoot_sound():
-    # pygame.mixer.Sound.play(SHOOT_SOUND)
-    pass
+    pygame.mixer.Sound.play(SHOOT_SOUND)
 
 
 def play_loop_music():
-    # pygame.mixer.music.play(-1)
-    pass
+    pygame.mixer.music.play(-1)
