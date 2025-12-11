@@ -5,7 +5,7 @@ import pygame
 import pymunk
 import images
 import gamestate
-from Sound import shoot_sound
+from sound import shoot_sound
 
 DEBUG = False  # Change this to set it in debug mode
 
