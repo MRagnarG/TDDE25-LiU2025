@@ -4,7 +4,7 @@ import pymunk
 # import maps
 import gameobjects
 from tools import *
-from Sound import play_loop_music
+from sound import play_loop_music
 import ai
 
 

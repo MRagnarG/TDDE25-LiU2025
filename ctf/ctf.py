@@ -9,7 +9,7 @@ screen = pygame.display.set_mode((400, 400))
 from main_menu import MainMenu
 from gamestate import Gamestate
 from score_menu import ScoreMenu
-from Sound import play_loop_music
+from sound import play_loop_music
 from pygame.locals import *
 from pygame.color import *
 
