@@ -9,4 +9,3 @@ class Button:
 
     def mouse_within(self, mouse):
         return self.x <= mouse[0] <= self.x + self.width and self.y <= mouse[1] <= self.y + self.height
-    

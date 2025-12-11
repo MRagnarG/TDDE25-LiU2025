@@ -22,8 +22,8 @@ class MainMenu:
         self.players = 1
 
         self.buttons = []
-        self.tanks_list = [] 
-        self.background = pygame.Surface(self.screen.get_size()) 
+        self.tanks_list = []
+        self.background = pygame.Surface(self.screen.get_size())
         self.mini_map = pygame.Surface(self.screen.get_size())
 
         self.selector1_x = 500
@@ -35,7 +35,7 @@ class MainMenu:
         self.LIGHT_GRAY = (170, 170, 170)
         self.DARK_GRAY = (100, 100, 100)
         self.NEON_GREEN = (57, 255, 20)
-        
+
         game_font = "./data/game_font/Super_Comic.ttf"
         font = pygame.font.Font(game_font, 25)
         titlefont = pygame.font.Font(game_font, 40)
@@ -100,29 +100,26 @@ class MainMenu:
 
                 elif box_type == 3:    # Metal box (solid)
                     mini_surface.blit(images.metalbox, pos)
-        
+
         for i in range(0, len(self.current_map.start_positions)):
             # Get the starting position of the tank "i"
             pos = self.current_map.start_positions[i]
 
             tank_x, tank_y = images.tanks[i].get_size()
-            tank_x = pos[0] * tile_size - tile_size/2
-            tank_y = pos[1] * tile_size - tile_size/2
+            tank_x = pos[0] * tile_size - tile_size / 2
+            tank_y = pos[1] * tile_size - tile_size / 2
             # Create the tank, images.tanks contains the image representing the tank
             mini_surface.blit(images.tanks[i], (tank_x, tank_y))
-
 
         # Draw flag centered in its tile
         flag_w, flag_h = images.flag.get_size()
 
-        flag_x = self.current_map.flag_position[0] * tile_size - tile_size/2
-        flag_y = self.current_map.flag_position[1] * tile_size - tile_size/2
+        flag_x = self.current_map.flag_position[0] * tile_size - tile_size / 2
+        flag_y = self.current_map.flag_position[1] * tile_size - tile_size / 2
 
         mini_surface.blit(images.flag, (flag_x, flag_y))
 
         return mini_surface
-
-
 
     def run_screen(self):
         while self.running:
@@ -131,8 +128,7 @@ class MainMenu:
             for x in range(screen_width):
                 for y in range(screen_height):
                     if (
-                        x % (images.TILE_SIZE) == 0
-                        and y % (images.TILE_SIZE) == 0
+                        x % (images.TILE_SIZE) == 0 and y % (images.TILE_SIZE) == 0
                     ):
                         self.screen.blit(images.desert, (x, y))
 
@@ -180,8 +176,8 @@ class MainMenu:
             mini_map = self.draw_mini_maps()
 
             scale = 0.25
-            w = int(mini_map.get_width() * scale) 
-            h = int(mini_map.get_height() * scale) 
+            w = int(mini_map.get_width() * scale)
+            h = int(mini_map.get_height() * scale)
             mini_map_scaled = pygame.transform.smoothscale(mini_map, (w, h))
             self.screen.blit(mini_map_scaled, (720, 200))
 

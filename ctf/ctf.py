@@ -1,15 +1,14 @@
 import os
+import pygame
 # os.environ['SDL_VIDEO_WINDOW_POS'] = ",50"
 os.environ['SDL_VIDEO_CENTERED'] = '1'
-
-import pygame
 
 pygame.init()
 screen = pygame.display.set_mode((400, 400))
 
-from MainMenu import MainMenu
+from main_menu import MainMenu
 from gamestate import Gamestate
-from ScoreMenu import ScoreMenu
+from score_menu import ScoreMenu
 from Sound import play_loop_music
 from pygame.locals import *
 from pygame.color import *

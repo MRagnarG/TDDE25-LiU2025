@@ -243,10 +243,7 @@ class Tank(GamePhysicsObject):
 
     def has_won(self):
         """Check if the current tank has won (if it is has the flag and it is close to its start position)."""
-        return (
-            self.flag is not None
-            and (self.start_position - self.body.position).length < 0.2
-        )
+        return (self.flag is not None and (self.start_position - self.body.position).length < 0.2)
 
     def shoot(self, space, game_objects_list):
         """Call this function to shoot a missile (current implementation does nothing ! you need to implement it yourself)"""

@@ -25,7 +25,7 @@ def image_rescale(img, obj):
     scales = {
         "normal": (1, 1),
         "flag": (1, 1),
-        "bullet": (1/8 , 1/8),
+        "bullet": (1 / 8, 1 / 8),
         "tanks": (1.05, 1.05),
         "bases": (0.52, 0.52),
         "trail": (0.52, 0.4),
@@ -37,6 +37,8 @@ def image_rescale(img, obj):
         img, tuple(TILE_SIZE * v for v in scales[obj])
     )
 # ------------------------------- LOAD IMAGES --------------------------------
+
+
 explosion = load_image("explosion.png")  # Image of an explosion
 desert = load_image("desert.png")  # Image of a desert tile
 rockbox = load_image("rockbox.png")  # Image of a rock box (wall)

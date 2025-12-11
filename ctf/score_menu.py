@@ -3,6 +3,7 @@ import sys
 from pygame.locals import *
 from button import Button
 
+
 class ScoreMenu:
 
     def __init__(self):
@@ -17,7 +18,6 @@ class ScoreMenu:
 
         self.tanks_list = ['USA_score', 'Russia_score', 'Germany_score', 'Brazil_score', 'Random_tank_1_score', 'Random_tank_2_score']
 
-
         self.font = pygame.font.SysFont('Corbel', 35)
         self.play_text = self.font.render('Play', True, self.WHITE)
         self.quit_text = self.font.render('Quit', True, self.WHITE)
@@ -28,12 +28,12 @@ class ScoreMenu:
             self.screen.fill((60, 25, 60))
             mouse = pygame.mouse.get_pos()
 
-            self.score_text = self.font.render("Score: " + str(score), True, self.WHITE )
+            self.score_text = self.font.render("Score: " + str(score), True, self.WHITE)
 
             for i in range(2):
                 button = Button(260, 150 + (i * 100), 200, 50)
                 self.buttons.append(button)
-                
+
             for i in range(len(score)):
                 self.score_text = self.font.render(self.tanks_list[i] + ':   ' + str(score[i]), True, self.WHITE)
                 self.screen.blit(self.score_text, (500, 60 + i * 100))
@@ -49,8 +49,8 @@ class ScoreMenu:
 
             for event in pygame.event.get():
                 if event.type == pygame.QUIT or (
-                event.type == KEYDOWN and event.key == K_ESCAPE
-            ):
+                    event.type == KEYDOWN and event.key == K_ESCAPE
+                ):
                     pygame.quit()
                     sys.exit()
                 if event.type == pygame.MOUSEBUTTONDOWN:
