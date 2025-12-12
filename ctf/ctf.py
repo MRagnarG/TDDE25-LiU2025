@@ -15,8 +15,8 @@ from pygame.locals import *
 from score_menu import ScoreMenu
 from sound import play_loop_music
 
-USA_score, Russia_score, Germany_score, Brazil_score = 0, 0, 0, 0
-score_list = [USA_score, Russia_score, Germany_score, Brazil_score]
+USA_score, Russia_score, Germany_score, Brazil_score, Israel_score, SouthKorea_score = 0, 0, 0, 0,0 ,0
+score_list = [USA_score, Russia_score, Germany_score, Brazil_score, Israel_score, SouthKorea_score]
 
 play_loop_music()
 
