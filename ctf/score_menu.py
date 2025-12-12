@@ -3,6 +3,7 @@ import sys
 import pygame
 from button import Button
 from pygame.locals import *
+import images
 
 
 class ScoreMenu:
@@ -34,6 +35,13 @@ class ScoreMenu:
         while self.running:
             self.screen.fill((60, 25, 60))
             mouse = pygame.mouse.get_pos()
+
+            for x in range(1000 // images.TILE_SIZE + 1):
+                for y in range(600 // images.TILE_SIZE + 1):
+                    self.screen.blit(
+                        images.desert,
+                        (x * images.TILE_SIZE, y * images.TILE_SIZE),
+                    )
 
             self.score_text = self.font.render(
                 "Score: " + str(score), True, self.WHITE

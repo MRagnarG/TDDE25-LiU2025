@@ -1,14 +1,12 @@
 """ This file contains function and classes for the Artificial Intelligence used in the game."""
 
 import math
-from collections import defaultdict, deque
+from collections import  deque
 from images import TILE_SIZE
 import pymunk
 from pymunk import Vec2d
 import gameobjects
-import pygame
 from gameobjects import Box
-import gamestate
 
 # NOTE: use only 'map0' during development!
 
