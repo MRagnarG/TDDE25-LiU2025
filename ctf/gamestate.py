@@ -2,11 +2,9 @@ import ai
 
 # import maps
 import gameobjects
-import pygame
-import pymunk
-from pygame.locals import *
-from Sound import play_loop_music
 from tools import *
+from sound import play_loop_music
+import ai
 
 
 class Gamestate:
