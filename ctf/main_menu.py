@@ -37,15 +37,17 @@ class MainMenu:
         self.DARK_GRAY = (100, 100, 100)
         self.NEON_GREEN = (57, 255, 20)
 
-        game_font = "./data/game_font/Super_Comic.ttf"
-        font = pygame.font.Font(game_font, 25)
-        titlefont = pygame.font.Font(game_font, 40)
+        game_font = "./data/game_font/PressStart2P.ttf"
+        font = pygame.font.Font(game_font, 20)
+        titlefont = pygame.font.Font(game_font, 50)
+        subtitlefont = pygame.font.Font(game_font, 35)
         smallfont = pygame.font.Font(game_font, 10)
         self.play_text = font.render("Play", True, self.BLACK)
         self.quit_text = font.render("Quit", True, self.BLACK)
         self.title_text = titlefont.render(
             "Capture The Flag", True, self.BLACK
         )
+        self.subtitle_text = subtitlefont.render("World Conquest", True, self.BLACK)
         self.map_text = font.render("Map Selector", True, self.BLACK)
         self.map1_text = smallfont.render("Map1", True, self.BLACK)
         self.map2_text = smallfont.render("Map2", True, self.BLACK)
@@ -67,7 +69,8 @@ class MainMenu:
         self.screen.blit(self.play_text, (150, 250))
         self.screen.blit(self.map_text, (480, 200))
         self.screen.blit(self.quit_text, (150, 360))
-        self.screen.blit(self.title_text, (250, 50))
+        self.screen.blit(self.title_text, (100, 50))
+        self.screen.blit(self.subtitle_text, (250, 110))
         self.screen.blit(self.gamemode_text, (480, 420))
         self.screen.blit(self.map1_text, (575, 260))
         self.screen.blit(self.map2_text, (575, 320))
