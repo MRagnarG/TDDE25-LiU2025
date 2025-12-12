@@ -1,17 +1,19 @@
 import os
+
 import pygame
+
 # os.environ['SDL_VIDEO_WINDOW_POS'] = ",50"
-os.environ['SDL_VIDEO_CENTERED'] = '1'
+os.environ["SDL_VIDEO_CENTERED"] = "1"
 
 pygame.init()
 screen = pygame.display.set_mode((400, 400))
 
-from main_menu import MainMenu
 from gamestate import Gamestate
+from main_menu import MainMenu
+from pygame.color import *
+from pygame.locals import *
 from score_menu import ScoreMenu
 from Sound import play_loop_music
-from pygame.locals import *
-from pygame.color import *
 
 USA_score, Russia_score, Germany_score, Brazil_score = 0, 0, 0, 0
 score_list = [USA_score, Russia_score, Germany_score, Brazil_score]
@@ -33,7 +35,9 @@ while running:
         result = main_menu.run_screen()
 
         if result:
-            game_state = Gamestate(main_menu.get_map(), main_menu.get_players())
+            game_state = Gamestate(
+                main_menu.get_map(), main_menu.get_players()
+            )
             current_scene = SCENE_GAME
         else:
             running = False

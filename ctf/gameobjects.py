@@ -1,10 +1,11 @@
 """This module contains support for the different game objects: tank, boxes..."""
 
 import math
+
+import gamestate
+import images
 import pygame
 import pymunk
-import images
-import gamestate
 from Sound import shoot_sound
 
 DEBUG = False  # Change this to set it in debug mode
@@ -62,7 +63,9 @@ class GamePhysicsObject(GameObject):
     interaction of the objects.
     """
 
-    def __init__(self, x, y, orientation, sprite, space, movable, collider_scale=1.0):
+    def __init__(
+        self, x, y, orientation, sprite, space, movable, collider_scale=1.0
+    ):
         """Takes as parameters the starting coordinate (x,y), the orientation, the sprite (aka the image
         representing the object), the physic engine object (space) and whether the object can be
         moved (movable).
@@ -73,8 +76,12 @@ class GamePhysicsObject(GameObject):
         self.movable = movable
 
         # Half dimensions of the object converted from screen coordinates to physic coordinates
-        half_width = (0.5 * self.sprite.get_width() * collider_scale / images.TILE_SIZE)
-        half_height = (0.5 * self.sprite.get_height() * collider_scale / images.TILE_SIZE)
+        half_width = (
+            0.5 * self.sprite.get_width() * collider_scale / images.TILE_SIZE
+        )
+        half_height = (
+            0.5 * self.sprite.get_height() * collider_scale / images.TILE_SIZE
+        )
 
         # Physical objects have a rectangular shape, the points correspond to the corners of that shape.
         points = [
@@ -93,12 +100,18 @@ class GamePhysicsObject(GameObject):
             moment = pymunk.moment_for_poly(mass, points)
             self.body = pymunk.Body(mass, moment)
         else:
-            self.body = pymunk.Body(body_type=pymunk.Body.STATIC)  # Create a non movable (static) object
+            self.body = pymunk.Body(
+                body_type=pymunk.Body.STATIC
+            )  # Create a non movable (static) object
 
         self.body.position = x, y
-        self.body.angle = math.radians(orientation)  # orientation is provided in degress, but pymunk expects radians.
+        self.body.angle = math.radians(
+            orientation
+        )  # orientation is provided in degress, but pymunk expects radians.
         self.start_angle = self.body.angle
-        self.shape = pymunk.Poly(self.body, points)  # Create a polygon shape using the corner of the rectangle
+        self.shape = pymunk.Poly(
+            self.body, points
+        )  # Create a polygon shape using the corner of the rectangle
         self.shape.parent = self
 
         # Set some value for friction and elasticity, which defines interraction in case of a colision
@@ -243,7 +256,10 @@ class Tank(GamePhysicsObject):
 
     def has_won(self):
         """Check if the current tank has won (if it is has the flag and it is close to its start position)."""
-        return (self.flag is not None and (self.start_position - self.body.position).length < 0.2)
+        return (
+            self.flag is not None
+            and (self.start_position - self.body.position).length < 0.2
+        )
 
     def shoot(self, space, game_objects_list):
         """Call this function to shoot a missile (current implementation does nothing ! you need to implement it yourself)"""

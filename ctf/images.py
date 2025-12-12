@@ -1,7 +1,8 @@
 """Graphics assests for the game"""
 
-import pygame
 import os
+
+import pygame
 
 main_dir = os.path.split(os.path.abspath(__file__))[0]
 
@@ -36,6 +37,8 @@ def image_rescale(img, obj):
     return pygame.transform.scale(
         img, tuple(TILE_SIZE * v for v in scales[obj])
     )
+
+
 # ------------------------------- LOAD IMAGES --------------------------------
 
 

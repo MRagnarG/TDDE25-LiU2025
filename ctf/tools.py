@@ -1,9 +1,9 @@
 import gameobjects
 import images
-import pymunk
 import pygame
-from pygame.locals import *
+import pymunk
 from pygame.color import *
+from pygame.locals import *
 
 # ---------------- INIT ---------------------------------------------
 
@@ -69,6 +69,7 @@ def create_borders(current_map, space):
         border.collision_type = 4
 
     space.add(*borders)
+
 
 # --------------------------- IMAGE TOOLS --------------------------
 
