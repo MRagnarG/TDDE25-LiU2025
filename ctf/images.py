@@ -60,8 +60,8 @@ tanks_orig = [
     load_image("tank_russia.png"),
     load_image("tank_germany.png"),
     load_image("tank_brazil.png"),
-    load_image("tank_yellow.png"),
-    load_image("tank_orange.png"),
+    load_image("tank_israel.png"),
+    load_image("tank_south_korea.png"),
 ]
 
 # List of image of bases corresponding to the color of each tank
@@ -70,8 +70,8 @@ bases_orig = [
     load_image("base_russia.png"),
     load_image("base_germany.png"),
     load_image("base_brazil.png"),
-    load_image("base_yellow.png"),
-    load_image("base_orange.png"),
+    load_image("base_israel.png"),
+    load_image("base_south_korea.png"),
 ]
 
 
