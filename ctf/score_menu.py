@@ -21,7 +21,7 @@ class ScoreMenu:
             "USA Score",
             "Russia Score",
             "Germany Score",
-            "Brazil Score"
+            "Brazil Score",
             "Israel Score",
             "Sotuh Korea Score",
         ]
