@@ -122,22 +122,25 @@ class MainMenu:
         while self.running:
             self.screen.fill((60, 25, 60))
 
-            for x in range(screen_width//images.TILE_SIZE + 1):
-                for y in range(screen_height//images.TILE_SIZE + 1):
-                        self.screen.blit(images.desert, (x*images.TILE_SIZE, y*images.TILE_SIZE))
+            for x in range(screen_width // images.TILE_SIZE + 1):
+                for y in range(screen_height // images.TILE_SIZE + 1):
+                    self.screen.blit(
+                        images.desert,
+                        (x * images.TILE_SIZE, y * images.TILE_SIZE),
+                    )
 
             mouse = pygame.mouse.get_pos()
 
-            for i in range(2): # PLAY/ QUIT
+            for i in range(2):  # PLAY/ QUIT
                 button = Button(90, 240 + (i * 110), 200, 50)
                 self.buttons.append(button)
 
-            for i in range(3): # Maps
-                button = Button(575 , 240 + (i * 60), 50, 50)
+            for i in range(3):  # Maps
+                button = Button(575, 240 + (i * 60), 50, 50)
                 self.buttons.append(button)
 
-            for i in range(2): # Modes
-                button = Button(575 , 460 + (i * 60), 50, 50)
+            for i in range(2):  # Modes
+                button = Button(575, 460 + (i * 60), 50, 50)
                 self.buttons.append(button)
 
             for button in self.buttons:
@@ -183,25 +186,39 @@ class MainMenu:
                     pygame.quit()
                     sys.exit()
                 if event.type == pygame.MOUSEBUTTONDOWN:
-                    if 90 <= mouse[0] <= 290 and 240 <= mouse[1] <= 290: # PLAY
+                    if (
+                        90 <= mouse[0] <= 290 and 240 <= mouse[1] <= 290
+                    ):  # PLAY
                         # self.running = False
                         return True
-                    if 90 <= mouse[0] <= 290 and 350 <= mouse[1] <= 400: # QUIT
+                    if (
+                        90 <= mouse[0] <= 290 and 350 <= mouse[1] <= 400
+                    ):  # QUIT
                         pygame.quit()
                         sys.exit()
-                    if 575 <= mouse[0] <= 625 and 240 <= mouse[1] <= 290: # MAP 1
+                    if (
+                        575 <= mouse[0] <= 625 and 240 <= mouse[1] <= 290
+                    ):  # MAP 1
                         self.current_map = maps.map0
                         self.selector2_y = 240
-                    if 575 <= mouse[0] <= 625 and 300 <= mouse[1] <= 350: # MAP 2
+                    if (
+                        575 <= mouse[0] <= 625 and 300 <= mouse[1] <= 350
+                    ):  # MAP 2
                         self.current_map = maps.map1
                         self.selector2_y = 300
-                    if 575 <= mouse[0] <= 625 and 360 <= mouse[1] <= 410: # MAP 3
+                    if (
+                        575 <= mouse[0] <= 625 and 360 <= mouse[1] <= 410
+                    ):  # MAP 3
                         self.current_map = maps.map2
                         self.selector2_y = 360
-                    if 575 <= mouse[0] <= 625 and 460 <= mouse[1] <= 510: # SOLO
+                    if (
+                        575 <= mouse[0] <= 625 and 460 <= mouse[1] <= 510
+                    ):  # SOLO
                         self.players = 1
                         self.selector1_y = 460
-                    if 575 <= mouse[0] <= 625 and 520 <= mouse[1] <= 570: # DUO
+                    if (
+                        575 <= mouse[0] <= 625 and 520 <= mouse[1] <= 570
+                    ):  # DUO
                         self.players = 2
                         self.selector1_y = 520
 

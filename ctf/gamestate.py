@@ -2,9 +2,8 @@ import ai
 
 # import maps
 import gameobjects
-from tools import *
 from sound import play_loop_music
-import ai
+from tools import *
 
 
 class Gamestate:

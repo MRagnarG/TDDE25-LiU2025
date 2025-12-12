@@ -14,8 +14,6 @@ from pygame.color import *
 from pygame.locals import *
 from score_menu import ScoreMenu
 from sound import play_loop_music
-from pygame.locals import *
-from pygame.color import *
 
 USA_score, Russia_score, Germany_score, Brazil_score = 0, 0, 0, 0
 score_list = [USA_score, Russia_score, Germany_score, Brazil_score]
