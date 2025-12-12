@@ -26,7 +26,7 @@ class ScoreMenu:
             "Sotuh Korea Score",
         ]
 
-        self.font = pygame.font.SysFont("Corbel", 35)
+        self.font = pygame.font.SysFont("Corbel", 50)
         self.play_text = self.font.render("Play", True, self.BLACK)
         self.quit_text = self.font.render("Quit", True, self.BLACK)
         self.score = []
