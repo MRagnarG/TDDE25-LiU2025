@@ -2,9 +2,9 @@ import os
 
 import pygame
 
-# os.environ['SDL_VIDEO_WINDOW_POS'] = ",50"
 os.environ["SDL_VIDEO_CENTERED"] = "1"
 
+# Shows the screen
 pygame.init()
 screen = pygame.display.set_mode((400, 400))
 
@@ -15,9 +15,25 @@ from pygame.locals import *
 from score_menu import ScoreMenu
 from sound import play_loop_music
 
-USA_score, Russia_score, Germany_score, Brazil_score, Israel_score, SouthKorea_score = 0, 0, 0, 0,0 ,0
-score_list = [USA_score, Russia_score, Germany_score, Brazil_score, Israel_score, SouthKorea_score]
+# Each player score
+(
+    USA_score,
+    Russia_score,
+    Germany_score,
+    Brazil_score,
+    Israel_score,
+    SouthKorea_score,
+) = 0, 0, 0, 0, 0, 0
+score_list = [
+    USA_score,
+    Russia_score,
+    Germany_score,
+    Brazil_score,
+    Israel_score,
+    SouthKorea_score,
+]
 
+# Starts with the music
 play_loop_music()
 
 SCENE_MENU = "menu"
@@ -29,6 +45,7 @@ current_scene = SCENE_MENU
 running = True
 main_menu = MainMenu()
 
+# Starts the game
 while running:
     if current_scene == SCENE_MENU:
         result = main_menu.run_screen()
