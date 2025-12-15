@@ -28,7 +28,6 @@ current_scene = SCENE_MENU
 running = True
 main_menu = MainMenu()
 
-
 while running:
     if current_scene == SCENE_MENU:
         result = main_menu.run_screen()

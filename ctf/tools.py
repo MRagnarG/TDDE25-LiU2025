@@ -4,6 +4,7 @@ import pymunk
 import pygame
 from pygame.locals import *
 from pygame.color import *
+from Sound import *
 
 # ---------------- INIT ---------------------------------------------
 
@@ -89,6 +90,8 @@ def collision_bullet_box(arb, space, data):
 
         if box.life >= 0:
             box.sprite = images.broken_box
+            box_hit()
+
 
         elif box.life <= 0:
             hit_effect = gameobjects.HitEffect(
@@ -98,6 +101,7 @@ def collision_bullet_box(arb, space, data):
                 images.exploded_box,
                 bullet,
             )
+            box_boom()
             data["game_objects_list"].remove(box)
             space.remove(box_shape, box_shape.body)
             data["game_objects_list"].append(hit_effect)

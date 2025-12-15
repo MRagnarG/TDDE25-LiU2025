@@ -5,7 +5,7 @@ import pygame
 import pymunk
 import images
 import gamestate
-from Sound import shoot_sound
+from Sound import shoot_sound, captured_flag
 
 DEBUG = False  # Change this to set it in debug mode
 
@@ -240,6 +240,7 @@ class Tank(GamePhysicsObject):
                 self.flag = flag
                 flag.is_on_tank = True
                 self.max_speed = Tank.FLAG_MAX_SPEED
+                captured_flag()
 
     def has_won(self):
         """Check if the current tank has won (if it is has the flag and it is close to its start position)."""
@@ -258,7 +259,7 @@ class Tank(GamePhysicsObject):
         self.has_shoot = True
         angle = self.body.angle
         start = self.body.position
-        shoot_sound()
+        #shoot_sound()
         bullet = Bullet(
             start.x, start.y, math.degrees(angle), space, parent=self
         )

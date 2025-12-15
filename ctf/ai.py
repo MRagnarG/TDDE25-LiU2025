@@ -64,16 +64,17 @@ class Ai:
     def decide(self):
         """ Main decision function that gets called on every tick of the game.
         """
-        now = pygame.time.get_ticks()
+        # now = pygame.time.get_ticks()
 
-        if not self.path:
-            self.update_path()
-            return
+        # if not self.path:
+        #     self.update_path()
+        #     return
 
-        if now - self.last_repath > self.repath_interval:
-            self.last_repath = now
-            self.update_path()
-            return
+        # if now - self.last_repath > 60:
+        #     self.last_repath = now
+        #     self.update_path()
+        #     return
+        self.update_path()
 
         self.maybe_shoot()
 
@@ -82,6 +83,7 @@ class Ai:
         except StopIteration:
             self.path.clear()
             self.move_cycle = None
+        return
 
     def maybe_shoot(self):
         """ Makes a raycast query in front of the tank. If another tank
