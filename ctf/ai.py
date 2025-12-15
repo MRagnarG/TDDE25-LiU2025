@@ -1,12 +1,11 @@
 """ This file contains function and classes for the Artificial Intelligence used in the game."""
 
 import math
-from collections import defaultdict, deque
+from collections import  deque
 from images import TILE_SIZE
 import pymunk
 from pymunk import Vec2d
 import gameobjects
-import pygame
 from gameobjects import Box
 
 # NOTE: use only 'map0' during development!
@@ -49,11 +48,9 @@ class Ai:
         self.flag = None
         self.max_x = currentmap.width - 1
         self.max_y = currentmap.height - 1
-        self.last_repath = 0
-        self.repath_interval = 100
 
         self.path = deque()
-        self.move_cycle = self.move_cycle_gen()
+        self.move_cycle = None
         self.update_grid_pos()
 
     def update_grid_pos(self):
@@ -64,17 +61,19 @@ class Ai:
     def decide(self):
         """ Main decision function that gets called on every tick of the game.
         """
-        # now = pygame.time.get_ticks()
+        self.update_grid_pos()
+        new_path = self.find_shortest_path()
 
-        # if not self.path:
-        #     self.update_path()
-        #     return
+        if not new_path or len(new_path) < 2:
+            self.path.clear()
+            self.move_cycle = None
+            return
 
-        # if now - self.last_repath > 60:
-        #     self.last_repath = now
-        #     self.update_path()
-        #     return
-        self.update_path()
+        new_path_deque = deque(new_path[1:])
+
+        if self.move_cycle is None or list(new_path_deque) != list(self.path):
+            self.path = new_path_deque
+            self.move_cycle = self.move_cycle_gen()
 
         self.maybe_shoot()
 
@@ -121,6 +120,8 @@ class Ai:
             goal_tile = self.path.popleft()
             goal_world_pos = tile_to_world(goal_tile)
 
+            first_rotation_frame = True
+
             while True:
                 goal_angle = angle_between_vectors(self.tank.body.position, goal_world_pos)
                 angle_diff = periodic_difference_of_angles(goal_angle, self.tank.body.angle)
@@ -129,7 +130,10 @@ class Ai:
                     self.tank.stop_turning()
                     break
 
-                self.tank.stop_moving()
+                if first_rotation_frame:
+                    self.tank.stop_moving()
+                    first_rotation_frame = False
+
                 if angle_diff > 0:
                     self.tank.turn_right()
                 else:
@@ -193,22 +197,6 @@ class Ai:
         if path:
             return path
         return self.bfs(allow_metal=True)
-
-    def update_path(self):
-        """ Recomputes a new path to the current target tile.
-        This function updates the AI tank's grid position, calculates a new
-        shortest path, and initializes a fresh movement cycle. If no valid
-        path is found, the current path and movement cycle are cleared.
-        """
-        self.update_grid_pos()
-        new_path = self.find_shortest_path()
-
-        if not new_path:
-            self.path.clear()
-            return
-
-        self.path = deque(new_path[1:])
-        self.move_cycle = self.move_cycle_gen()
 
     def get_target_tile(self):
         """ Returns position of the flag if we don't have it. If we do have the flag,

@@ -1,5 +1,6 @@
 import pygame
 from gameobjects import *
+
 # -- Initialise sounds
 SHOOT_SOUND = pygame.mixer.Sound("soundfiles/cinematic-boom-335489.mp3")
 CAPTURE_FLAG = pygame.mixer.Sound("soundfiles/Captured Flag.mp3")

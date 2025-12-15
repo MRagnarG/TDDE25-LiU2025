@@ -1,7 +1,8 @@
 """Graphics assests for the game"""
 
-import pygame
 import os
+
+import pygame
 
 main_dir = os.path.split(os.path.abspath(__file__))[0]
 
@@ -25,7 +26,7 @@ def image_rescale(img, obj):
     scales = {
         "normal": (1, 1),
         "flag": (1, 1),
-        "bullet": (1/8 , 1/8),
+        "bullet": (1 / 8, 1 / 8),
         "tanks": (1.05, 1.05),
         "bases": (0.52, 0.52),
         "trail": (0.52, 0.4),
@@ -36,7 +37,11 @@ def image_rescale(img, obj):
     return pygame.transform.scale(
         img, tuple(TILE_SIZE * v for v in scales[obj])
     )
+
+
 # ------------------------------- LOAD IMAGES --------------------------------
+
+
 explosion = load_image("explosion.png")  # Image of an explosion
 desert = load_image("desert.png")  # Image of a desert tile
 rockbox = load_image("rockbox.png")  # Image of a rock box (wall)
@@ -55,8 +60,8 @@ tanks_orig = [
     load_image("tank_russia.png"),
     load_image("tank_germany.png"),
     load_image("tank_brazil.png"),
-    load_image("tank_yellow.png"),
-    load_image("tank_orange.png"),
+    load_image("tank_israel.png"),
+    load_image("tank_south_korea.png"),
 ]
 
 # List of image of bases corresponding to the color of each tank
@@ -65,8 +70,8 @@ bases_orig = [
     load_image("base_russia.png"),
     load_image("base_germany.png"),
     load_image("base_brazil.png"),
-    load_image("base_yellow.png"),
-    load_image("base_orange.png"),
+    load_image("base_israel.png"),
+    load_image("base_south_korea.png"),
 ]
 
 

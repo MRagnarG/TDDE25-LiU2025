@@ -1,11 +1,9 @@
-import pygame
-from pygame.locals import *
-import pymunk
+import ai
+
 # import maps
 import gameobjects
+from sound import play_loop_music
 from tools import *
-from Sound import play_loop_music
-import ai
 
 
 class Gamestate:
@@ -41,10 +39,18 @@ class Gamestate:
         create_borders(self.current_map, self.space)
         init_desert(self.current_map, self.background)
         init_boxes(self.current_map, self.game_objects_list, self.space)
-        init_tanks(self.current_map, self.space, self.tanks_list, self.bases_list)
+        init_tanks(
+            self.current_map, self.space, self.tanks_list, self.bases_list
+        )
 
-        for t in self.tanks_list[self.players:]:
-            bot = ai.Ai(t, self.game_objects_list, self.tanks_list, self.space, self.current_map)
+        for t in self.tanks_list[self.players :]:
+            bot = ai.Ai(
+                t,
+                self.game_objects_list,
+                self.tanks_list,
+                self.space,
+                self.current_map,
+            )
             self.ai_list.append(bot)
 
         # Kollisionshanterare
