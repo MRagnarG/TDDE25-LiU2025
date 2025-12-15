@@ -1,0 +1,15 @@
+Sounds1 pts
+Hot seat 1 pts
+Counting score 1 pts
+hit points 1.5 pts
+
+Recoil 2pts
+Score screen 2.5 pts
+fog of war  3 pts
+explosions 2 pts
+
+14 pts
+
+milestones 4 pts
+
+18 pts = godkänd
