@@ -2,7 +2,6 @@ import ai
 
 # import maps
 import gameobjects
-from sound import play_loop_music
 from tools import *
 
 
@@ -36,6 +35,7 @@ class Gamestate:
             self.current_map.flag_position[1],
         )
         self.game_objects_list.append(self.flag)
+        # Spawn game objects and in game physic borders
         create_borders(self.current_map, self.space)
         init_desert(self.current_map, self.background)
         init_boxes(self.current_map, self.game_objects_list, self.space)
@@ -60,6 +60,8 @@ class Gamestate:
         self.clock = pygame.time.Clock()
 
     def create_handlers(self):
+        """Start the collisionn handlers.
+        """
         tank_handler = self.space.add_collision_handler(1, 2)
         box_handler = self.space.add_collision_handler(1, 3)
         border_handler = self.space.add_collision_handler(1, 4)
@@ -72,6 +74,8 @@ class Gamestate:
         border_handler.data["game_objects_list"] = self.game_objects_list
 
     def update(self):
+        """Updates objects physics on every tick.
+        """
         for bot in self.ai_list:
             bot.decide()
         for base in self.bases_list:
@@ -85,6 +89,8 @@ class Gamestate:
         self.space.step(1 / self.FRAMERATE)
 
     def draw(self):
+        """Updates the objects in screen at each tick.
+        """
         self.screen.blit(self.background, (0, 0))
 
         for base in self.bases_list:
@@ -99,6 +105,8 @@ class Gamestate:
         pygame.display.flip()
 
     def handle_events(self):
+        """ Handle pressed keys.
+        """
         pressed = pygame.key.get_pressed()
         tank1 = self.tanks_list[0]
         tank2 = self.tanks_list[1]
@@ -109,14 +117,10 @@ class Gamestate:
             tank1.accelerate()
         elif pressed[K_s]:
             tank1.decelerate()
-        # else:
-        #     tank1.stop_moving()
         if pressed[K_a]:
             tank1.turn_left()
         elif pressed[K_d]:
             tank1.turn_right()
-        # else:
-        #     tank1.stop_turning()
 
         if self.players == 2:
             if pressed[K_RETURN]:
@@ -125,14 +129,10 @@ class Gamestate:
                 tank2.accelerate()
             elif pressed[K_DOWN]:
                 tank2.decelerate()
-            # else:
-            #     tank2.stop_moving()
             if pressed[K_LEFT]:
                 tank2.turn_left()
             elif pressed[K_RIGHT]:
                 tank2.turn_right()
-            # else:
-            #     tank2.stop_turning()
 
         for event in pygame.event.get():
             if event.type == QUIT or (
@@ -152,6 +152,8 @@ class Gamestate:
         return True
 
     def check_win(self):
+        """Checks if a win condition is met.
+        """
         for tank in self.tanks_list:
             tank.try_grab_flag(self.flag)
             tank.post_update()
@@ -160,6 +162,14 @@ class Gamestate:
                 return True
 
     def add_score(self, score_list):
+        """Prints the score board based on wins.
+
+        Args:
+            score_list (list): List from previous scores
+
+        Returns:
+            list: List with updated score.
+        """
         new_list = []
         for tank in self.tanks_list:
             new_list.append(tank.score)

@@ -13,7 +13,6 @@ screen_height = 600
 # Initialize Pygame
 class MainMenu:
     def __init__(self):
-        # self.screen = screen
         pygame.display.set_caption("Game Menu")
 
         self.current_map = maps.map0
@@ -47,7 +46,9 @@ class MainMenu:
         self.title_text = titlefont.render(
             "Capture The Flag", True, self.BLACK
         )
-        self.subtitle_text = subtitlefont.render("World Conquest", True, self.BLACK)
+        self.subtitle_text = subtitlefont.render(
+            "World Conquest", True, self.BLACK
+        )
         self.map_text = font.render("Map Selector", True, self.BLACK)
         self.map1_text = smallfont.render("Map1", True, self.BLACK)
         self.map2_text = smallfont.render("Map2", True, self.BLACK)
@@ -125,6 +126,7 @@ class MainMenu:
         while self.running:
             self.screen.fill((60, 25, 60))
 
+            # Applies desert tile texture to the background
             for x in range(screen_width // images.TILE_SIZE + 1):
                 for y in range(screen_height // images.TILE_SIZE + 1):
                     self.screen.blit(

@@ -1,15 +1,18 @@
 import sys
 
+import images
 import pygame
 from button import Button
 from pygame.locals import *
-import images
 
 
 class ScoreMenu:
     def __init__(self):
+        # Display size
         self.screen = pygame.display.set_mode((1000, 600))
+        
         self.running = True
+        # Defines main colors in RGB format.
         self.BLACK = (0, 0, 0)
         self.LIGHT_GRAY = (170, 170, 170)
         self.DARK_GRAY = (100, 100, 100)
