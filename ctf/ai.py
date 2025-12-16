@@ -1,14 +1,12 @@
 """ This file contains function and classes for the Artificial Intelligence used in the game."""
 
 import math
-from collections import defaultdict, deque
+from collections import  deque
 from images import TILE_SIZE
 import pymunk
 from pymunk import Vec2d
 import gameobjects
-import pygame
 from gameobjects import Box
-import gamestate
 
 # NOTE: use only 'map0' during development!
 
@@ -84,6 +82,7 @@ class Ai:
         except StopIteration:
             self.path.clear()
             self.move_cycle = None
+        return
 
     def maybe_shoot(self):
         """ Makes a raycast query in front of the tank. If another tank

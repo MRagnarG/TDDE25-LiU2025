@@ -1,5 +1,6 @@
 import sys
 
+import images
 import pygame
 from button import Button
 from pygame.locals import *
@@ -7,9 +8,12 @@ from pygame.locals import *
 
 class ScoreMenu:
     def __init__(self):
+        # Display size
         self.screen = pygame.display.set_mode((1000, 600))
+        
         self.running = True
-        self.WHITE = (255, 255, 255)
+        # Defines main colors in RGB format.
+        self.BLACK = (0, 0, 0)
         self.LIGHT_GRAY = (170, 170, 170)
         self.DARK_GRAY = (100, 100, 100)
         self.NEON_GREEN = (57, 255, 20)
@@ -17,17 +21,17 @@ class ScoreMenu:
         self.buttons = []
 
         self.tanks_list = [
-            "USA_score",
-            "Russia_score",
-            "Germany_score",
-            "Brazil_score",
-            "Random_tank_1_score",
-            "Random_tank_2_score",
+            "USA Score",
+            "Russia Score",
+            "Germany Score",
+            "Brazil Score",
+            "Israel Score",
+            "Sotuh Korea Score",
         ]
 
-        self.font = pygame.font.SysFont("Corbel", 35)
-        self.play_text = self.font.render("Play", True, self.WHITE)
-        self.quit_text = self.font.render("Quit", True, self.WHITE)
+        self.font = pygame.font.SysFont("Corbel", 50)
+        self.play_text = self.font.render("Play", True, self.BLACK)
+        self.quit_text = self.font.render("Quit", True, self.BLACK)
         self.score = []
 
     def run_screen(self, score):
@@ -35,8 +39,15 @@ class ScoreMenu:
             self.screen.fill((60, 25, 60))
             mouse = pygame.mouse.get_pos()
 
+            for x in range(1000 // images.TILE_SIZE + 1):
+                for y in range(600 // images.TILE_SIZE + 1):
+                    self.screen.blit(
+                        images.desert,
+                        (x * images.TILE_SIZE, y * images.TILE_SIZE),
+                    )
+
             self.score_text = self.font.render(
-                "Score: " + str(score), True, self.WHITE
+                "Score: " + str(score), True, self.BLACK
             )
 
             for i in range(2):
@@ -47,7 +58,7 @@ class ScoreMenu:
                 self.score_text = self.font.render(
                     self.tanks_list[i] + ":   " + str(score[i]),
                     True,
-                    self.WHITE,
+                    self.BLACK,
                 )
                 self.screen.blit(self.score_text, (500, 60 + i * 100))
 
