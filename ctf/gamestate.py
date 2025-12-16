@@ -43,7 +43,8 @@ class Gamestate:
             self.current_map, self.space, self.tanks_list, self.bases_list
         )
 
-        for t in self.tanks_list[self.players :]:
+        for t in self.tanks_list[self.players:]:
+            t.is_ai = True
             bot = ai.Ai(
                 t,
                 self.game_objects_list,

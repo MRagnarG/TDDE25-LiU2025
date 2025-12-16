@@ -154,6 +154,9 @@ class Tank(GamePhysicsObject):
     # You can add more constants here if needed later
     ACCELERATION = 0.4
     NORMAL_MAX_SPEED = 2.0
+    AI_SPEED_MULTIPLIER = 2.0
+    AI_ACCEL_MULTIPLIER = 2.0
+    AI_BULLET_MULTIPLIER = 2.0
     FLAG_MAX_SPEED = NORMAL_MAX_SPEED * 0.65
 
     def __init__(self, x, y, orientation, sprite, space, destructable=True):
@@ -166,19 +169,16 @@ class Tank(GamePhysicsObject):
             0  # 1 clockwise, 0 for no rotation, -1 counter clockwise
         )
 
+        self.is_ai = False
         self.flag = None  # This variable is used to access the flag object, if the current tank is carrying the flag
-        self.max_speed = (
-            Tank.NORMAL_MAX_SPEED
-        )  # Impose a maximum speed to the tank
-        self.start_position = pymunk.Vec2d(
-            x, y
-        )  # Define the start position, which is also the position where the tank has to return with the flag
+        self.max_speed = (Tank.NORMAL_MAX_SPEED)  # Impose a maximum speed to the tank
+        self.start_position = pymunk.Vec2d(x, y)  # Define the start position, which is also the position where the tank has to return with the flag
         self.ticks_since_shot = 10_000
         self.shot_cooldown_ticks = 60
         self.shape.collision_type = 2
         self.has_shoot = False
         self.score = 0
-        self.desttructable = destructable
+        self.destructable = destructable
         self.life = 20
 
     def accelerate(self):
@@ -211,23 +211,24 @@ class Tank(GamePhysicsObject):
         """A function to update the objects coordinates. Gets called at every tick of the game."""
 
         # Creates a vector in the direction we want accelerate / decelerate
-        acceleration_vector = pymunk.Vec2d(
-            0, self.ACCELERATION * self.acceleration
-        ).rotated(self.body.angle)
-        # Applies the vector to our velocity
+        acc = self.ACCELERATION
+        if self.is_ai:
+            acc *= Tank.AI_ACCEL_MULTIPLIER
+
+        acceleration_vector = pymunk.Vec2d(0, acc * self.acceleration).rotated(self.body.angle)
         self.body.velocity += acceleration_vector
 
         # Makes sure that we dont exceed our speed limit
-        velocity = clamp(self.max_speed, self.body.velocity.length)
-        self.body.velocity = pymunk.Vec2d(velocity, 0).rotated(
-            self.body.velocity.angle
-        )
+        max_speed = self.max_speed
+        if self.is_ai:
+            max_speed *= Tank.AI_SPEED_MULTIPLIER
+
+        velocity = clamp(max_speed, self.body.velocity.length)
+        self.body.velocity = pymunk.Vec2d(velocity, 0).rotated(self.body.velocity.angle)
 
         # Updates the rotation
         self.body.angular_velocity += self.rotation * self.ACCELERATION
-        self.body.angular_velocity = clamp(
-            self.max_speed, self.body.angular_velocity
-        )
+        self.body.angular_velocity = clamp(self.max_speed, self.body.angular_velocity)
 
     def post_update(self):
         # If the tank carries the flag, then update the positon of the flag
@@ -257,9 +258,7 @@ class Tank(GamePhysicsObject):
     def has_won(self):
         """Check if the current tank has won (if it is has the flag and it is close to its start position)."""
         return (
-            self.flag is not None
-            and (self.start_position - self.body.position).length < 0.2
-        )
+            self.flag is not None and (self.start_position - self.body.position).length < 0.2)
 
     def shoot(self, space, game_objects_list):
         """Call this function to shoot a missile (current implementation does nothing ! you need to implement it yourself)"""
@@ -317,26 +316,26 @@ class Bullet(GamePhysicsObject):
     SPEED = 6.0
 
     def __init__(self, x, y, orientation, space, parent):
-        super().__init__(
-            x, y, orientation, images.bullet, space, True, collider_scale=0.8
-        )
+        super().__init__(x, y, orientation, images.bullet, space, True, collider_scale=0.8)
         self.x = x
         self.y = y
         self.orientation = orientation
         self.shape.collision_type = 1
-        self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(
-            self.body.angle
-        )
+        speed = Bullet.SPEED
+        if parent.is_ai:
+            speed *= Tank.AI_BULLET_MULTIPLIER
+        self.body.velocity = pymunk.Vec2d(0, speed).rotated(self.body.angle)
         self.parent = parent
-        self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(
-            self.body.angle
-        )
+        self.body.velocity = pymunk.Vec2d(0, speed).rotated(self.body.angle)
         self.damage = 10
 
     def update(self):
         angle = self.body.angle
         self.body.angular_velocity = 0
-        self.body.velocity = pymunk.Vec2d(0, Bullet.SPEED).rotated(angle)
+        speed = Bullet.SPEED
+        if self.parent.is_ai:
+            speed *= Tank.AI_BULLET_MULTIPLIER
+        self.body.velocity = pymunk.Vec2d(0, speed).rotated(angle)
 
 
 class GameVisibleObject(GameObject):
