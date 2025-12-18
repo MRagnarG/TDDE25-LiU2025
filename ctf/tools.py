@@ -199,8 +199,9 @@ def collision_bullet_tank(arb, space, data):
                 bullet,
             )
             tank.body.position = tank.start_position
+            tank.body.orientation = tank.start_orientation
             tank.body.velocity = pymunk.Vec2d(0, 0)
-            tank.life = 20 # Reset it's life, since it has spawned.
+            tank.life = 30 # Reset it's life, since it has spawned.
 
         # Removes the bullet from physical space since it hits the tank.
         space.remove(bullet_shape, bullet_shape.body)

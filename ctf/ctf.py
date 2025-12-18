@@ -67,11 +67,9 @@ while running:
             running = False
 
         if game_state.check_win():
-            print(score_list)
             score_list = game_state.add_score(score_list)
             score_menu = ScoreMenu()
             current_scene = SCENE_SCORE
-            print(score_list)
         game_state.clock.tick(game_state.FRAMERATE)
 
     elif current_scene == SCENE_SCORE:
@@ -85,4 +83,3 @@ while running:
                 main_menu.get_map(), main_menu.get_players()
             )
             current_scene = SCENE_GAME
-            print("sätter scene till: ", current_scene)

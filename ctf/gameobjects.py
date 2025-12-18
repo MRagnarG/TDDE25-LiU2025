@@ -179,13 +179,15 @@ class Tank(GamePhysicsObject):
         self.flag = None  # This variable is used to access the flag object, if the current tank is carrying the flag
         self.max_speed = (Tank.NORMAL_MAX_SPEED)  # Impose a maximum speed to the tank
         self.start_position = pymunk.Vec2d(x, y)  # Define the start position, which is also the position where the tank has to return with the flag
+        self.start_orientation = orientation
         self.ticks_since_shot = 10_000
         self.shot_cooldown_ticks = 60
         self.shape.collision_type = 2
         self.has_shoot = False
         self.score = 0
         self.destructable = destructable
-        self.life = 20
+        self.life = 30
+        self.is_player = False
 
     def accelerate(self):
         """Call this function to make the tank move forward."""

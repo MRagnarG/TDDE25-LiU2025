@@ -3,16 +3,19 @@ import ai
 # import maps
 import gameobjects
 from tools import *
+from images import TILE_SIZE
+from main_menu import MainMenu
 
 
 class Gamestate:
     FRAMERATE = 60
+    FOG_COLOR = (0,0,0)
 
     def __init__(self, map0, players):
         # -- Initialise the physics engine
         self.space = pymunk.Space()
         self.space.gravity = (0.0, 0.0)
-        self.space.damping = 0.1  # Adds friction to the ground for all objects
+        self.space.damping = 0.05  # Adds friction to the ground for all objects
 
         self.current_map = map0
 
@@ -28,6 +31,7 @@ class Gamestate:
 
         # Genereate the Background
         self.background = pygame.Surface(self.screen.get_size())
+        self.fog_of_war = pygame.Surface(self.screen.get_size(), pygame.SRCALPHA)
 
         # -- Create the flag
         self.flag = gameobjects.Flag(
@@ -103,6 +107,40 @@ class Gamestate:
         for obj in self.game_objects_list:
             obj.update_screen(self.screen)
 
+        vision_radius = int(TILE_SIZE * 2)
+
+        # Sätt Fog_Of_War helt svart.
+        self.fog_of_war.fill((0, 0, 0, 250))
+
+        # Fixar cirkel till varje spelare_tank.
+        for tank in self.tanks_list:
+            if not tank.is_player:
+                continue
+            
+            vision_circle = pygame.Surface((vision_radius * 2, vision_radius * 2), pygame.SRCALPHA) 
+            vision_circle.fill((0, 0, 0, 255)) # Bakgrunden på cirkelytan: full dimma
+            
+            # Sätter cirkeln mörk-transparent (66)
+            pygame.draw.circle(
+                vision_circle,
+                (0, 0, 0, 66),
+                (vision_radius, vision_radius),
+                vision_radius
+            )
+
+            tank_x = tank.body.position.x  * TILE_SIZE
+            tank_y = tank.body.position.y  * TILE_SIZE
+            
+            # Lägg till Cirkeln på Fog Of War
+            self.fog_of_war.blit(
+                vision_circle,
+                (tank_x - vision_radius , tank_y - vision_radius),
+                special_flags=pygame.BLEND_RGBA_MIN
+            )
+        
+        # Lägg till Fog of War på Screen
+        self.screen.blit(self.fog_of_war, (0, 0))
+
         pygame.display.flip()
 
     def handle_events(self):
@@ -110,7 +148,11 @@ class Gamestate:
         """
         pressed = pygame.key.get_pressed()
         tank1 = self.tanks_list[0]
-        tank2 = self.tanks_list[1]
+        tank1.is_player = True
+        if self.players == 2:
+
+            tank2 = self.tanks_list[1]
+            tank2.is_player = True
 
         if pressed[K_SPACE]:
             tank1.shoot(self.space, self.game_objects_list)
