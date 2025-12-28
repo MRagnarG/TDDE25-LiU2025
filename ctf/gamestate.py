@@ -9,7 +9,7 @@ from main_menu import MainMenu
 
 class Gamestate:
     FRAMERATE = 60
-    FOG_COLOR = (0,0,0)
+    FOG_COLOR = (0, 0, 0)
 
     def __init__(self, map0, players):
         # -- Initialise the physics engine
@@ -116,10 +116,10 @@ class Gamestate:
         for tank in self.tanks_list:
             if not tank.is_player:
                 continue
-            
-            vision_circle = pygame.Surface((vision_radius * 2, vision_radius * 2), pygame.SRCALPHA) 
-            vision_circle.fill((0, 0, 0, 255)) # Bakgrunden på cirkelytan: full dimma
-            
+
+            vision_circle = pygame.Surface((vision_radius * 2, vision_radius * 2), pygame.SRCALPHA)
+            vision_circle.fill((0, 0, 0, 255))  # Bakgrunden på cirkelytan: full dimma
+
             # Sätter cirkeln mörk-transparent (66)
             pygame.draw.circle(
                 vision_circle,
@@ -128,16 +128,16 @@ class Gamestate:
                 vision_radius
             )
 
-            tank_x = tank.body.position.x  * TILE_SIZE
-            tank_y = tank.body.position.y  * TILE_SIZE
-            
+            tank_x = tank.body.position.x * TILE_SIZE
+            tank_y = tank.body.position.y * TILE_SIZE
+
             # Lägg till Cirkeln på Fog Of War
             self.fog_of_war.blit(
                 vision_circle,
-                (tank_x - vision_radius , tank_y - vision_radius),
+                (tank_x - vision_radius, tank_y - vision_radius),
                 special_flags=pygame.BLEND_RGBA_MIN
             )
-        
+
         # Lägg till Fog of War på Screen
         self.screen.blit(self.fog_of_war, (0, 0))
 

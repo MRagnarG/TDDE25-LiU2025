@@ -4,7 +4,6 @@ import pygame
 import pymunk
 from pygame.color import *
 from pygame.locals import *
-from pygame.color import *
 from sound import *
 
 # ---------------- INIT OBJECTS---------------------------------
@@ -58,6 +57,7 @@ def init_boxes(current_map, game_objects_list, space):
 
 # -- Create the borders
 
+
 def create_borders(current_map, space):
     """Spawns physical borders to the screen.
     """
@@ -103,7 +103,6 @@ def collision_bullet_box(arb, space, data):
         if box.life > 0:
             box.sprite = images.broken_box
             box_hit()
-
 
         elif box.life <= 0:
             hit_effect = gameobjects.HitEffect(
@@ -201,7 +200,7 @@ def collision_bullet_tank(arb, space, data):
             tank.body.position = tank.start_position
             tank.body.orientation = tank.start_orientation
             tank.body.velocity = pymunk.Vec2d(0, 0)
-            tank.life = 30 # Reset it's life, since it has spawned.
+            tank.life = 30  # Reset it's life, since it has spawned.
 
         # Removes the bullet from physical space since it hits the tank.
         space.remove(bullet_shape, bullet_shape.body)

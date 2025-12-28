@@ -31,6 +31,8 @@ def periodic_difference_of_angles(angle1, angle2):
 
 
 def tile_to_world(tile_vec2d):
+    """ Convert a tile coordinate to world (physics) coordinates.
+    """
     return Vec2d(tile_vec2d.x + 0.5, tile_vec2d.y + 0.5)
 
 
@@ -166,6 +168,9 @@ class Ai:
         self.tank.stop_turning()
 
     def bfs(self, allow_metal):
+        """ Perform a breadth-first search from the tank position to the target tile.
+        Returns a list of tiles representing the shortest path, or an empty list if no path exists.
+        """
         current_tile = self.grid_pos
         target_tile = self.get_target_tile()
 
@@ -241,7 +246,8 @@ class Ai:
         return [n for n in neighbors if self.filter_tile_neighbors(n, allow_metal)]
 
     def get_box_at(self, x, y):
-        """Return the Box object currently occupying tile (x, y), or None."""
+        """ Return the Box object currently occupying tile (x, y), or None.
+        """
         for obj in self.game_objects_list:
             if isinstance(obj, Box):
                 bx = int(obj.body.position.x)

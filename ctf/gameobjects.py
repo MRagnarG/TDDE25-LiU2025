@@ -6,8 +6,6 @@ import gamestate
 import images
 import pygame
 import pymunk
-import images
-import gamestate
 from sound import pang, captured_flag
 
 
@@ -239,6 +237,8 @@ class Tank(GamePhysicsObject):
         self.body.angular_velocity = clamp(self.max_speed, self.body.angular_velocity)
 
     def post_update(self):
+        """ Perform post-physics updates such as resetting acceleration and rotation.
+        """
         # If the tank carries the flag, then update the positon of the flag
         self.ticks_since_shot += 1
         if self.flag is not None:
@@ -341,6 +341,8 @@ class Bullet(GamePhysicsObject):
         self.damage = 10
 
     def update(self):
+        """ Update bullet velocity each frame.
+        """
         angle = self.body.angle
         self.body.angular_velocity = 0
         speed = Bullet.SPEED
@@ -400,7 +402,7 @@ class BulletTrail(GameVisibleObject):
 
 class HitEffect(GameVisibleObject):
     def __init__(self, x, y, game_objects_list, sprite, bullet: Bullet):
-        super().__init__
+        super().__init__(x, y, sprite)
         self.game_objects_list = game_objects_list
         self.bullet = bullet  # Defines which bulet it's attached to.
         self.x = x
@@ -410,12 +412,16 @@ class HitEffect(GameVisibleObject):
         super().__init__(x, y, sprite=sprite)
 
     def update(self):
+        """ Update lifetime of the hit effect and remove it when expired.
+        """
         # On each tick, update ticks_since_hit
         self.ticks_since_hit -= 10_000
         if self.ticks_since_hit <= 0 and self in self.game_objects_list:
             self.game_objects_list.remove(self)
 
     def post_update(self):
+        """ Update lifetime of the hit effect and remove it when expired.
+        """
         # Defines it's orientation based on it's bullet
         if self.bullet is not None:
             self.orientation = -math.degrees(self.bullet.body.angle)
