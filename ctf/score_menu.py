@@ -7,6 +7,8 @@ from pygame.locals import *
 
 
 class ScoreMenu:
+    """ The score menu class for showing the score
+    and being able to play again or quit"""
     def __init__(self):
         # Display size
         self.screen = pygame.display.set_mode((1000, 600))

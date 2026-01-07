@@ -324,6 +324,8 @@ def get_box_with_type(x, y, type, space):
 
 
 class Bullet(GamePhysicsObject):
+    """Extends GamePhysicsObject and handles aspects which are
+      specific to our bullets."""
     SPEED = 6.0
 
     def __init__(self, x, y, orientation, space, parent):
@@ -352,7 +354,8 @@ class Bullet(GamePhysicsObject):
 
 
 class GameVisibleObject(GameObject):
-    """This class extends GameObject for object that are visible on screen but have no physical representation (bases and flag)"""
+    """This class extends GameObject for object that are visible on screen 
+    but have no physical representation (bases and flag)"""
 
     def __init__(self, x, y, sprite):
         """It takes argument the coordinates (x,y) and the sprite."""
