@@ -19,7 +19,9 @@ def load_image(file):
         raise SystemExit(
             'Could not load image "%s" %s' % (file, pygame.get_error())
         )
-    return surface.convert_alpha()
+    if pygame.display.get_surface() is not None:
+        return surface.convert_alpha()
+    return surface
 
 
 def image_rescale(img, obj: str):

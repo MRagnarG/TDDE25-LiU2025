@@ -1,7 +1,7 @@
 """ This file contains function and classes for the Artificial Intelligence used in the game."""
 
 import math
-from collections import  deque
+from collections import deque
 from images import TILE_SIZE
 import pymunk
 from pymunk import Vec2d

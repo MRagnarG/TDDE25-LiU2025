@@ -1,6 +1,9 @@
 import pygame
 from gameobjects import *
 
+if not pygame.mixer.get_init():
+    pygame.mixer.init()
+
 # -- Initialise sounds
 #  SHOOT_SOUND = pygame.mixer.Sound("soundfiles/cinematic-boom-335489.mp3")
 CAPTURE_FLAG = pygame.mixer.Sound("soundfiles/Captured Flag.mp3")
@@ -11,27 +14,31 @@ MAIN_MENU_MUSIC = pygame.mixer.music.load("soundfiles/CTF 0.5.mp3")
 MAIN_LOOP_MUSIC = pygame.mixer.music.load("soundfiles/CTF game_loop_ 0.5.mp3")
 
 
-
 def captured_flag():
     """plays sound for capturing flag"""
     pygame.mixer.Sound.play(CAPTURE_FLAG)
+    pass
 
 
 def box_hit():
     """plays sound for hitting box with bullet"""
     pygame.mixer.Sound.play(BOX_HIT)
+    pass
 
 
 def pang():
     """plays sound for shooting"""
     pygame.mixer.Sound.play(PANG)
+    pass
 
 
 def box_boom():
     """plays sound for breaking box with bullet"""
     pygame.mixer.Sound.play(BOX_BOOM)
+    pass
 
 
 def play_loop_music():
     """plays music for the game"""
     pygame.mixer.music.play(-1)
+    pass

@@ -1,4 +1,5 @@
-"""This module contains support for the different game objects: tank, boxes..."""
+"""This module contains support for the different game objects: tank, boxes...
+"""
 
 import math
 
@@ -13,7 +14,7 @@ DEBUG = False  # Change this to set it in debug mode
 
 
 def physics_to_display(x):
-    """This function is used to convert coordinates in the physic engine into 
+    """This function is used to convert coordinates in the physic engine into
     the display coordinates"""
     return x * images.TILE_SIZE
 
@@ -22,7 +23,7 @@ class GameObject:
     """Mostly handles visual aspects (pygame) of an object.
     Subclasses need to implement two functions:
     - screen_position that will return the position of the object on the screen
-    - screen_orientation that will return how much the object is rotated on 
+    - screen_orientation that will return how much the object is rotated on
     the screen (in degrees)."""
 
     def __init__(self, sprite):
@@ -354,7 +355,7 @@ class Bullet(GamePhysicsObject):
 
 
 class GameVisibleObject(GameObject):
-    """This class extends GameObject for object that are visible on screen 
+    """This class extends GameObject for object that are visible on screen
     but have no physical representation (bases and flag)"""
 
     def __init__(self, x, y, sprite):

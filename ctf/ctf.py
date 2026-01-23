@@ -1,85 +1,91 @@
 import os
 
 import pygame
-
-os.environ["SDL_VIDEO_CENTERED"] = "1"
-
-# Shows the screen
-pygame.init()
-screen = pygame.display.set_mode((400, 400))
-
-from gamestate import Gamestate
-from main_menu import MainMenu
-from pygame.color import *
 from pygame.locals import *
-from score_menu import ScoreMenu
-from sound import play_loop_music
+from pygame.color import *
 
-# Each player score
-(
-    USA_score,
-    Russia_score,
-    Germany_score,
-    Brazil_score,
-    Israel_score,
-    SouthKorea_score,
-) = 0, 0, 0, 0, 0, 0
-score_list = [
-    USA_score,
-    Russia_score,
-    Germany_score,
-    Brazil_score,
-    Israel_score,
-    SouthKorea_score,
-]
 
-# Starts with the music
-play_loop_music()
+def main():
+    os.environ["SDL_VIDEO_CENTERED"] = "1"
 
-SCENE_MENU = "menu"
-SCENE_GAME = "game"
-SCENE_SCORE = "score"
-SCENE_QUIT = "quit"
+    # Shows the screen
+    pygame.init()
+    screen = pygame.display.set_mode((400, 400))
 
-current_scene = SCENE_MENU
-running = True
-main_menu = MainMenu()
+    from gamestate import Gamestate
+    from main_menu import MainMenu
+    from score_menu import ScoreMenu
+    from sound import play_loop_music
 
-# Starts the game
-while running:
-    if current_scene == SCENE_MENU:
-        result = main_menu.run_screen()
+    # Each player score
+    (
+        USA_score,
+        Russia_score,
+        Germany_score,
+        Brazil_score,
+        Israel_score,
+        SouthKorea_score,
+    ) = 0, 0, 0, 0, 0, 0
+    score_list = [
+        USA_score,
+        Russia_score,
+        Germany_score,
+        Brazil_score,
+        Israel_score,
+        SouthKorea_score,
+    ]
 
-        if result:
-            game_state = Gamestate(
-                main_menu.get_map(), main_menu.get_players()
-            )
-            current_scene = SCENE_GAME
-        else:
-            running = False
+    # Starts with the music
+    play_loop_music()
 
-    elif current_scene == SCENE_GAME:
-        running_game = game_state.handle_events()
-        game_state.update()
-        game_state.draw()
+    SCENE_MENU = "menu"
+    SCENE_GAME = "game"
+    SCENE_SCORE = "score"
+    SCENE_QUIT = "quit"
 
-        if not running_game:
-            running = False
+    current_scene = SCENE_MENU
+    running = True
+    main_menu = MainMenu()
 
-        if game_state.check_win():
-            score_list = game_state.add_score(score_list)
-            score_menu = ScoreMenu()
-            current_scene = SCENE_SCORE
-        game_state.clock.tick(game_state.FRAMERATE)
+    # Starts the game
+    while running:
+        if current_scene == SCENE_MENU:
+            result = main_menu.run_screen()
 
-    elif current_scene == SCENE_SCORE:
-        result = score_menu.run_screen(score_list)
+            if result:
+                game_state = Gamestate(
+                    main_menu.get_map(), main_menu.get_players()
+                )
+                current_scene = SCENE_GAME
+            else:
+                running = False
 
-        if result:
-            game_state = Gamestate(
-                main_menu.get_map(), main_menu.get_players()
-            )
-            game_state = Gamestate(
-                main_menu.get_map(), main_menu.get_players()
-            )
-            current_scene = SCENE_GAME
+        elif current_scene == SCENE_GAME:
+            running_game = game_state.handle_events()
+            game_state.update()
+            game_state.draw()
+
+            if not running_game:
+                running = False
+
+            if game_state.check_win():
+                score_list = game_state.add_score(score_list)
+                score_menu = ScoreMenu()
+                current_scene = SCENE_SCORE
+            game_state.clock.tick(game_state.FRAMERATE)
+
+        elif current_scene == SCENE_SCORE:
+            result = score_menu.run_screen(score_list)
+
+            if result:
+                game_state = Gamestate(
+                    main_menu.get_map(), main_menu.get_players()
+                )
+                game_state = Gamestate(
+                    main_menu.get_map(), main_menu.get_players()
+                )
+                current_scene = SCENE_GAME
+
+
+if __name__ == "__main__":
+    main()

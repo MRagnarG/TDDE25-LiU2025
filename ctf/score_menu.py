@@ -12,7 +12,7 @@ class ScoreMenu:
     def __init__(self):
         # Display size
         self.screen = pygame.display.set_mode((1000, 600))
-        
+
         self.running = True
         # Defines main colors in RGB format.
         self.BLACK = (0, 0, 0)
