@@ -175,9 +175,9 @@ class Tank(GamePhysicsObject):
         )
 
         self.is_ai = False
-        self.flag = None  # This variable is used to access the flag object, if the current tank is carrying the flag
-        self.max_speed = (Tank.NORMAL_MAX_SPEED)  # Impose a maximum speed to the tank
-        self.start_position = pymunk.Vec2d(x, y)  # Define the start position, which is also the position where the tank has to return with the flag
+        self.flag = None  # store reference to flag if tank carries it
+        self.max_speed = Tank.NORMAL_MAX_SPEED  # maximum speed of the tank
+        self.start_position = pymunk.Vec2d(x, y)  # start/return position for the flag
         self.start_orientation = orientation
         self.ticks_since_shot = 10_000
         self.shot_cooldown_ticks = 60
@@ -215,14 +215,14 @@ class Tank(GamePhysicsObject):
         self.body.angular_velocity = 0
 
     def update(self):
-        """A function to update the objects coordinates. Gets called at every tick of the game."""
-
+        """Update the object's coordinates each tick."""
         # Creates a vector in the direction we want accelerate / decelerate
         acc = self.ACCELERATION
         if self.is_ai:
             acc *= Tank.AI_ACCEL_MULTIPLIER
-
-        acceleration_vector = pymunk.Vec2d(0, acc * self.acceleration).rotated(self.body.angle)
+        acceleration_vector = pymunk.Vec2d(
+            0, acc * self.acceleration
+        ).rotated(self.body.angle)
         self.body.velocity += acceleration_vector
 
         # Makes sure that we dont exceed our speed limit
@@ -231,15 +231,16 @@ class Tank(GamePhysicsObject):
             max_speed *= Tank.AI_SPEED_MULTIPLIER
 
         velocity = clamp(max_speed, self.body.velocity.length)
-        self.body.velocity = pymunk.Vec2d(velocity, 0).rotated(self.body.velocity.angle)
+        self.body.velocity = pymunk.Vec2d(
+            velocity, 0
+        ).rotated(self.body.velocity.angle)
 
         # Updates the rotation
         self.body.angular_velocity += self.rotation * self.ACCELERATION
         self.body.angular_velocity = clamp(self.max_speed, self.body.angular_velocity)
 
     def post_update(self):
-        """ Perform post-physics updates such as resetting acceleration and rotation.
-        """
+        """Perform post-physics updates such as resetting acceleration and rotation."""
         # If the tank carries the flag, then update the positon of the flag
         self.ticks_since_shot += 1
         if self.flag is not None:
@@ -251,9 +252,7 @@ class Tank(GamePhysicsObject):
             self.max_speed = Tank.NORMAL_MAX_SPEED
 
     def try_grab_flag(self, flag):
-        """Call this function to try to grab the flag, if the flag is not on other tank
-        and it is close to the current tank, then the current tank will grab the flag.
-        """
+        """Try to grab the flag if it is nearby and not on another tank."""
         # Check that the flag is not on other tank
         if not flag.is_on_tank:
             # Check if the tank is close to the flag
@@ -266,12 +265,14 @@ class Tank(GamePhysicsObject):
                 captured_flag()
 
     def has_won(self):
-        """Check if the current tank has won (if it is has the flag and it is close to its start position)."""
+        """Check if the current tank has won."""
         return (
-            self.flag is not None and (self.start_position - self.body.position).length < 0.2)
+            self.flag is not None
+            and (self.start_position - self.body.position).length < 0.2
+        )
 
     def shoot(self, space, game_objects_list):
-        """Call this function to shoot a missile (current implementation does nothing ! you need to implement it yourself)"""
+        """Shoot a missile if the cooldown has passed."""
         if self.ticks_since_shot < self.shot_cooldown_ticks:
             return
 
@@ -297,7 +298,7 @@ class Box(GamePhysicsObject):
     """This class extends the GamePhysicsObject to handle box objects."""
 
     def __init__(self, x, y, sprite, movable, space, destructable):
-        """It takes as arguments the coordinate of the starting position of the box (x,y) and the box model (boxmodel)."""
+        """Initialize a box at (x, y) with given sprite."""
         super().__init__(x, y, 0, sprite, space, movable)
         self.destructable = destructable
         self.shape.collision_type = 3

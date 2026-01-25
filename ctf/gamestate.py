@@ -1,10 +1,33 @@
 import ai
-
-# import maps
 import gameobjects
-from tools import *
+import pygame
+import pymunk
 from images import TILE_SIZE
-from main_menu import MainMenu
+from pygame.locals import (
+    K_DOWN,
+    K_ESCAPE,
+    K_LEFT,
+    K_RETURN,
+    K_RIGHT,
+    K_SPACE,
+    K_UP,
+    KEYDOWN,
+    KEYUP,
+    QUIT,
+    K_a,
+    K_d,
+    K_s,
+    K_w,
+)
+from tools import (
+    collision_bullet_border,
+    collision_bullet_box,
+    collision_bullet_tank,
+    create_borders,
+    init_boxes,
+    init_desert,
+    init_tanks,
+)
 
 
 class Gamestate:
@@ -31,7 +54,9 @@ class Gamestate:
 
         # Genereate the Background
         self.background = pygame.Surface(self.screen.get_size())
-        self.fog_of_war = pygame.Surface(self.screen.get_size(), pygame.SRCALPHA)
+        self.fog_of_war = pygame.Surface(
+            self.screen.get_size(), pygame.SRCALPHA
+        )
 
         # -- Create the flag
         self.flag = gameobjects.Flag(
@@ -117,8 +142,10 @@ class Gamestate:
             if not tank.is_player:
                 continue
 
-            vision_circle = pygame.Surface((vision_radius * 2, vision_radius * 2), pygame.SRCALPHA)
-            vision_circle.fill((0, 0, 0, 255))  # Bakgrunden på cirkelytan: full dimma
+            vision_circle = pygame.Surface(
+                (vision_radius * 2, vision_radius * 2), pygame.SRCALPHA
+            )
+            vision_circle.fill((0, 0, 0, 255))  # Bakgrunden på cirkelytan
 
             # Sätter cirkeln mörk-transparent (66)
             pygame.draw.circle(

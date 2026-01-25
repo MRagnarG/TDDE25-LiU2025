@@ -11,6 +11,8 @@ screen_height = 600
 
 
 # Initialize Pygame
+
+
 class MainMenu:
     def __init__(self):
         pygame.display.set_caption("Game Menu")

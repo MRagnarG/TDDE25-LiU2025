@@ -1,8 +1,9 @@
 import os
-
 import pygame
-from pygame.locals import *
-from pygame.color import *
+
+SCENE_MENU = "menu"
+SCENE_GAME = "game"
+SCENE_SCORE = "score"
 
 
 def main():
@@ -38,11 +39,6 @@ def main():
     # Starts with the music
     play_loop_music()
 
-    SCENE_MENU = "menu"
-    SCENE_GAME = "game"
-    SCENE_SCORE = "score"
-    SCENE_QUIT = "quit"
-
     current_scene = SCENE_MENU
     running = True
     main_menu = MainMenu()
@@ -76,14 +72,8 @@ def main():
 
         elif current_scene == SCENE_SCORE:
             result = score_menu.run_screen(score_list)
-
             if result:
-                game_state = Gamestate(
-                    main_menu.get_map(), main_menu.get_players()
-                )
-                game_state = Gamestate(
-                    main_menu.get_map(), main_menu.get_players()
-                )
+                game_state = Gamestate(main_menu.get_map(), main_menu.get_players())
                 current_scene = SCENE_GAME
 
 

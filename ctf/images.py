@@ -1,4 +1,4 @@
-"""Graphics assests for the game"""
+"""Graphics assets for the game."""
 
 import os
 
@@ -10,6 +10,8 @@ TILE_SIZE = 70  # Define the default size of tiles
 
 
 # ----------------------------- HELP FUNCTIONS ------------------------------
+
+
 def load_image(file):
     """Load an image from the data directory."""
     file = os.path.join(main_dir, "data", file)

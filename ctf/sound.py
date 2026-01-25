@@ -15,30 +15,30 @@ MAIN_LOOP_MUSIC = pygame.mixer.music.load("soundfiles/CTF game_loop_ 0.5.mp3")
 
 
 def captured_flag():
-    """plays sound for capturing flag"""
+    """Play sound for capturing the flag."""
     pygame.mixer.Sound.play(CAPTURE_FLAG)
     pass
 
 
 def box_hit():
-    """plays sound for hitting box with bullet"""
+    """Play sound for hitting a box with a bullet."""
     pygame.mixer.Sound.play(BOX_HIT)
     pass
 
 
 def pang():
-    """plays sound for shooting"""
+    """Play sound for shooting."""
     pygame.mixer.Sound.play(PANG)
     pass
 
 
 def box_boom():
-    """plays sound for breaking box with bullet"""
+    """Play sound for breaking a box with a bullet."""
     pygame.mixer.Sound.play(BOX_BOOM)
     pass
 
 
 def play_loop_music():
-    """plays music for the game"""
+    """Play looping music for the game."""
     pygame.mixer.music.play(-1)
     pass

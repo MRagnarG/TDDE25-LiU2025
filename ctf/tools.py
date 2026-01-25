@@ -26,6 +26,8 @@ def init_tanks(current_map, space, tanks_list, bases_list):
 
 
 # Copy the desert tile all over the level area
+
+
 def init_desert(current_map, background):
     """Generate the background with desert tiles texture.
     """
@@ -38,6 +40,7 @@ def init_desert(current_map, background):
 
 
 # -- Create the boxes
+
 
 def init_boxes(current_map, game_objects_list, space):
     """Generate the boxes on each spawn position, with own image.

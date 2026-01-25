@@ -2,13 +2,12 @@ import sys
 
 import images
 import pygame
+from pygame.locals import KEYDOWN, K_ESCAPE
 from button import Button
-from pygame.locals import *
 
 
 class ScoreMenu:
-    """ The score menu class for showing the score
-    and being able to play again or quit"""
+    """Show the score and allow the player to play again or quit."""
     def __init__(self):
         # Display size
         self.screen = pygame.display.set_mode((1000, 600))
@@ -28,7 +27,7 @@ class ScoreMenu:
             "Germany Score",
             "Brazil Score",
             "Israel Score",
-            "Sotuh Korea Score",
+            "South Korea Score",
         ]
 
         self.font = pygame.font.SysFont("Corbel", 50)
@@ -90,7 +89,6 @@ class ScoreMenu:
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if 260 <= mouse[0] <= 460 and 150 <= mouse[1] <= 200:
                         self.running = False
-                        print("försöker sitt bästa")
                         return True
                     if 260 <= mouse[0] <= 460 and 250 <= mouse[1] <= 300:
                         pygame.quit()
