@@ -6,12 +6,12 @@ if not pygame.mixer.get_init():
 
 # -- Initialise sounds
 #  SHOOT_SOUND = pygame.mixer.Sound("soundfiles/cinematic-boom-335489.mp3")
-CAPTURE_FLAG = pygame.mixer.Sound("soundfiles/Captured Flag.mp3")
-BOX_HIT = pygame.mixer.Sound("soundfiles/BoxHurt.mp3")
-BOX_BOOM = pygame.mixer.Sound("soundfiles/BoxBoom.mp3")
-PANG = pygame.mixer.Sound("soundfiles/PangPang.mp3")
-MAIN_MENU_MUSIC = pygame.mixer.music.load("soundfiles/CTF 0.5.mp3")
-MAIN_LOOP_MUSIC = pygame.mixer.music.load("soundfiles/CTF game_loop_ 0.5.mp3")
+CAPTURE_FLAG = pygame.mixer.Sound("soundfiles\Captured_Flag.mp3")
+BOX_HIT = pygame.mixer.Sound("soundfiles\BoxHurt.mp3")
+BOX_BOOM = pygame.mixer.Sound("soundfiles\BoxBoom.mp3")
+PANG = pygame.mixer.Sound("soundfiles\PangPang.mp3")
+MAIN_MENU_MUSIC = pygame.mixer.music.load("soundfiles\CTF_0.5.mp3")
+MAIN_LOOP_MUSIC = pygame.mixer.music.load("soundfiles\CTF_game_loop_0.5.mp3")
 
 
 def captured_flag():
