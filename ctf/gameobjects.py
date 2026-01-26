@@ -266,10 +266,7 @@ class Tank(GamePhysicsObject):
 
     def has_won(self):
         """Check if the current tank has won."""
-        return (
-            self.flag is not None
-            and (self.start_position - self.body.position).length < 0.2
-        )
+        return (self.flag is not None and (self.start_position - self.body.position).length < 0.2)
 
     def shoot(self, space, game_objects_list):
         """Shoot a missile if the cooldown has passed."""

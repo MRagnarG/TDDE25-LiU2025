@@ -9,7 +9,4 @@ class Button:
 
     def mouse_within(self, mouse):
         """Return True if the mouse position is inside the button."""
-        return (
-            self.x <= mouse[0] <= self.x + self.width
-            and self.y <= mouse[1] <= self.y + self.height
-        )
+        return (self.x <= mouse[0] <= self.x + self.width and self.y <= mouse[1] <= self.y + self.height)
